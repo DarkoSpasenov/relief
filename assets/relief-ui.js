@@ -65,7 +65,6 @@
     var navH = 76, vh = stableH(), avail = vh - navH;
     var climbs = document.querySelectorAll('.climb');
     var groups = [
-      [q('.manif .manif-in')],
       [q('.sommets .sec-head'), climbs[1]],
       [climbs[2], climbs[3]],
       [q('#services .wrap')], [q('#studio .wrap')], [q('#methode .wrap')], [q('#faq .wrap')],
@@ -87,10 +86,7 @@
     });
     var key = ys.join(',');
     if (key === snapKey) return;   // rien n'a changé : on ne touche à rien (sinon la page se recale)
-    snapKey = key; snapYs = ys.slice();
-    /* pied de page : un dernier arrêt tout en bas (n'influence pas la caméra, qui est déjà au sommet) */
-    var endY = document.documentElement.scrollHeight - vh;
-    if (endY - ys[ys.length - 1] > 40) ys = ys.concat([endY]);
+    snapKey = key; snapYs = ys;
     while (marks.length < ys.length) { var mk = document.createElement('i'); mk.className = 'snap-mark'; mk.setAttribute('aria-hidden', 'true'); document.body.appendChild(mk); marks.push(mk); }
     while (marks.length > ys.length) marks.pop().remove();
     ys.forEach(function (y, i) {
@@ -223,7 +219,6 @@
   }
 
   /* ---------- titre : les mots montent un par un ---------- */
-  var plBase = document.documentElement.classList.contains('pl-run') ? 1.25 : 0;   // préchargeur : le titre attend le lever du rideau
   document.querySelectorAll('[data-words]').forEach(function (h) {
     if (reduce) return;
     var n = 0;
@@ -234,7 +229,7 @@
           c.textContent.split(/(\s+)/).forEach(function (w) {
             if (!w.trim()) { frag.appendChild(document.createTextNode(w)); return; }
             var o = document.createElement('span'); o.className = 'w';
-            var i = document.createElement('span'); i.textContent = w; i.style.animationDelay = (plBase + 0.15 + n++ * 0.07) + 's';
+            var i = document.createElement('span'); i.textContent = w; i.style.animationDelay = (0.15 + n++ * 0.07) + 's';
             o.appendChild(i); frag.appendChild(o);
           });
           node.replaceChild(frag, c);

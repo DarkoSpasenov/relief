@@ -12,8 +12,6 @@ confidentialite.html    Confidentialité
 site-config.js          E-mail, réseaux, formulaire Formspree (le seul fichier à toucher pour les coordonnées)
 assets/relief.css       Tout le style (couleurs dans :root en haut du fichier)
 assets/relief-ui.js     Menu, ordinateurs 3D qui s'ouvrent, cartes inclinables, formulaire
-assets/relief-motion.js Préchargeur, défilement doux (Lenis, assets/vendor), titres révélés par un bloc rouge, curseur
-assets/topo-light.svg   Courbes de niveau (préchargeur, bande « Sur mesure », pied de page)
 assets/relief-3d.min.js Paysage alpin 3D du hero (three.js), version compilée
 src/relief-3d.js        Source lisible de la scène 3D
 assets/work/            Captures des sites réalisés (1280×800, .webp)
