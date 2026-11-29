@@ -349,7 +349,7 @@ function start(renderer) {
   /* ---------- boucle ---------- */
   let raf = 0, prog = -1, lastFrame = 0;
   const touchUI = window.matchMedia('(pointer: coarse)').matches;
-  const t0 = performance.now();
+  const t0 = performance.now() + (window.reliefIntroDelay || 0);   // préchargeur : la montagne se construit quand le rideau se lève
   const q = new URLSearchParams(location.search).get('build');   // ?build=1.6 fige la construction à 1,6 s (pour les tests)
   const frozen = q === null ? null : parseFloat(q) || 0;
   const ease = (x) => { x = MathUtils.clamp(x, 0, 1); return 1 - Math.pow(1 - x, 3); };

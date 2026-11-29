@@ -654,3 +654,172 @@ body.ascent{background:#DCEBF3}
 
 /* survol à la souris : léger amorti sur l'inclinaison des cartes (jamais pendant le défilement) */
 @media (hover:hover) and (pointer:fine){.step:hover,.svc:hover{transition:transform .25s linear}}
+
+/* ==========================================================
+   STYLE ÉDITORIAL (29.11) : grandes capitales condensées,
+   courbes de niveau, révélations par bloc rouge, préchargeur,
+   défilement doux, curseur, grand pied de page sombre
+   ========================================================== */
+@font-face{font-family:"Mona";src:url("fonts/mona.woff2") format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+:root{
+  --display:"Mona","Bricolage",ui-sans-serif,system-ui,sans-serif;
+  --night:#0F1B26;
+  --cond:78%;
+  --ease-x:cubic-bezier(.16,1,.3,1);      /* expo.out */
+  --ease-io:cubic-bezier(.76,0,.24,1);    /* expo.inOut */
+}
+.logo{font-family:"Bricolage",var(--display)}
+::selection{background:var(--red);color:#fff}
+
+/* défilement doux (Lenis) */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+
+/* ---------- typographie : capitales grasses et condensées ---------- */
+.hero-title,.ascent .sec-head .sec-title,.climb-copy h3,.guide-name,.mate-name,.stage h3,.contact-card .sec-title,.manif-txt,.v-t,.foot-mega{
+  font-family:var(--display);font-weight:900;font-stretch:var(--cond);text-transform:uppercase;font-synthesis:none}
+.hero-title{font-size:clamp(54px,8.2vw,128px);line-height:.88;letter-spacing:-.012em;margin:0 0 18px}
+.hero-copy{max-width:min(820px,62vw)}
+.hero-title .w{padding-bottom:.06em;margin-bottom:-.06em}
+.ascent .sec-head .sec-title{font-size:clamp(52px,7.6vw,124px);line-height:.88;letter-spacing:-.01em}
+.climb-copy h3{font-size:clamp(28px,3vw,44px);line-height:.92;letter-spacing:0}
+.stage h3{font-size:clamp(28px,2.8vw,40px);letter-spacing:0;line-height:.92}
+.mate-name{font-size:clamp(28px,2.8vw,40px);letter-spacing:0;line-height:.9}
+.contact-card .sec-title{font-size:clamp(34px,3.8vw,54px);line-height:.9;letter-spacing:0}
+.qa summary{font-weight:700;letter-spacing:-.01em}
+/* petites étiquettes : numérotées 01, 02… comme un carnet de course */
+main{counter-reset:sec}
+.kicker{counter-increment:sec;gap:14px;font-size:12px;letter-spacing:.18em}
+.kicker::before{content:counter(sec,decimal-leading-zero);width:auto;height:auto;border-radius:0;background:none;color:var(--red);font-family:var(--display);font-weight:800;font-stretch:100%;letter-spacing:.06em}
+/* navigation : libellés en petites capitales */
+.nav-links{gap:28px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+
+/* ---------- révélation : un bloc rouge balaie chaque ligne ---------- */
+[data-reveal] .ln{position:relative;display:inline-block;vertical-align:top}
+[data-reveal] .ln-in{display:inline-block}
+[data-reveal] .blk{position:absolute;inset:.02em -.05em .04em;background:var(--red);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+.rv-on [data-reveal] .ln-in{opacity:0}
+.rv-on [data-reveal].is-in .ln-in{animation:rvText .01s linear forwards;animation-delay:calc(var(--i,0) * .12s + .42s)}
+.rv-on [data-reveal].is-in .blk{animation:rvBlock .95s var(--ease-io) forwards;animation-delay:calc(var(--i,0) * .12s)}
+@keyframes rvText{to{opacity:1}}
+@keyframes rvBlock{0%{transform:scaleX(0);transform-origin:0 50%}45%{transform:scaleX(1);transform-origin:0 50%}55%{transform:scaleX(1);transform-origin:100% 50%}100%{transform:scaleX(0);transform-origin:100% 50%}}
+/* le titre ne bouge plus au défilement : c'est le bloc qui le révèle */
+.sec-head{opacity:1;transform:none}
+
+/* ---------- manifeste : bande sombre avec courbes de niveau ---------- */
+.manif{position:relative;z-index:1;overflow:hidden;background:var(--night);color:#F3F6F8;padding:clamp(90px,16vh,170px) 0 clamp(90px,16vh,170px);text-align:center;border-radius:clamp(26px,4vw,56px) clamp(26px,4vw,56px) 0 0;margin-top:clamp(20px,4vh,40px)}
+.manif::after{content:"";position:absolute;inset:auto 0 0;height:clamp(26px,4vw,56px);background:linear-gradient(to bottom,transparent,rgba(15,27,38,0))}
+.manif-topo,.foot-topo,.pl-topo{position:absolute;inset:0;background:url("topo-light.svg") center/cover no-repeat;opacity:.11;pointer-events:none}
+.manif-topo{transform:translateY(calc((var(--p,.5) - .5) * 120px)) scale(1.15)}
+.manif-in{position:relative}
+.manif-label{display:inline-flex;align-items:center;gap:12px;margin:0 0 clamp(26px,4.5vh,46px);font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,246,248,.7)}
+.manif-label img{width:34px;height:34px}
+.manif-txt{margin:0 auto;font-size:clamp(46px,8vw,148px);line-height:.98;letter-spacing:-.005em}
+.manif-txt .ln{display:block;width:fit-content;margin:0 auto}
+.manif-txt em{color:var(--red)}
+.manif-txt .blk{background:var(--red)}
+
+/* ---------- réalisations : étiquette plus sobre ---------- */
+.summit{font-family:var(--sans);font-size:11px;letter-spacing:.16em}
+
+/* ---------- services : des lignes pleine largeur, aplat rouge au survol ---------- */
+.voies{border-radius:22px}
+.voies-list{padding:0}
+.voies-list li{position:relative}
+.voies-list a{position:relative;isolation:isolate;grid-template-columns:clamp(44px,5vw,72px) minmax(0,1.1fr) minmax(0,1fr) 46px;gap:clamp(14px,2.2vw,36px);padding:clamp(20px,3vh,30px) clamp(20px,3vw,36px);transition:none}
+.voies-list a::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--red);clip-path:inset(100% 0 0 0);transition:clip-path .55s var(--ease-x)}
+.voies-list a:hover{background:none}
+.v-n{font-family:var(--sans);font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--red);transition:color .3s}
+.v-t{font-size:clamp(26px,3.1vw,50px);line-height:.92;letter-spacing:0;transition:transform .6s var(--ease-x),color .3s}
+.v-d{transition:color .3s}
+.v-go{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(15,27,38,.25);font-size:18px;color:var(--ink);transition:transform .6s cubic-bezier(.34,1.56,.64,1),background .3s,border-color .3s,color .3s}
+@media (hover:hover) and (pointer:fine){
+  .voies-list a:hover::before{clip-path:inset(0 0 0 0)}
+  .voies-list a:hover .v-t{transform:translateX(14px);color:#fff}
+  .voies-list a:hover .v-n,.voies-list a:hover .v-d{color:#fff}
+  .voies-list a:hover .v-go{transform:rotate(-45deg);background:#fff;border-color:#fff;color:var(--red)}
+}
+/* entrée : les traits se tracent, les lignes montent en cascade */
+.voies-list li+li a{border-top:0}
+.voies-list li+li::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(15,27,38,.14);transform-origin:left}
+.voies.vo-on{opacity:1;transform:none}
+.voies.vo-on .voies-list li::before{transform:scaleX(0);transition:transform 1.2s var(--ease-x);transition-delay:calc(var(--i,0) * 90ms + 120ms)}
+.voies.vo-on .voies-list a>*{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease-x),transform 1s var(--ease-x);transition-delay:calc(var(--i,0) * 90ms + 160ms)}
+.voies.vo-on.is-in .voies-list li::before{transform:scaleX(1)}
+.voies.vo-on.is-in .voies-list a>*{opacity:1;transform:none}
+.voies.vo-on.is-in .voies-list a>.v-t{transition:opacity .8s var(--ease-x),transform .6s var(--ease-x),color .3s}
+.voies.vo-on.is-in .voies-list a>.v-go{transition:opacity .8s var(--ease-x),transform .6s cubic-bezier(.34,1.56,.64,1),background .3s,border-color .3s,color .3s}
+.voies-foot{background:var(--night)!important}
+
+/* ---------- boutons : capitales, flèche qui glisse ---------- */
+.btn{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.btn-sm{font-size:11.5px}
+.btn span[aria-hidden]{transition:transform .4s var(--ease-x)}
+.btn:hover span[aria-hidden]{transform:translateX(4px)}
+
+/* ---------- pied de page : nuit, courbes de niveau, grand mot ---------- */
+.footer{position:relative;overflow:hidden;background:var(--night);color:rgba(243,246,248,.7);padding:clamp(60px,10vh,110px) 0 28px!important;border-radius:clamp(26px,4vw,56px) clamp(26px,4vw,56px) 0 0}
+.foot-mega{position:relative;margin:0 0 clamp(18px,3vh,30px);font-size:clamp(90px,17vw,290px);line-height:.8;letter-spacing:-.02em;color:#F3F6F8;text-transform:lowercase}
+.foot-mega b{color:var(--red)}
+.ascent .footer-in{position:relative;padding:22px 0 0;border-radius:0;background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:0;border-top:1px solid rgba(243,246,248,.16);box-shadow:none;color:rgba(243,246,248,.66)}
+.footer-in p:first-child{font-family:var(--display);font-weight:900;font-stretch:var(--cond);text-transform:uppercase;font-size:clamp(18px,1.6vw,22px);color:#F3F6F8;letter-spacing:.01em}
+.footer-in p:first-child em{color:var(--red)}
+.footer-in nav a:hover{color:#fff}
+
+/* ---------- préchargeur ---------- */
+.pl{display:none}
+.pl-run .pl{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--night);color:#F3F6F8;animation:plOut .95s var(--ease-io) 1.3s forwards}
+.pl-run.pl-done .pl{display:none}
+.pl-topo{opacity:0;animation:plTopo .9s ease .1s forwards}
+@keyframes plTopo{to{opacity:.13}}
+.pl-in{position:relative;display:grid;justify-items:center;gap:18px;animation:plLift .95s var(--ease-io) 1.3s forwards}
+.pl-logo{width:clamp(84px,9vw,120px);height:auto;overflow:visible}
+.pl-sq{fill:var(--red);fill-opacity:0;stroke:#fff;stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:1;animation:plDraw .8s var(--ease-io) .1s forwards,plFill .4s ease .75s forwards}
+.pl-line{fill:none;stroke:#fff;stroke-width:1.4;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:plDraw .8s var(--ease-io) .25s forwards,plHide .3s ease .95s forwards}
+@keyframes plHide{to{opacity:0}}
+.pl-fac{opacity:0;animation:plFade .35s ease .85s forwards}
+.pl-word{overflow:hidden;margin:0;font-family:"Bricolage",var(--display);font-weight:800;font-size:clamp(34px,4vw,52px);letter-spacing:-.05em;line-height:1.1}
+.pl-word span{display:block;transform:translateY(110%);animation:plUp .8s var(--ease-x) .35s forwards}
+.pl-word b{color:var(--red)}
+.pl-alt{margin:0;font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,246,248,.6);font-variant-numeric:tabular-nums}
+.pl-alt b{color:#fff;font-weight:800}
+@keyframes plDraw{to{stroke-dashoffset:0}}
+@keyframes plFill{to{fill-opacity:1;stroke-opacity:0}}
+@keyframes plFade{from{opacity:0}to{opacity:1}}
+@keyframes plUp{to{transform:none}}
+@keyframes plOut{to{clip-path:inset(0 0 100% 0)}}
+@keyframes plLift{to{transform:translateY(-14vh);opacity:0}}
+.pl-run .pl{clip-path:inset(0 0 0 0)}
+/* l'accueil attend le lever du rideau */
+.pl-run .hero-work-list li:nth-child(1){animation-delay:2.1s}.pl-run .hero-work-list li:nth-child(2){animation-delay:2.2s}.pl-run .hero-work-list li:nth-child(3){animation-delay:2.3s}.pl-run .hero-work-list li:nth-child(4){animation-delay:2.4s}
+
+/* ---------- curseur ---------- */
+.cur{position:fixed;inset:0;z-index:300;pointer-events:none;opacity:0;transition:opacity .3s}
+.cur.is-on{opacity:1}
+.cur i,.cur b{position:absolute;left:0;top:0;border-radius:50%;will-change:transform}
+.cur i{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--red)}
+.cur b{width:36px;height:36px;margin:-18px 0 0 -18px;border:1.5px solid rgba(218,41,28,.55)}
+.cur b::after{content:"";position:absolute;inset:-1.5px;border-radius:50%;background:rgba(218,41,28,.12);transform:scale(.4);opacity:0;transition:transform .45s var(--ease-x),opacity .3s}
+.cur.is-hot b::after{transform:scale(1.5);opacity:1}
+
+/* ---------- téléphone ---------- */
+@media (max-width:760px){
+  .hero-copy{max-width:none}
+  .hero-title{font-size:clamp(44px,12.8vw,62px);line-height:.9}
+  .ascent .sec-head .sec-title{font-size:clamp(48px,14vw,64px)!important}
+  .sommets .sec-title{font-size:clamp(44px,12.5vw,58px)!important}
+  .manif{padding:0;min-height:calc(100svh - 120px);display:grid;align-content:center;border-radius:28px 28px 0 0}
+  .manif-txt{font-size:clamp(44px,13.6vw,66px);line-height:1}
+  .manif-label{margin-bottom:22px}
+  .voies-list a{grid-template-columns:34px 1fr 32px;padding:15px 18px;gap:4px 10px}
+  .v-t{font-size:clamp(22px,6.6vw,28px)}
+  .v-go{width:32px;height:32px;font-size:15px}
+  .footer{padding:46px 0 22px!important;border-radius:28px 28px 0 0}
+  .foot-mega{font-size:30vw}
+  .footer-in{gap:8px 20px;font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .pl{display:none!important}
+  .manif-topo{transform:none}
+}
