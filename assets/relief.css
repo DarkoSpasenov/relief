@@ -655,6 +655,41 @@ body.ascent{background:#DCEBF3}
 /* survol à la souris : léger amorti sur l'inclinaison des cartes (jamais pendant le défilement) */
 @media (hover:hover) and (pointer:fine){.step:hover,.svc:hover{transition:transform .25s linear}}
 
+/* ==========================================================
+   ÉCRITURE (29.11) : titres en grandes capitales grasses et condensées
+   ========================================================== */
+@font-face{font-family:"Mona";src:url("fonts/mona.woff2") format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+:root{--display:"Mona","Bricolage",ui-sans-serif,system-ui,sans-serif;--cond:78%}
+.logo{font-family:"Bricolage",var(--display)}
+.hero-title,.ascent .sec-head .sec-title,.climb-copy h3,.guide-name,.mate-name,.stage h3,.contact-card .sec-title,.v-t{
+  font-family:var(--display);font-weight:900;font-stretch:var(--cond);text-transform:uppercase;font-synthesis:none}
+.hero-title{font-size:clamp(54px,8.2vw,128px);line-height:.88;letter-spacing:-.012em;margin:0 0 18px}
+.hero-copy{max-width:min(820px,62vw)}
+.hero-title .w{padding-bottom:.06em;margin-bottom:-.06em}
+.ascent .sec-head .sec-title{font-size:clamp(52px,7.6vw,124px);line-height:.88;letter-spacing:-.01em}
+.climb-copy h3{font-size:clamp(28px,3vw,44px);line-height:.92;letter-spacing:0}
+.stage h3{font-size:clamp(28px,2.8vw,40px);letter-spacing:0;line-height:.92}
+.mate-name{font-size:clamp(28px,2.8vw,40px);letter-spacing:0;line-height:.9}
+.contact-card .sec-title{font-size:clamp(34px,3.8vw,54px);line-height:.9;letter-spacing:0}
+.v-t{font-size:clamp(24px,2.6vw,40px);line-height:.95;letter-spacing:0}
+.qa summary{font-weight:700;letter-spacing:-.01em}
+/* étiquettes numérotées 01, 02… */
+main{counter-reset:sec}
+.kicker{counter-increment:sec;gap:14px;font-size:12px;letter-spacing:.18em}
+.kicker::before{content:counter(sec,decimal-leading-zero);width:auto;height:auto;border-radius:0;background:none;color:var(--red);font-family:var(--display);font-weight:800;font-stretch:100%;letter-spacing:.06em}
+/* menu et boutons en petites capitales */
+.nav-links{gap:28px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.btn{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.btn-sm{font-size:11.5px}
+.summit{font-family:var(--sans);font-size:11px;letter-spacing:.16em}
+@media (max-width:760px){
+  .hero-copy{max-width:none}
+  .hero-title{font-size:clamp(44px,12.8vw,62px);line-height:.9}
+  .ascent .sec-head .sec-title{font-size:clamp(48px,14vw,64px)!important}
+  .sommets .sec-title{font-size:clamp(44px,12.5vw,58px)!important}
+  .v-t{font-size:21px;line-height:1}
+  .voies-list a{padding-top:13px;padding-bottom:13px}
+}
 /* ---------- formulaire en 5 questions (une question par écran) ---------- */
 .quiz{gap:0}
 .q-top{display:flex;align-items:center;justify-content:space-between;min-height:28px}
@@ -732,3 +767,11 @@ body.ascent{background:#DCEBF3}
 .contact-card .contact-copy .contact-48{color:var(--ink-2)}
 .quiz .q-range{padding:0;border:0;border-radius:0;background:transparent}
 @media (max-width:760px){.quiz{padding-bottom:46px}}
+/* formulaire : mêmes capitales condensées que les titres */
+.q-title{font-family:var(--display);font-weight:900;font-stretch:var(--cond);text-transform:uppercase;font-synthesis:none;font-size:clamp(30px,3.4vw,42px);line-height:.92;letter-spacing:0}
+.q-big{font-weight:900;font-stretch:var(--cond);letter-spacing:0}
+.q-big span{font-family:var(--sans);font-stretch:100%;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.q-count{font-family:var(--sans);font-size:11.5px;letter-spacing:.16em}
+.q-back{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.q-opt,.q-row{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.q-tall{font-size:12.5px}
