@@ -15,6 +15,32 @@
   if (form && cfg.formspreeEndpoint) form.action = cfg.formspreeEndpoint;
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
+  /* ---------- textes affichés par le script, en français ou en allemand ---------- */
+  var DE = /^de/i.test(document.documentElement.lang);
+  var T = DE ? {
+    months: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+    dispo: function (n, m) { return 'Noch ' + n + (n > 1 ? ' freie Plätze' : ' freier Platz') + ' im ' + m; },
+    page: 'Seite', pages: 'Seiten',
+    badMail: 'Bitte eine gültige E-Mail angeben.', badName: 'Bitte Ihren Namen angeben.',
+    sending: 'Wird gesendet…', fail: 'Das Senden hat nicht geklappt. Schreiben Sie uns direkt per E-Mail.'
+  } : {
+    months: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
+    dispo: function (n, m) { return n + (n > 1 ? ' places libres' : ' place libre') + ' en ' + m; },
+    page: 'page', pages: 'pages',
+    badMail: 'Il manque un e-mail valide.', badName: 'Il manque votre nom.',
+    sending: 'Envoi en cours…', fail: 'Oups, l’envoi a échoué. Écrivez-nous directement par e-mail.'
+  };
+
+  /* ---------- places libres (site-config.js : disponibilite) ---------- */
+  var dsp = cfg.disponibilite;
+  if (dsp && +dsp.places > 0) {
+    var mo = +dsp.mois >= 1 && +dsp.mois <= 12 ? +dsp.mois - 1 : (new Date().getMonth() + 1) % 12;
+    var dtxt = T.dispo(+dsp.places, T.months[mo]);
+    document.querySelectorAll('[data-dispo]').forEach(function (el) {
+      el.querySelector('[data-dispo-txt]').textContent = dtxt; el.hidden = false;
+    });
+  }
+
   /* ---------- navigation ---------- */
   var nav = document.querySelector('[data-nav]');
   var toTop = document.querySelector('[data-to-top]');
@@ -52,11 +78,11 @@
   /* Les arrêts sont de petits repères invisibles posés dans la page (et non les blocs eux-mêmes) :
      les blocs bougent avec le défilement (effets d'entrée), et un arrêt qui bouge fait « trembler »
      la page quand elle s'arrête. Les repères, eux, ne bougent jamais. */
-  var marks = [], snapKey = '';
+  var marks = [], extra = [], snapKey = '';
   function layoutSnaps() {
     var faqHead = q('#faq .sec-head');
     if (!snapMq.matches) {
-      marks.forEach(function (mk) { mk.remove(); }); marks = []; snapYs = []; snapKey = '';
+      marks.concat(extra).forEach(function (mk) { mk.remove(); }); marks = []; extra = []; snapYs = []; snapKey = '';
       document.querySelectorAll('.snap-pt').forEach(function (el) { el.classList.remove('snap-pt'); delete el.dataset.snapY; });
       if (faqHead) faqHead.style.marginBottom = '';
       return;
@@ -93,6 +119,14 @@
       marks[i].style.top = y + 'px';
       if (owners[i]) { owners[i].classList.add('snap-pt'); owners[i].dataset.snapY = y; }
     });
+    /* bas de page : si le pied de page est loin sous le contact (petit téléphone), des arrêts
+       intermédiaires évitent que l'aimant ramène toujours au formulaire */
+    extra.forEach(function (mk) { mk.remove(); }); extra = [];
+    var endY = document.documentElement.scrollHeight - vh, lastY = ys[ys.length - 1], step = vh * 0.7;
+    for (var y2 = lastY + step; y2 < endY - vh * 0.3; y2 += step) {
+      var mk2 = document.createElement('i'); mk2.className = 'snap-mark'; mk2.setAttribute('aria-hidden', 'true');
+      mk2.style.top = Math.round(y2) + 'px'; document.body.appendChild(mk2); extra.push(mk2);
+    }
   }
   var snapT; function askSnaps() { clearTimeout(snapT); snapT = setTimeout(layoutSnaps, 120); }
   window.addEventListener('resize', function () { if (window.innerWidth !== lastW) { lastW = window.innerWidth; askSnaps(); } }); window.addEventListener('load', layoutSnaps);
@@ -276,7 +310,7 @@
       var v = +range.value, pc = (v - range.min) / (range.max - range.min) * 100;
       range.style.setProperty('--v', pc + '%');
       qval.textContent = v >= +range.max ? range.max + '+' : v;
-      qunit.textContent = v > 1 ? 'pages' : 'page';
+      qunit.textContent = v > 1 ? T.pages : T.page;
     };
     range.addEventListener('input', paint); paint();
     /* un choix = on passe à la question suivante (pas avec les flèches du clavier) */
@@ -307,11 +341,11 @@
       [].forEach.call(steps[steps.length - 1].querySelectorAll('[required]'), function (f) {
         var ok = f.checkValidity(); f.classList.toggle('is-bad', !ok); if (!ok && !bad) bad = f;
       });
-      if (bad) { status.textContent = bad.type === 'email' ? 'Il manque un e-mail valide.' : 'Il manque votre nom.'; bad.focus(); return; }
+      if (bad) { status.textContent = bad.type === 'email' ? T.badMail : T.badName; bad.focus(); return; }
       var btn = form.querySelector('button[type="submit"]');
-      btn.disabled = true; status.textContent = 'Envoi en cours…';
+      btn.disabled = true; status.textContent = T.sending;
       var data = new FormData(form);
-      if (+range.value >= +range.max) data.set('pages', range.max + ' ou plus');
+      if (+range.value >= +range.max) data.set('pages', range.max + ' ou plus');   // en français pour la boîte mail
       fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
         .then(function (r) {
           if (!r.ok) throw new Error();
@@ -320,7 +354,7 @@
           done.removeAttribute('inert'); done.classList.add('is-on');
           form.classList.add('is-sent'); qbar.style.transform = 'scaleX(1)';
         })
-        .catch(function () { status.textContent = 'Oups, l’envoi a échoué. Écrivez-nous directement par e-mail.'; })
+        .catch(function () { status.textContent = T.fail; })
         .then(function () { btn.disabled = false; });
     });
   }

@@ -6,6 +6,9 @@
 <title>Relief — Création de sites internet à Fribourg | Studio web suisse</title>
 <meta name="description" content="Relief, studio web à Belfaux (Fribourg) : sites vitrines, landing pages, refontes, boutiques en ligne et sites avec abonnement. Devis gratuit sous 48 h.">
 <link rel="canonical" href="https://darkospasenov.github.io/relief/">
+<link rel="alternate" hreflang="fr-CH" href="https://darkospasenov.github.io/relief/">
+<link rel="alternate" hreflang="de-CH" href="https://darkospasenov.github.io/relief/de/">
+<link rel="alternate" hreflang="x-default" href="https://darkospasenov.github.io/relief/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#EAF3F8">
 <link rel="icon" href="assets/logo-relief.svg" type="image/svg+xml">
@@ -22,10 +25,10 @@
 <link rel="preload" href="assets/fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/relief.css?v=20261130c">
-<script defer src="site-config.js?v=20261130b"></script>
-<script defer src="assets/relief-ui.js?v=20261130b"></script>
-<script type="module" src="assets/relief-3d.min.js?v=20261130b"></script>
+<link rel="stylesheet" href="assets/relief.css?v=20261201a">
+<script defer src="site-config.js?v=20261201a"></script>
+<script defer src="assets/relief-ui.js?v=20261201a"></script>
+<script type="module" src="assets/relief-3d.min.js?v=20261201a"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"ProfessionalService","@id":"https://darkospasenov.github.io/relief/#studio","name":"Relief","description":"Studio web suisse : création de sites internet sur mesure à Fribourg.","url":"https://darkospasenov.github.io/relief/","logo":"https://darkospasenov.github.io/relief/assets/favicon.png","image":"https://darkospasenov.github.io/relief/assets/og-image.jpg","email":"info@ds-digital.ch","address":{"@type":"PostalAddress","streetAddress":"Route de Lossy 39","postalCode":"1782","addressLocality":"Belfaux","addressRegion":"FR","addressCountry":"CH"},"areaServed":[{"@type":"AdministrativeArea","name":"Canton de Fribourg"},{"@type":"Country","name":"Suisse"}],"knowsLanguage":"fr","founder":{"@type":"Person","name":"Darko Spasenov"},"employee":[{"@type":"Person","name":"Darko Spasenov","jobTitle":"Fondateur et créateur de site web"},{"@type":"Person","name":"Boris Stankovski","jobTitle":"Créateur de site web"},{"@type":"Person","name":"Maik Haufschmid","jobTitle":"Responsable commercial"}],
@@ -61,6 +64,7 @@
       <a href="#methode">Méthode</a>
       <a href="#faq">FAQ</a>
     </nav>
+    <a class="lang" href="de/" hreflang="de" lang="de" aria-label="Deutsch">DE</a>
     <a class="btn btn-ink btn-sm" href="#contact">Démarrer un projet</a>
     <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" data-burger><span></span><span></span></button>
   </div>
@@ -71,6 +75,7 @@
     <a href="#methode">Méthode</a>
     <a href="#faq">FAQ</a>
     <a href="#contact">Contact</a>
+    <a class="lang-m" href="de/" hreflang="de" lang="de">Deutsch</a>
   </div>
 </header>
 
@@ -86,6 +91,7 @@
           <a class="btn btn-red" href="#contact">Parler de mon projet <span aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="#sommets">Voir nos sites</a>
         </div>
+        <p class="dispo" data-dispo hidden><i aria-hidden="true"></i><span data-dispo-txt></span></p>
       </div>
     </div>
     <!-- bas de l'écran d'accueil : les derniers sites, en vignettes -->
@@ -366,6 +372,7 @@
           <h2 class="sec-title">Au <em>sommet.</em></h2>
           <a class="contact-mail" data-email href="mailto:info@ds-digital.ch">info@ds-digital.ch</a>
           <p class="contact-48"><span class="blaze" aria-hidden="true"></span>Devis gratuit sous 48 h</p>
+          <p class="dispo dispo-sm" data-dispo hidden><i aria-hidden="true"></i><span data-dispo-txt></span></p>
         </div>
         <form class="form quiz" data-form data-quiz action="https://formspree.io/f/xzebjypp" method="POST" novalidate>
           <input type="hidden" name="_subject" value="Nouvelle demande — site Relief">
@@ -445,6 +452,12 @@
     <a class="logo" href="#top"><img src="assets/logo-relief.svg" alt="" width="26" height="26"><span>relief<b>.</b></span></a>
     <p>Studio web · Route de Lossy 39, 1782 Belfaux</p>
     <nav aria-label="Liens légaux"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a></nav>
+    <ul class="scores" aria-label="Notes Google Lighthouse de ce site">
+      <li><b>100</b><span>Accessibilité</span></li>
+      <li><b>100</b><span>Bonnes pratiques</span></li>
+      <li><b>100</b><span>SEO</span></li>
+      <li class="scores-src">Google Lighthouse</li>
+    </ul>
     <p class="copy">© <span data-year>2026</span> Relief</p>
   </div>
 </footer>

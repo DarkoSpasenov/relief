@@ -339,7 +339,8 @@ function start(renderer) {
   const altiN = document.querySelector('[data-alti-n]');
   const altiBar = document.querySelector('[data-alti-bar]');
   const altiZone = document.querySelector('[data-alti-zone]');
-  const ZONES = ['Vallée', 'Alpage', 'Glacier', 'Sommet'];
+  const DE = /^de/i.test(document.documentElement.lang);   // version allemande : /de/
+  const ZONES = DE ? ['Tal', 'Alp', 'Gletscher', 'Gipfel'] : ['Vallée', 'Alpage', 'Glacier', 'Sommet'];
   let stage = -1, shownAlt = -1, zone = -1;
   function setStage(n) {
     if (n === stage) return; stage = n;
@@ -401,7 +402,7 @@ function start(renderer) {
     camera.position.copy(camPos); camera.lookAt(camLook);
 
     const alt = Math.round((560 + prog * (4478 - 560)) / 10) * 10;   // 4478 m : l'altitude du Cervin
-    if (alt !== shownAlt && altiN) { shownAlt = alt; altiN.textContent = alt.toLocaleString('fr-CH'); if (altiBar) altiBar.style.transform = 'scaleY(' + Math.max(0.03, prog).toFixed(3) + ')'; }
+    if (alt !== shownAlt && altiN) { shownAlt = alt; altiN.textContent = alt.toLocaleString(DE ? 'de-CH' : 'fr-CH'); if (altiBar) altiBar.style.transform = 'scaleY(' + Math.max(0.03, prog).toFixed(3) + ')'; }
 
     const zn = prog < 0.22 ? 0 : prog < 0.56 ? 1 : prog < 0.94 ? 2 : 3;
     if (zn !== zone) { zone = zn; if (altiZone) altiZone.textContent = ZONES[zn]; document.documentElement.classList.toggle('at-summit', zn === 3); }

@@ -26,6 +26,12 @@ window.DS_CONFIG = {
      Endpoint Formspree utilisé par le formulaire de contact.
      Les demandes sont configurées côté Formspree pour arriver sur
      info@ds-digital.ch.                                              */
-  formspreeEndpoint: 'https://formspree.io/f/xzebjypp'
+  formspreeEndpoint: 'https://formspree.io/f/xzebjypp',
+
+  /* --- 5. PLACES LIBRES (affichées sur l'accueil et au contact) -------
+     places : nombre de projets qu'on peut encore prendre (0 = on cache).
+     mois   : numéro du mois (1 = janvier … 12 = décembre).
+              Laisse 0 pour afficher automatiquement le mois prochain.  */
+  disponibilite: { places: 2, mois: 0 }
 
 };
