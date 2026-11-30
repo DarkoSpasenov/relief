@@ -640,6 +640,8 @@ body.ascent{background:#DCEBF3}
 @media (max-width:760px) and (prefers-reduced-motion:no-preference){
   html{scroll-snap-type:y mandatory}
   .snap-mark{position:absolute;left:0;width:1px;height:1px;pointer-events:none;visibility:hidden;scroll-snap-align:start;scroll-snap-stop:always}
+  /* dernier arrêt : tout en bas de la page (pied de page), sinon le contact bloque la descente */
+  .footer{scroll-snap-align:end}
 }
 
 /* flèche « remonter tout en haut », à côté de l'altimètre (26.11) */
@@ -766,7 +768,13 @@ main{counter-reset:sec}
 @media (prefers-reduced-motion:reduce){.q-step,.q-step.is-on{transform:none;transition:opacity .2s,visibility 0s}}
 .contact-card .contact-copy .contact-48{color:var(--ink-2)}
 .quiz .q-range{padding:0;border:0;border-radius:0;background:transparent}
-@media (max-width:760px){.quiz{padding-bottom:46px}}
+@media (max-width:760px){
+  .quiz{padding-bottom:40px}
+  .q-opt{min-height:80px;gap:7px;padding:12px 6px}
+  .q-ico{width:34px;height:34px;border-radius:10px}
+  .q-tall{min-height:130px}
+  .q-tall .q-ico{width:46px;height:46px}
+}
 /* formulaire : mêmes capitales condensées que les titres */
 .q-title{font-family:var(--display);font-weight:900;font-stretch:var(--cond);text-transform:uppercase;font-synthesis:none;font-size:clamp(30px,3.4vw,42px);line-height:.92;letter-spacing:0}
 .q-big{font-weight:900;font-stretch:var(--cond);letter-spacing:0}
