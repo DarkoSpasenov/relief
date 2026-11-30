@@ -640,8 +640,6 @@ body.ascent{background:#DCEBF3}
 @media (max-width:760px) and (prefers-reduced-motion:no-preference){
   html{scroll-snap-type:y mandatory}
   .snap-mark{position:absolute;left:0;width:1px;height:1px;pointer-events:none;visibility:hidden;scroll-snap-align:start;scroll-snap-stop:always}
-  /* dernier arrêt : tout en bas de la page (pied de page), sinon le contact bloque la descente */
-  .footer{scroll-snap-align:end}
 }
 
 /* flèche « remonter tout en haut », à côté de l'altimètre (26.11) */

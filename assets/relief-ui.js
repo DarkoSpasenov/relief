@@ -119,14 +119,17 @@
       marks[i].style.top = y + 'px';
       if (owners[i]) { owners[i].classList.add('snap-pt'); owners[i].dataset.snapY = y; }
     });
-    /* bas de page : si le pied de page est loin sous le contact (petit téléphone), des arrêts
-       intermédiaires évitent que l'aimant ramène toujours au formulaire */
+    /* bas de page : un arrêt tout en bas, et sur petit téléphone des arrêts intermédiaires,
+       sinon l'aimant ramène toujours au formulaire et on ne voit jamais le pied de page */
     extra.forEach(function (mk) { mk.remove(); }); extra = [];
     var endY = document.documentElement.scrollHeight - vh, lastY = ys[ys.length - 1], step = vh * 0.7;
-    for (var y2 = lastY + step; y2 < endY - vh * 0.3; y2 += step) {
+    var stops = [];
+    for (var y2 = lastY + step; y2 < endY - vh * 0.3; y2 += step) stops.push(y2);
+    if (endY > lastY + 2) stops.push(endY);   // dernier arrêt : tout en bas (pied de page)
+    stops.forEach(function (y3) {
       var mk2 = document.createElement('i'); mk2.className = 'snap-mark'; mk2.setAttribute('aria-hidden', 'true');
-      mk2.style.top = Math.round(y2) + 'px'; document.body.appendChild(mk2); extra.push(mk2);
-    }
+      mk2.style.top = Math.round(y3) + 'px'; document.body.appendChild(mk2); extra.push(mk2);
+    });
   }
   var snapT; function askSnaps() { clearTimeout(snapT); snapT = setTimeout(layoutSnaps, 120); }
   window.addEventListener('resize', function () { if (window.innerWidth !== lastW) { lastW = window.innerWidth; askSnaps(); } }); window.addEventListener('load', layoutSnaps);
