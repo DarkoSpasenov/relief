@@ -15,7 +15,7 @@ assets/relief-ui.js     Menu, ordinateurs 3D qui s'ouvrent, cartes inclinables, 
 assets/relief-3d.min.js Paysage alpin 3D du hero (three.js), version compilée
 src/relief-3d.js        Source lisible de la scène 3D
 assets/work/            Captures des sites réalisés (1280×800, .webp)
-assets/fonts/           Polices Bricolage Grotesque + Inter, hébergées sur le site
+assets/fonts/           Polices Mona Sans (titres) + Bricolage Grotesque (logo) + Inter, hébergées sur le site
 
 AJOUTER UNE RÉALISATION
 -----------------------
