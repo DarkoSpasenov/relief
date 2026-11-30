@@ -21,9 +21,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/relief.css?v=20261127a">
+<link rel="stylesheet" href="assets/relief.css?v=20261130a">
 <script defer src="site-config.js?v=20261127a"></script>
-<script defer src="assets/relief-ui.js?v=20261127a"></script>
+<script defer src="assets/relief-ui.js?v=20261130a"></script>
 <script type="module" src="assets/relief-3d.min.js?v=20261127a"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -204,11 +204,11 @@
       </div>
       <div class="voies" data-scroll>
         <ol class="voies-list">
-          <li><a href="#contact"><span class="v-n">01</span><span class="v-t">Site vitrine</span><span class="v-d">Présenter votre entreprise, simplement.</span><span class="v-go" aria-hidden="true">→</span></a></li>
-          <li><a href="#contact"><span class="v-n">02</span><span class="v-t">Landing page</span><span class="v-d">Une page, un objectif : des demandes.</span><span class="v-go" aria-hidden="true">→</span></a></li>
-          <li><a href="#contact"><span class="v-n">03</span><span class="v-t">Refonte</span><span class="v-d">Votre site actuel, en mieux.</span><span class="v-go" aria-hidden="true">→</span></a></li>
-          <li><a href="#contact"><span class="v-n">04</span><span class="v-t">Boutique en ligne</span><span class="v-d">Vendre vos produits 24 h/24.</span><span class="v-go" aria-hidden="true">→</span></a></li>
-          <li><a href="#contact"><span class="v-n">05</span><span class="v-t">Site avec abonnement</span><span class="v-d">Membres, inscriptions et paiements en ligne.</span><span class="v-go" aria-hidden="true">→</span></a></li>
+          <li><a href="#contact" data-projet="Site vitrine"><span class="v-n">01</span><span class="v-t">Site vitrine</span><span class="v-d">Présenter votre entreprise, simplement.</span><span class="v-go" aria-hidden="true">→</span></a></li>
+          <li><a href="#contact" data-projet="Landing page"><span class="v-n">02</span><span class="v-t">Landing page</span><span class="v-d">Une page, un objectif : des demandes.</span><span class="v-go" aria-hidden="true">→</span></a></li>
+          <li><a href="#contact" data-projet="Refonte"><span class="v-n">03</span><span class="v-t">Refonte</span><span class="v-d">Votre site actuel, en mieux.</span><span class="v-go" aria-hidden="true">→</span></a></li>
+          <li><a href="#contact" data-projet="Boutique en ligne"><span class="v-n">04</span><span class="v-t">Boutique en ligne</span><span class="v-d">Vendre vos produits 24 h/24.</span><span class="v-go" aria-hidden="true">→</span></a></li>
+          <li><a href="#contact" data-projet="Site avec abonnement"><span class="v-n">05</span><span class="v-t">Site avec abonnement</span><span class="v-d">Membres, inscriptions et paiements en ligne.</span><span class="v-go" aria-hidden="true">→</span></a></li>
         </ol>
         <div class="voies-foot">
           <p><b>Devis gratuit</b> sous 48 h, sans engagement.</p>
@@ -366,13 +366,67 @@
           <a class="contact-mail" data-email href="mailto:info@ds-digital.ch">info@ds-digital.ch</a>
           <p class="contact-48"><span class="blaze" aria-hidden="true"></span>Devis gratuit sous 48 h</p>
         </div>
-        <form class="form" data-form action="https://formspree.io/f/xzebjypp" method="POST">
+        <form class="form quiz" data-form data-quiz action="https://formspree.io/f/xzebjypp" method="POST" novalidate>
           <input type="hidden" name="_subject" value="Nouvelle demande — site Relief">
-          <input name="nom" type="text" autocomplete="name" required placeholder="Nom" aria-label="Nom">
-          <input name="email" type="email" autocomplete="email" required placeholder="E-mail" aria-label="E-mail">
-          <textarea name="message" rows="3" required placeholder="Votre projet" aria-label="Votre projet"></textarea>
-          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-          <button class="btn btn-red" type="submit">Envoyer <span aria-hidden="true">→</span></button>
+          <div class="q-top">
+            <button class="q-back" type="button" data-q-back>← Retour</button>
+            <span class="q-count"><b data-q-n>1</b> / 5</span>
+          </div>
+          <div class="q-bar" aria-hidden="true"><i data-q-bar></i></div>
+
+          <div class="q-steps">
+            <fieldset class="q-step is-on" data-q-step>
+              <legend class="q-title">Quel <em>projet</em> ?</legend>
+              <div class="q-grid">
+                <label class="q-opt"><input type="radio" name="projet" value="Site vitrine"><span class="q-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span>Site vitrine</span></label>
+                <label class="q-opt"><input type="radio" name="projet" value="Landing page"><span class="q-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/></svg></span><span>Landing page</span></label>
+                <label class="q-opt"><input type="radio" name="projet" value="Refonte"><span class="q-ico"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></svg></span><span>Refonte</span></label>
+                <label class="q-opt"><input type="radio" name="projet" value="Boutique en ligne"><span class="q-ico"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span>Boutique</span></label>
+                <label class="q-opt"><input type="radio" name="projet" value="Site avec abonnement"><span class="q-ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 6.5a3 3 0 0 1 0 5.8M17.5 14.5A5 5 0 0 1 20.5 19"/></svg></span><span>Abonnement</span></label>
+                <label class="q-opt"><input type="radio" name="projet" value="Pas encore d’idée"><span class="q-ico"><svg viewBox="0 0 24 24"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/><circle cx="12" cy="12" r="3.5"/></svg></span><span>Je ne sais pas</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="q-step" data-q-step>
+              <legend class="q-title">Combien de <em>pages</em> ?</legend>
+              <output class="q-big" data-q-out><b data-q-val>5</b> <span data-q-unit>pages</span></output>
+              <input class="q-range" type="range" name="pages" min="1" max="15" value="5" step="1" aria-label="Nombre de pages" data-q-range>
+              <div class="q-scale" aria-hidden="true"><span>1</span><span>15+</span></div>
+              <button class="btn btn-ink q-next" type="button" data-q-next>Continuer <span aria-hidden="true">→</span></button>
+            </fieldset>
+
+            <fieldset class="q-step" data-q-step>
+              <legend class="q-title">Pour <em>quand</em> ?</legend>
+              <div class="q-list">
+                <label class="q-row"><input type="radio" name="delai" value="Dès que possible"><span class="q-ico"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span>Dès que possible</span><i aria-hidden="true">→</i></label>
+                <label class="q-row"><input type="radio" name="delai" value="Dans 1 à 2 mois"><span class="q-ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span>Dans 1 à 2 mois</span><i aria-hidden="true">→</i></label>
+                <label class="q-row"><input type="radio" name="delai" value="Pas pressé"><span class="q-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span>Pas pressé</span><i aria-hidden="true">→</i></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="q-step" data-q-step>
+              <legend class="q-title">Textes et <em>photos</em> ?</legend>
+              <div class="q-duo">
+                <label class="q-opt q-tall"><input type="radio" name="contenus" value="Prêts"><span class="q-ico"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>J’ai tout</span></label>
+                <label class="q-opt q-tall"><input type="radio" name="contenus" value="À créer avec Relief"><span class="q-ico"><svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="m14 7 3 3"/></svg></span><span>On les crée ensemble</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="q-step q-last" data-q-step>
+              <legend class="q-title">Dernière <em>étape.</em></legend>
+              <input name="nom" type="text" autocomplete="name" required placeholder="Nom" aria-label="Nom">
+              <input name="email" type="email" autocomplete="email" required placeholder="E-mail" aria-label="E-mail">
+              <textarea name="message" rows="2" placeholder="Un mot sur votre projet (facultatif)" aria-label="Un mot sur votre projet"></textarea>
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+              <button class="btn btn-red" type="submit">Recevoir mon devis <span aria-hidden="true">→</span></button>
+            </fieldset>
+
+            <div class="q-step q-done" data-q-done>
+              <span class="q-flag" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 21V3M6 4h12l-3 4 3 4H6"/></svg></span>
+              <p class="q-title">Merci, <em>c’est parti !</em></p>
+              <p class="q-sub">Votre devis arrive sous 48 h.</p>
+            </div>
+          </div>
           <p class="form-status" data-form-status role="status"></p>
         </form>
       </div>

@@ -250,17 +250,75 @@
     });
   }
 
-  /* ---------- formulaire (Formspree) ---------- */
-  if (form && window.fetch) {
+  /* ---------- formulaire : 5 questions, une par écran (Formspree) ---------- */
+  if (form && form.hasAttribute('data-quiz')) {
+    var steps = [].slice.call(form.querySelectorAll('[data-q-step]'));
+    var done = form.querySelector('[data-q-done]');
     var status = form.querySelector('[data-form-status]');
+    var qn = form.querySelector('[data-q-n]'), qbar = form.querySelector('[data-q-bar]');
+    var range = form.querySelector('[data-q-range]'), qval = form.querySelector('[data-q-val]'), qunit = form.querySelector('[data-q-unit]');
+    var at = 0, navKey = false;
+    var go = function (n, noFocus) {
+      at = Math.max(0, Math.min(steps.length - 1, n));
+      steps.forEach(function (st, i) {
+        st.classList.toggle('is-on', i === at); st.classList.toggle('is-past', i < at);
+        st.toggleAttribute('inert', i !== at);
+      });
+      done.toggleAttribute('inert', true);
+      form.setAttribute('data-at', at);
+      qn.textContent = at + 1; qbar.style.transform = 'scaleX(' + ((at + 1) / steps.length) + ')';
+      if (!noFocus) setTimeout(function () {
+        var f = steps[at].querySelector('input:checked') || steps[at].querySelector('input:not([type=hidden]):not(.hp),textarea');
+        if (f) f.focus({ preventScroll: true });
+      }, 420);
+    };
+    var paint = function () {
+      var v = +range.value, pc = (v - range.min) / (range.max - range.min) * 100;
+      range.style.setProperty('--v', pc + '%');
+      qval.textContent = v >= +range.max ? range.max + '+' : v;
+      qunit.textContent = v > 1 ? 'pages' : 'page';
+    };
+    range.addEventListener('input', paint); paint();
+    /* un choix = on passe à la question suivante (pas avec les flèches du clavier) */
+    form.addEventListener('keydown', function (e) {
+      navKey = /^Arrow/.test(e.key);
+      if (e.key === 'Enter' && e.target.type === 'radio') { e.preventDefault(); e.target.checked = true; go(at + 1); }
+      if (e.key === 'Enter' && e.target === range) { e.preventDefault(); go(at + 1); }
+    });
+    form.addEventListener('pointerdown', function () { navKey = false; });
+    form.addEventListener('change', function (e) {
+      if (e.target.type !== 'radio' || navKey) return;
+      setTimeout(function () { go(at + 1); }, 260);
+    });
+    form.querySelector('[data-q-next]').addEventListener('click', function () { go(at + 1); });
+    form.querySelector('[data-q-back]').addEventListener('click', function () { go(at - 1); });
+    /* « Nos voies » : le type de site est déjà choisi, on démarre à la question 2 */
+    [].forEach.call(document.querySelectorAll('[data-projet]'), function (a) {
+      a.addEventListener('click', function () {
+        var r = form.querySelector('input[name="projet"][value="' + a.getAttribute('data-projet') + '"]');
+        if (r) { r.checked = true; go(1, true); }
+      });
+    });
+    go(0, true);
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      var bad = null;
+      [].forEach.call(steps[steps.length - 1].querySelectorAll('[required]'), function (f) {
+        var ok = f.checkValidity(); f.classList.toggle('is-bad', !ok); if (!ok && !bad) bad = f;
+      });
+      if (bad) { status.textContent = bad.type === 'email' ? 'Il manque un e-mail valide.' : 'Il manque votre nom.'; bad.focus(); return; }
       var btn = form.querySelector('button[type="submit"]');
       btn.disabled = true; status.textContent = 'Envoi en cours…';
-      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      var data = new FormData(form);
+      if (+range.value >= +range.max) data.set('pages', range.max + ' ou plus');
+      fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
         .then(function (r) {
           if (!r.ok) throw new Error();
-          form.reset(); status.textContent = 'Merci ! Votre message est bien parti.';
+          status.textContent = '';
+          steps.forEach(function (st) { st.classList.remove('is-on'); st.classList.add('is-past'); st.setAttribute('inert', ''); });
+          done.removeAttribute('inert'); done.classList.add('is-on');
+          form.classList.add('is-sent'); qbar.style.transform = 'scaleX(1)';
         })
         .catch(function () { status.textContent = 'Oups, l’envoi a échoué. Écrivez-nous directement par e-mail.'; })
         .then(function () { btn.disabled = false; });
