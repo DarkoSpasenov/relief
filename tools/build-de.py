@@ -14,7 +14,7 @@ BASE = 'https://darkospasenov.github.io/relief/'
 # (français, allemand) : remplacés dans cet ordre, texte exact
 T = [
   # --- en-tête, référencement ---
-  ('<html lang="fr-CH">', '<html lang="de-CH">'),
+  ('<html lang="fr-CH" class="cv-init">', '<html lang="de-CH" class="cv-init">'),
   ('Relief — Création de sites internet à Fribourg | Studio web suisse', 'Relief — Websites aus Freiburg | Schweizer Webstudio'),
   ('Relief, studio web à Belfaux (Fribourg) : sites vitrines, landing pages, refontes, boutiques en ligne et sites avec abonnement. Devis gratuit sous 48 h.',
    'Relief, Webstudio in Belfaux (Freiburg): Firmenwebsites, Landingpages, Redesigns, Onlineshops und Websites mit Abo. Kostenlose Offerte in 48 Std.'),
@@ -156,6 +156,7 @@ T = [
   ('>Mentions légales</a>', '>Impressum</a>'),
   ('>Confidentialité</a>', '>Datenschutz</a>'),
   ('aria-label="Notes Google Lighthouse de ce site"', 'aria-label="Google-Lighthouse-Werte dieser Website"'),
+  ('<span>Vitesse</span></li>', '<span>Tempo</span></li>'),
   ('<span>Accessibilité</span>', '<span>Barrierefreiheit</span>'),
   ('<span>Bonnes pratiques</span>', '<span>Best Practices</span>'),
 ]
@@ -169,7 +170,9 @@ for fr, de in T:
     html = html.replace(fr, de)
 
 # chemins : la page allemande est dans /de/
-html = re.sub(r'(src|href)="(assets/|site-config\.js|mentions-legales\.html|confidentialite\.html)', r'\1="../\2', html)
+html = re.sub(r'(src|href|data-src|data-lz-src)="(assets/|site-config\.js|mentions-legales\.html|confidentialite\.html)', r'\1="../\2', html)
+
+html = re.sub(r'data-lz-srcset="([^"]*)"', lambda m: 'data-lz-srcset="' + m.group(1).replace('assets/', '../assets/') + '"', html)
 
 # garde-fou : il ne doit plus rester de français visible
 leftovers = [w for w in ['Devis', 'Réalisations', 'sommet.', 'Démarrer', 'Combien', 'Retour', 'Envoyer', 'Méthode<'] if w in html]

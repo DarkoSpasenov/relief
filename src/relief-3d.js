@@ -361,7 +361,7 @@ function start(renderer) {
     const t = reduce ? 99 : frozen !== null ? frozen : (now - t0) / 1000;
 
     /* construction (accélérée : ~1,8 s au lieu de 4,3 s) */
-    const b = frozen !== null ? t : t * 2.4;
+    const b = frozen !== null ? t : window.reliefSkipIntro ? 99 : t * 2.4;   // chargée au premier geste : déjà construite
     land.scale.y = 0.02 + 0.98 * ease(b / 1.3);
     wire.material.opacity = 0.6 * (1 - ease((b - 1.5) / 1.1));
     wire.visible = wire.material.opacity > 0.01;

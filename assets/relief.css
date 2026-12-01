@@ -2,8 +2,8 @@
    RELIEF — studio web suisse
    Thème alpin : neige, ciel de glacier, sapin, rouge suisse
    ========================================================== */
-@font-face{font-family:"Bricolage";src:url("fonts/bricolage.woff2") format("woff2");font-weight:200 800;font-display:swap}
-@font-face{font-family:"Inter";src:url("fonts/inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Bricolage";src:url("fonts/bricolage.woff2") format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonts/inter.woff2") format("woff2");font-weight:400 800;font-display:swap}
 
 :root{
   --bg:#F6F9FA;          /* neige */
@@ -89,6 +89,12 @@ button{font:inherit;cursor:pointer}
 .hero{position:relative;min-height:100svh;padding:130px 0 0;display:flex;flex-direction:column}
 /* le monde 3D reste fixe derrière la page : le défilement fait monter la caméra */
 .world{position:fixed;inset:0;height:100lvh;z-index:-1;background:linear-gradient(180deg,#9FD0EA 0%,#C6E3F1 38%,#DCEBF3 62%,#DCEBF3 100%);pointer-events:none}
+/* image fixe de la montagne : affichée tout de suite, la 3D la remplace en fondu dès qu'on touche la page */
+.world::before{content:"";position:absolute;inset:0;background:url("poster-d.webp") 50% 100%/cover no-repeat;opacity:0;transition:opacity .5s}
+@media (max-aspect-ratio:3/4){.world::before{background-image:url("poster-m.webp")}}
+html:not(.poster-on) .world::before{background-image:none}   /* image demandée juste après le premier affichage */
+.poster-on .world::before{opacity:1}
+.no-webgl .world::before{display:none}
 .sun{position:absolute;right:9%;top:13%;width:min(15vw,170px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#FFFDF2 0 38%,rgba(255,244,205,.75) 40%,rgba(255,244,205,0) 70%)}
 .world canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s}
 .webgl-ready .world canvas{opacity:1}
@@ -311,7 +317,7 @@ body.ascent{background:#DCEBF3}
 /* ---------- finitions ---------- */
 .hero-title .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.12em;margin-bottom:-.12em}
 .hero-title .w>span{display:inline-block;animation:wordUp .9s var(--ease) both}
-@keyframes wordUp{from{transform:translateY(105%) rotate(4deg)}to{transform:none}}
+@keyframes wordUp{from{transform:translateY(45%) rotate(3deg)}to{transform:none}}
 .alti-txt em{display:block;margin-top:5px;font-style:normal;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
 /* arrivée au sommet : une pluie de confettis rouges et blancs */
 .confetti{position:fixed;inset:0;z-index:45;pointer-events:none;opacity:0;
@@ -658,7 +664,9 @@ body.ascent{background:#DCEBF3}
 /* ==========================================================
    ÉCRITURE (29.11) : titres en grandes capitales grasses et condensées
    ========================================================== */
-@font-face{font-family:"Mona";src:url("fonts/mona.woff2") format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+/* Mona Sans en deux fichiers légers : capitales condensées des titres (900, 78 %) et largeur normale (700 à 900) */
+@font-face{font-family:"Mona";src:url("fonts/mona-cond.woff2") format("woff2");font-weight:900;font-stretch:78%;font-display:swap}
+@font-face{font-family:"Mona";src:url("fonts/mona.woff2") format("woff2");font-weight:700 900;font-stretch:100%;font-display:swap}
 :root{--display:"Mona","Bricolage",ui-sans-serif,system-ui,sans-serif;--cond:78%}
 .logo{font-family:"Bricolage",var(--display)}
 .hero-title,.ascent .sec-head .sec-title,.climb-copy h3,.guide-name,.mate-name,.stage h3,.contact-card .sec-title,.v-t{
@@ -805,3 +813,8 @@ main{counter-reset:sec}
 @media (max-width:760px){.scores{gap:10px 14px}.scores .scores-src{margin-left:0;width:100%}}
 .contact-card .contact-copy .dispo{width:100%;color:var(--ink-2);font-size:11px;letter-spacing:.1em}
 @media (max-width:760px){.scores b{width:34px;height:34px;font-size:12px}.scores li{font-size:10.5px;gap:7px}}
+
+/* premier affichage : seul l'écran d'accueil est mis en page, le reste juste après (relief-ui.js enlève cv-init) */
+html.cv-init main>section:not(.hero),html.cv-init .footer{content-visibility:auto;contain-intrinsic-size:auto 900px}
+.logo-word{display:block;height:1.2em;width:auto;fill:currentColor}   /* « relief. » dessiné (police Bricolage) : pas de police à charger pour le logo */
+.alti-txt b{font-weight:900;font-stretch:78%}   /* même fichier de police que les titres */

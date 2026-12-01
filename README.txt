@@ -36,6 +36,17 @@ PLACES LIBRES
 -------------
 Dans site-config.js, « disponibilite » : nombre de places et mois (0 = mois prochain automatique).
 
+VITESSE (Google Lighthouse 100)
+-------------------------------
+- assets/poster-d.webp / poster-m.webp : image fixe de la montagne, affichée tout de suite.
+  La 3D (relief-3d.min.js) se charge au premier geste (souris, toucher, molette, clavier) ou 6 s
+  après le chargement, déjà construite, et remplace l'image en fondu.
+  Si la scène 3D change : refaire les deux images (capture de la 3D avec ?build=99, sans le texte).
+- Images des réalisations et de l'équipe : attribut data-lz-src, chargées un écran avant d'y arriver.
+- Polices allégées (Latin seulement) : mona-cond.woff2 = titres (900, condensé), mona.woff2 = 700-900 normal.
+  Le mot « relief. » du logo est dessiné en SVG dans index.html (pas de police à charger).
+- Mesurer : npx lighthouse <url> --only-categories=performance (mobile) et --preset=desktop.
+
 RECOMPILER LA SCÈNE 3D (seulement si src/relief-3d.js change)
 ------------------------------------------------------------
   npm i three@0.169.0 esbuild

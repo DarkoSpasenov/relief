@@ -41,6 +41,48 @@
     });
   }
 
+  /* ---------- montagne 3D : chargée au premier geste (toucher, molette, souris, clavier, défilement)
+     ou quelques secondes après le chargement. Avant, une image fixe de la même montagne s'affiche :
+     la page apparaît tout de suite, même sur un téléphone lent. ---------- */
+  var heroCanvas = document.querySelector('[data-hero-canvas]');
+  /* l'image de la montagne arrive juste après le premier affichage du texte */
+  if (heroCanvas) requestAnimationFrame(function () { setTimeout(function () {
+    var im = new Image(), on = function () { document.documentElement.classList.add('poster-on'); };
+    im.onload = on; im.onerror = on;
+    im.src = (heroCanvas.getAttribute('data-src') || '').replace(/relief-3d[^/]*$/, '') +
+      (window.matchMedia('(max-aspect-ratio: 3/4)').matches ? 'poster-m.webp' : 'poster-d.webp');
+  }, 0); });
+  if (heroCanvas && heroCanvas.getAttribute('data-src')) {
+    var evs = ['pointerdown', 'touchstart', 'wheel', 'keydown', 'mousemove'];
+    var go3d = function () {
+      if (go3d.done) return; go3d.done = true;
+      evs.forEach(function (e) { window.removeEventListener(e, go3d, { passive: true }); });
+      var sc = document.createElement('script'); sc.type = 'module'; sc.src = heroCanvas.getAttribute('data-src');
+      document.head.appendChild(sc);
+    };
+    window.reliefSkipIntro = !/[?&]build=/.test(location.search);   // la montagne arrive déjà construite (comme l'image)
+    if (!window.reliefSkipIntro) go3d();
+    else {
+      evs.forEach(function (e) { window.addEventListener(e, go3d, { passive: true }); });
+      window.addEventListener('load', function () { setTimeout(go3d, 6000); });
+    }
+  }
+
+  /* ---------- images des réalisations et de l'équipe : chargées un écran avant d'arriver dessus,
+     jamais pendant le premier affichage de la page ---------- */
+  var lazies = [].slice.call(document.querySelectorAll('img[data-lz-src]'));
+  var showImg = function (im) {
+    if (im.getAttribute('data-lz-srcset')) im.srcset = im.getAttribute('data-lz-srcset');
+    im.addEventListener('load', function () { if (window.reliefAskSnaps) window.reliefAskSnaps(); });
+    im.src = im.getAttribute('data-lz-src'); im.removeAttribute('data-lz-src');
+  };
+  if ('IntersectionObserver' in window) {
+    var lio = new IntersectionObserver(function (en) {
+      en.forEach(function (x) { if (x.isIntersecting) { lio.unobserve(x.target); showImg(x.target); } });
+    }, { rootMargin: '120% 0px 120% 0px' });
+    window.addEventListener('load', function () { lazies.forEach(function (im) { lio.observe(im); }); });
+  } else lazies.forEach(showImg);
+
   /* ---------- navigation ---------- */
   var nav = document.querySelector('[data-nav]');
   var toTop = document.querySelector('[data-to-top]');
@@ -110,7 +152,7 @@
       if (a === q('.contact .contact-card')) m = navH + Math.max(12, avail - h - 20);
       ys.push(Math.max(0, docTop(a) - Math.round(m))); owners.push(a);
     });
-    var key = ys.join(',');
+    var key = ys.join(',') + '|' + document.documentElement.scrollHeight;
     if (key === snapKey) return;   // rien n'a changé : on ne touche à rien (sinon la page se recale)
     snapKey = key; snapYs = ys;
     while (marks.length < ys.length) { var mk = document.createElement('i'); mk.className = 'snap-mark'; mk.setAttribute('aria-hidden', 'true'); document.body.appendChild(mk); marks.push(mk); }
@@ -132,10 +174,12 @@
     });
   }
   var snapT; function askSnaps() { clearTimeout(snapT); snapT = setTimeout(layoutSnaps, 120); }
+  window.reliefAskSnaps = askSnaps;
   window.addEventListener('resize', function () { if (window.innerWidth !== lastW) { lastW = window.innerWidth; askSnaps(); } }); window.addEventListener('load', layoutSnaps);
   if (snapMq.addEventListener) snapMq.addEventListener('change', layoutSnaps);
   document.querySelectorAll('img').forEach(function (im) { if (!im.complete) im.addEventListener('load', askSnaps); });
-  layoutSnaps();
+  /* après la première image affichée : le calcul des arrêts ne retarde pas l'affichage de la page */
+  requestAnimationFrame(function () { setTimeout(function () { document.documentElement.classList.remove('cv-init'); layoutSnaps(); }, 0); });
 
   /* logo, flèche et liens du menu : défilement sans être bloqué par l'aimant des écrans */
   var root = document.documentElement, unlockT;
@@ -255,26 +299,8 @@
     });
   }
 
-  /* ---------- titre : les mots montent un par un ---------- */
-  document.querySelectorAll('[data-words]').forEach(function (h) {
-    if (reduce) return;
-    var n = 0;
-    (function split(node) {
-      Array.prototype.slice.call(node.childNodes).forEach(function (c) {
-        if (c.nodeType === 3) {
-          var frag = document.createDocumentFragment();
-          c.textContent.split(/(\s+)/).forEach(function (w) {
-            if (!w.trim()) { frag.appendChild(document.createTextNode(w)); return; }
-            var o = document.createElement('span'); o.className = 'w';
-            var i = document.createElement('span'); i.textContent = w; i.style.animationDelay = (0.15 + n++ * 0.07) + 's';
-            o.appendChild(i); frag.appendChild(o);
-          });
-          node.replaceChild(frag, c);
-        } else if (c.nodeType === 1) split(c);
-      });
-    })(h);
-    h.classList.add('is-split');
-  });
+  /* titre : les mots montent un par un : script en ligne juste après le <h1> (index.html),
+     pour que le titre s'affiche découpé dès la première image */
 
   /* ---------- boutons aimantés ---------- */
   if (finePointer && !reduce) {
