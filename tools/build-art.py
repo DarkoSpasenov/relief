@@ -8,7 +8,7 @@ Aucun chiffre ni résultat commercial : à compléter seulement avec des informa
 """
 import re, pathlib, html
 root = pathlib.Path(__file__).resolve().parent.parent
-V = '20261202o'
+V = '20261202p'
 src = (root / 'index.html').read_text()
 logo = re.search(r'<svg class="logo-word".*?</svg>', src, re.S).group(0)
 

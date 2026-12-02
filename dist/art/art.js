@@ -443,7 +443,7 @@
     var sw = 0; size(); sw = W;
     /* téléphone : la barre d'adresse qui apparaît / disparaît ne doit pas effacer la carte */
     /* au repos (ni défilement ni souris depuis 7 s), la carte s'arrête : la batterie et le processeur respirent */
-    var lastAct = performance.now(), asleep = false, sleepAt = 0;
+    var lastAct = -1e9, asleep = false, sleepAt = 0;   // au chargement : une image fixe, la carte ne coule qu'après un geste (scroll, souris, doigt)
     function wake() { lastAct = performance.now(); if (asleep && running) { asleep = false; t0 += performance.now() - sleepAt; requestAnimationFrame(frame); } }
     window.addEventListener('resize', function () { if (window.innerWidth !== sw || window.innerHeight > H + 40) { sw = window.innerWidth; H = 0; size(); wake(); } });
     function point(x, y) { tx = x; ty = y; tAmp = 1; wake(); }
