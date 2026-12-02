@@ -319,7 +319,17 @@
       var hc = heroCta ? heroCta.getBoundingClientRect().bottom : -1;
       mcta.classList.toggle('is-on', !menuOpen && hc < 0 && c > vh * 0.9);
     }
+    if (skip && !skipOff) {
+      var sa = sommets.getBoundingClientRect().top, sb = nextSec.getBoundingClientRect().top;
+      skip.classList.toggle('is-on', !menuOpen && sa < vh * 0.35 && sb > vh * 0.85);
+    }
   }
+  /* « Passer les réalisations » : visible seulement dans cette section, se masque avec × */
+  var skip = document.querySelector('[data-skip]'), sommets = document.getElementById('sommets'), nextSec = document.getElementById('expertises'), skipOff = false;
+  if (skip && sommets && nextSec) {
+    skip.hidden = false;
+    skip.querySelector('[data-skip-x]').addEventListener('click', function () { skipOff = true; skip.classList.remove('is-on'); });
+  } else skip = null;
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   /* le lien de la section en cours est souligné */
   var spy = [].slice.call(document.querySelectorAll('[data-spy]'));

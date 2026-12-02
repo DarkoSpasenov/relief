@@ -153,6 +153,14 @@ em{font-style:normal;color:var(--red)}
 .coords{position:absolute;z-index:2;left:max(var(--gut),calc(50% - 620px));bottom:22px;display:flex;gap:18px;font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#fff;opacity:.9}
 .hint{position:absolute;z-index:2;right:max(var(--gut),calc(50% - 620px));bottom:22px;font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#fff;opacity:.85}
 .hint-m{display:none}
+.skipper{position:fixed;z-index:45;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));display:flex;align-items:stretch;background:var(--ink);color:#fff;border-radius:999px;box-shadow:0 14px 30px -12px rgba(15,27,38,.55);transform:translate(-50%,calc(100% + 40px));opacity:0;pointer-events:none;transition:transform .45s var(--ease),opacity .3s}
+.skipper.is-on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.skipper-go{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 8px 0 22px;color:#fff;text-decoration:none;font:800 11.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.skipper-go span{color:var(--red);font-size:15px;transition:transform .25s}
+.skipper-go:hover span{transform:translateY(3px)}
+.skipper-x{width:46px;min-height:46px;border:0;border-left:1px solid rgba(255,255,255,.18);background:none;color:rgba(255,255,255,.75);font:400 22px/1 var(--sans);cursor:pointer;border-radius:0 999px 999px 0}
+.skipper-x:hover{color:#fff}
+.skipper :focus-visible{outline:2px solid var(--red);outline-offset:-4px}
 @media (hover:none),(pointer:coarse){.hint-d{display:none}.hint-m{display:inline}}
 
 /* ---------- sections ---------- */
@@ -544,6 +552,7 @@ em{font-style:normal;color:var(--red)}
   .foot-legal p{width:100%}
   .mcta{display:flex;position:fixed;z-index:50;left:var(--gut);right:var(--gut);bottom:calc(12px + env(safe-area-inset-bottom));align-items:center;justify-content:center;gap:12px;min-height:54px;background:var(--red);color:#fff;font:800 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;box-shadow:0 14px 30px -12px rgba(15,27,38,.55);transform:translateY(calc(100% + 30px));transition:transform .45s var(--ease)}
   .mcta.is-on{transform:none}
+  .skipper{bottom:calc(78px + env(safe-area-inset-bottom))}
 }
 @media (max-width:380px){
   .q-grid{gap:6px}
