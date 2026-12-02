@@ -139,7 +139,7 @@ em{font-style:normal;color:var(--red)}
 .hero-team{display:inline-flex;align-items:center;gap:14px;margin-top:26px;padding:8px 18px 8px 8px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.9);transition:border-color .3s}
 .hero-team:hover{border-color:var(--ink)}
 .faces{display:flex;flex:none}
-.faces img{width:44px;height:44px;border-radius:50%;border:2px solid #fff;object-fit:cover;background:var(--b1)}
+.faces img{width:46px;height:46px;border-radius:50%;border:2.5px solid #fff;object-fit:cover;background:#4a4d52;box-shadow:0 2px 6px rgba(15,27,38,.18)}
 .faces img+img{margin-left:-12px}
 .hero-team-t{display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.35;color:var(--ink-2)}
 .hero-team-t b{font-size:14px;color:var(--ink)}
@@ -518,8 +518,8 @@ em{font-style:normal;color:var(--red)}
   .xp-d{font-size:15px}
   .incl ul{display:grid;gap:10px}
   .team{grid-template-columns:1fr;gap:22px}
-  .mate,.mate:nth-child(2),.mate:nth-child(3){display:grid;grid-template-columns:44% minmax(0,1fr);grid-template-rows:1fr auto auto auto;column-gap:18px;margin-top:0}
-  .mate-pic{grid-row:1/5}
+  .mate,.mate:nth-child(2),.mate:nth-child(3){display:grid;grid-template-columns:44% minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:18px;margin-top:0}
+  .mate-pic{grid-row:1/6}
   .mate-n{grid-row:2;margin:0}
   .mate-name{grid-row:3}
   .mate-role{grid-row:4}
