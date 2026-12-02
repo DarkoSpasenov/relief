@@ -131,7 +131,7 @@ em{font-style:normal;color:var(--red)}
 .hero-in{position:relative;z-index:2;padding-top:clamp(112px,15vh,160px);padding-bottom:40vh}
 .tag{display:flex;flex-wrap:wrap;gap:6px 0;margin-bottom:22px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
 .tag span+span::before{content:"";display:inline-block;width:26px;height:1.5px;margin:0 14px 3px;background:var(--red);vertical-align:middle}
-.hero-title{max-width:12ch;font-size:clamp(50px,6.2vw,96px);line-height:.88}
+.hero-title{max-width:14ch;font-size:clamp(50px,5.8vw,92px);line-height:.88}
 .hero-lead{max-width:44ch;margin-top:24px;font-size:clamp(16.5px,1.35vw,19px);line-height:1.55;color:var(--ink-2)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .hero-proof{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
