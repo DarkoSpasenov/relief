@@ -16,6 +16,7 @@
 <script defer src="art.js?v=20261202"></script>
 </head>
 <body>
+<canvas class="topo" data-topo aria-hidden="true"></canvas>
 <a class="skip" href="#main">Aller au contenu</a>
 
 <header class="nav" data-nav>
@@ -57,7 +58,7 @@
       <p class="dispo" data-dispo hidden><i aria-hidden="true"></i><span data-dispo-txt></span></p>
     </div>
     <div class="coords" aria-hidden="true"><span>46°49′N</span><span>7°06′E</span><span>Alt. 640 m</span></div>
-    <div class="plate-no" aria-hidden="true">Pl. I</div>
+    <div class="plate-no" aria-hidden="true"><span class="hint-d">Cliquez : un sommet pousse</span><span class="hint-m">Touchez : un sommet pousse</span></div>
   </section>
 
   <!-- RÉALISATIONS : une planche d'art par site -->
@@ -73,7 +74,6 @@
 
   <!-- SERVICES : sur une carte en courbes de niveau -->
   <section class="section services" id="services">
-    <div class="art-box bg-art" data-art="field" data-seed="5" aria-hidden="true"></div>
     <div class="wrap">
       <div class="sec-head" data-in>
         <p class="kicker"><b>02</b>Services</p>

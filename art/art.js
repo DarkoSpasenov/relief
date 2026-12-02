@@ -96,17 +96,19 @@
 
   function lines(g, d, color, op, w) { return el('path', { d: d, fill: 'none', stroke: color, 'stroke-opacity': op, 'stroke-width': w || 1, 'stroke-linecap': 'round', 'vector-effect': 'non-scaling-stroke' }, g); }
 
-  function layer(svg, depth) { var g = el('g', { 'data-depth': depth }, svg); return g; }
+  function layer(box, depth) {
+    var s = el('svg', { class: 'lay', viewBox: '0 0 ' + box._w + ' ' + box._h, 'aria-hidden': 'true', focusable: 'false' }, box);
+    s.style.setProperty('--d', depth); s.style.setProperty('--i', box.querySelectorAll('svg.lay').length - 1);
+    s._d = depth; return el('g', {}, s);
+  }
 
   /* ---------- les compositions ---------- */
   var ART = {
     /* accueil : soleil, courbes de niveau, RELIEF géant derrière les montagnes */
     hero: function (svg, W, H) {
       var mob = W < 760, s = mob ? 21 : 3, nz = noise(s);
-      var sky = layer(svg, 0.08);
-      lines(sky, contours(W, H * 0.8, mob ? 12 : 16, function (x, y) { return nz(x / W * 2.4, y / H * 2.4) + y / H * 0.35; }, levels(0.25, 0.95, 11)), C.b4, 0.28);
       var sx = W * 0.74, sy = mob ? H * 0.63 : H * 0.34, sr = mob ? W * 0.12 : Math.min(W, H) * 0.12;
-      sun(layer(svg, 0.18), sx, sy, sr, 5);
+      var sl = layer(svg, 0.18); sl.parentNode.classList.add('sunlay'); sun(sl, sx, sy, sr, 5);
       var far = layer(svg, 0.26);
       ridge(far, W, H, { seed: s + 1, base: H * (mob ? 0.79 : 0.70), amp: H * (mob ? 0.06 : 0.1), depth: H * 0.08, n: mob ? 9 : 16, color: C.b2, contrast: 0.18, dark: C.b4 });
       ridge(far, W, H, { seed: s + 2, base: H * (mob ? 0.84 : 0.77), amp: H * (mob ? 0.05 : 0.08), depth: H * 0.09, n: mob ? 8 : 15, color: C.b3, contrast: 0.22, dark: C.b5 });
@@ -125,7 +127,7 @@
     /* une planche par réalisation : chaque site a son propre paysage */
     plate: function (svg, W, H, seed, box) {
       var nz = noise(seed), r = rng(seed);
-      el('rect', { width: W, height: H, fill: C.b1 }, svg);
+      el('rect', { width: W, height: H, fill: C.b1 }, layer(svg, 0));
       lines(layer(svg, 0.05), contours(W, H, 14, function (x, y) { return nz(x / W * 2, y / H * 2); }, levels(0.15, 0.85, 12)), C.b4, 0.35);
       var right = !box.closest('.site-r') || W < 560, sx = W * (right ? 0.7 + r() * 0.14 : 0.16 + r() * 0.14), sy = H * (0.17 + r() * 0.06);
       sun(layer(svg, 0.12), sx, sy, Math.min(W, H) * 0.085, 4);
@@ -165,7 +167,6 @@
     /* le sommet final (contact) */
     summit: function (svg, W, H) {
       var mob = W < 760, nz = noise(41);
-      lines(layer(svg, 0.06), contours(W, H * 0.7, 16, function (x, y) { return nz(x / W * 2.2, y / H * 2.2) + y / H * 0.3; }, levels(0.25, 0.95, 10)), C.b4, 0.28);
       sun(layer(svg, 0.14), W * (mob ? 0.8 : 0.5), H * (mob ? 0.1 : 0.5), mob ? W * 0.1 : Math.min(W, H) * 0.06, 4);
       ridge(layer(svg, 0.22), W, H, { seed: 51, base: H * (mob ? 0.93 : 0.8), amp: H * 0.1, depth: H * 0.1, n: mob ? 8 : 14, color: C.b2, contrast: 0.18, dark: C.b4 });
       ridge(layer(svg, 0.36), W, H, { seed: 52, base: H * 0.96, amp: H * 0.05, depth: H * 0.12, n: mob ? 8 : 14, color: C.b5, contrast: 0.32, snow: H * (mob ? 0.9 : 0.6), light: '#E9F2F7',
@@ -189,11 +190,9 @@
     var W = Math.round(box.clientWidth), H = Math.round(box.clientHeight);
     if (!W || !H || (box._w === W && Math.abs((box._h || 0) - H) < 80)) return;
     box._w = W; box._h = H;
-    var svg = box.querySelector('svg.art') || el('svg', { class: 'art', 'aria-hidden': 'true', focusable: 'false' }, box);
-    while (svg.firstChild) svg.removeChild(svg.firstChild);
-    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('width', W); svg.setAttribute('height', H);
-    ART[box.getAttribute('data-art')](svg, W, H, +(box.getAttribute('data-seed') || 1), box);
-    box._layers = [].slice.call(svg.querySelectorAll('[data-depth]')).map(function (g) { return [g, +g.getAttribute('data-depth')]; });
+    box.querySelectorAll('svg.lay').forEach(function (s) { s.remove(); });
+    ART[box.getAttribute('data-art')](box, W, H, +(box.getAttribute('data-seed') || 1), box);
+    box._layers = [].slice.call(box.querySelectorAll('svg.lay'));
     box.classList.add('is-drawn');
   }
   function drawAll() { arts.forEach(draw); ask(); }
@@ -201,26 +200,38 @@
   window.addEventListener('resize', function () { if (window.innerWidth !== lastW) { lastW = window.innerWidth; clearTimeout(rt); rt = setTimeout(drawAll, 150); } });
 
   /* ---------- profondeur : chaque couche glisse à sa vitesse au défilement (et à la souris) ---------- */
-  var mx = 0, my = 0, ticking = false;
+  var mx = 0, my = 0, ticking = false, fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   function update() {
-    ticking = false; if (reduce) return;
+    ticking = false; reveal(); if (reduce) return;
     var vh = window.innerHeight;
     arts.forEach(function (box) {
       if (!box._layers) return;
       var r = box.getBoundingClientRect(); if (r.bottom < -50 || r.top > vh + 50) return;
       var c = (r.top + r.height / 2 - vh / 2) / vh;   // -1 … 1 : position du bloc dans l'écran
-      var hero = box.getAttribute('data-art') === 'hero', amp = hero ? 0 : (box.getAttribute('data-art') === 'plate' ? 60 : 90);
+      var kind = box.getAttribute('data-art');
+      if (kind === 'plate') {   // planches : un diorama en 3D qui pivote au défilement et à la souris
+        var plate = box.parentNode, h = plate._hov;
+        plate.style.setProperty('--rx', f1((h ? h[1] * -14 : 0) + c * 16) + 'deg');
+        plate.style.setProperty('--ry', f1(h ? h[0] * 18 : c * -6) + 'deg');
+        return;
+      }
+      var sc = Math.max(0, -r.top);
       box._layers.forEach(function (L) {
-        var y = hero ? -Math.min(0, r.top) * L[1] * 0.55 : c * amp * (L[1] - 0.2);
-        L[0].setAttribute('transform', 'translate(' + f1(mx * L[1] * 26) + ' ' + f1(y + my * L[1] * 10) + ')');
+        var d = L._d, y;
+        if (kind === 'hero') y = L.classList.contains('sunlay') ? sc * 0.85 : sc * d * 0.6;   // le soleil se couche derrière les montagnes
+        else y = c * 90 * (d - 0.2);
+        L.style.translate = f1(mx * d * 30) + 'px ' + f1(y + my * d * 12) + 'px';
       });
     });
-    reveal();
   }
   function ask() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
   window.addEventListener('scroll', ask, { passive: true });
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
+  if (fine && !reduce) {
     window.addEventListener('mousemove', function (e) { mx = e.clientX / window.innerWidth - 0.5; my = e.clientY / window.innerHeight - 0.5; ask(); }, { passive: true });
+    document.querySelectorAll('.plate').forEach(function (p) {
+      p.addEventListener('mousemove', function (e) { var r = p.getBoundingClientRect(); p._hov = [(e.clientX - r.left) / r.width - 0.5, (e.clientY - r.top) / r.height - 0.5]; p.classList.add('is-hov'); ask(); });
+      p.addEventListener('mouseleave', function () { p._hov = null; p.classList.remove('is-hov'); ask(); });
+    });
   }
 
   /* ---------- apparitions ---------- */
@@ -309,6 +320,117 @@
         .then(function () { btn.disabled = false; });
     });
   }
+
+  /* ---------- la carte vivante : des courbes de niveau derrière toute la page.
+     Elles coulent doucement, défilent avec la page, et la souris (ou le doigt) soulève
+     une petite montagne : les lignes s'enroulent autour. Un clic fait pousser un sommet. ---------- */
+  var cv = document.querySelector('[data-topo]');
+  if (cv && cv.getContext) (function () {
+    var ctx = cv.getContext('2d'), nzA = noise(101), nzB = noise(202), W, H, dpr, cell, nx, ny, vals;
+    var px = -1e4, py = -1e4, tx = -1e4, ty = -1e4, amp = 0, tAmp = 0, bumps = [], t0 = performance.now(), last = 0, running = true;
+    var LV = levels(0.18, 0.98, fine ? 15 : 11), RED = 0.58, cur = null, curTxt = null;
+    if (fine && !reduce) {
+      cur = document.createElement('div'); cur.className = 'cursor'; cur.setAttribute('aria-hidden', 'true');
+      cur.innerHTML = '<i></i><b></b>'; document.body.appendChild(cur); curTxt = cur.querySelector('b');
+      window.addEventListener('pointermove', function (e) {
+        cur.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
+        cur.classList.toggle('is-link', !!e.target.closest('a,button,label,input,textarea,summary'));
+        cur.classList.add('is-on');
+      }, { passive: true });
+      document.addEventListener('pointerleave', function () { cur.classList.remove('is-on'); });
+      window.addEventListener('pointerdown', function () { cur.classList.remove('is-pop'); void cur.offsetWidth; cur.classList.add('is-pop'); });
+    }
+    function size() {
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5); W = window.innerWidth; H = window.innerHeight;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cell = W < 760 ? 15 : 13; nx = Math.ceil(W / cell) + 1; ny = Math.ceil(H / cell) + 1; vals = new Float32Array(nx * ny);
+    }
+    size(); window.addEventListener('resize', size);
+    function point(x, y) { tx = x; ty = y; tAmp = 1; }
+    window.addEventListener('pointermove', function (e) { point(e.clientX, e.clientY); }, { passive: true });
+    window.addEventListener('pointerdown', function (e) {
+      point(e.clientX, e.clientY);
+      bumps.push({ x: e.clientX, y: e.clientY + window.scrollY, b: performance.now() });
+      if (bumps.length > 6) bumps.shift();
+    }, { passive: true });
+    document.addEventListener('pointerleave', function () { tAmp = 0; });
+    document.addEventListener('visibilitychange', function () { running = !document.hidden; if (running) requestAnimationFrame(frame); });
+    function frame(now) {
+      if (!running) return;
+      requestAnimationFrame(frame);
+      if (!fine && now - last < 33) return;   // téléphone : 30 images/s suffisent
+      last = now;
+      var t = reduce ? 0 : (now - t0) / 1000, sy = window.scrollY, k = 0;
+      px += (tx - px) * 0.12; py += (ty - py) * 0.12; amp += (tAmp - amp) * 0.06;
+      var R2 = Math.pow(Math.min(W, H) * (fine ? 0.13 : 0.2), 2);
+      var live = bumps.filter(function (b) { return now - b.b < 9000; }); bumps = live;
+      for (var j = 0; j < ny; j++) {
+        var y = j * cell, wy = (y + sy * 0.55) / 430;
+        for (var i = 0; i < nx; i++) {
+          var x = i * cell, wx = x / 430;
+          var v = nzA(wx + t * 0.025, wy - t * 0.012) * 0.75 + nzB(wx * 0.6 - t * 0.018, wy * 0.6 + t * 0.01) * 0.45 - 0.12;
+          var dx = x - px, dy = y - py; v += amp * 0.42 * Math.exp(-(dx * dx + dy * dy) / R2);
+          for (var q = 0; q < live.length; q++) {
+            var b = live[q], age = (now - b.b) / 1000, g = Math.min(1, age * 1.6) * Math.max(0, 1 - age / 9);
+            var ex = x - b.x, ey = y - (b.y - sy); v += 0.55 * g * Math.exp(-(ex * ex + ey * ey) / (R2 * 1.4));
+          }
+          vals[k++] = v;
+        }
+      }
+      ctx.clearRect(0, 0, W, H);
+      function trace(Ls) {
+        ctx.beginPath();
+        for (var li = 0; li < Ls.length; li++) {
+          var L = Ls[li];
+          for (var j2 = 0; j2 < ny - 1; j2++) for (var i2 = 0; i2 < nx - 1; i2++) {
+            var o = j2 * nx + i2, a = vals[o], b2 = vals[o + 1], c = vals[o + nx + 1], e = vals[o + nx];
+            var cs = (a > L ? 8 : 0) | (b2 > L ? 4 : 0) | (c > L ? 2 : 0) | (e > L ? 1 : 0);
+            if (cs === 0 || cs === 15) continue;
+            var x0 = i2 * cell, y0 = j2 * cell;
+            var Tx = x0 + cell * (L - a) / (b2 - a), Ry = y0 + cell * (L - b2) / (c - b2), Bx = x0 + cell * (L - e) / (c - e), Ly = y0 + cell * (L - a) / (e - a);
+            switch (cs) {
+              case 1: case 14: ctx.moveTo(x0, Ly); ctx.lineTo(Bx, y0 + cell); break;
+              case 2: case 13: ctx.moveTo(Bx, y0 + cell); ctx.lineTo(x0 + cell, Ry); break;
+              case 3: case 12: ctx.moveTo(x0, Ly); ctx.lineTo(x0 + cell, Ry); break;
+              case 4: case 11: ctx.moveTo(Tx, y0); ctx.lineTo(x0 + cell, Ry); break;
+              case 6: case 9: ctx.moveTo(Tx, y0); ctx.lineTo(Bx, y0 + cell); break;
+              case 7: case 8: ctx.moveTo(x0, Ly); ctx.lineTo(Tx, y0); break;
+              case 5: ctx.moveTo(x0, Ly); ctx.lineTo(Tx, y0); ctx.moveTo(Bx, y0 + cell); ctx.lineTo(x0 + cell, Ry); break;
+              case 10: ctx.moveTo(Tx, y0); ctx.lineTo(x0 + cell, Ry); ctx.moveTo(x0, Ly); ctx.lineTo(Bx, y0 + cell); break;
+            }
+          }
+        }
+        ctx.stroke();
+      }
+      ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(78,120,155,.30)'; trace(LV);
+      ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(218,41,28,.42)'; trace([RED]);
+      if (cur && tx > -1e3) {   // altimètre au bout de la souris : l'altitude de la carte sous le curseur
+        var ci = Math.max(0, Math.min(nx - 1, Math.round(tx / cell))), cj = Math.max(0, Math.min(ny - 1, Math.round(ty / cell)));
+        var alt = Math.round((560 + vals[cj * nx + ci] * 3400) / 10) * 10;
+        curTxt.textContent = alt.toLocaleString('fr-CH').replace(/\s/g, '\u2009') + ' m';
+      }
+    }
+    requestAnimationFrame(frame);
+  })();
+
+  /* ---------- titres : les mots montent un par un ---------- */
+  document.querySelectorAll('.sec-title,.hero-title').forEach(function (h) {
+    var n = 0;
+    (function split(e) {
+      [].slice.call(e.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) {
+          var f = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(function (w) {
+            if (!w.trim()) { f.appendChild(document.createTextNode(w)); return; }
+            var o = document.createElement('span'), i = document.createElement('span');
+            o.className = 'w'; i.textContent = w; i.style.transitionDelay = (0.08 + n++ * 0.09) + 's';
+            o.appendChild(i); f.appendChild(o);
+          });
+          e.replaceChild(f, c);
+        } else if (c.nodeType === 1) split(c);
+      });
+    })(h);
+  });
 
   /* le mot géant attend sa police avant d'être dessiné (sinon sa largeur change) */
   (document.fonts && document.fonts.load ? document.fonts.load('900 100px Mona').catch(function () {}) : Promise.resolve()).then(function () { drawAll(); });
