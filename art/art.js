@@ -176,6 +176,14 @@
     foot: function (svg, W, H) {
       ridge(layer(svg, 0), W, H, { seed: 61, base: H * 0.95, amp: H * 0.35, depth: H * 0.25, n: W < 760 ? 9 : 20, color: C.b2, contrast: 0.2, dark: C.b4 });
     },
+    /* passage entre deux sections : une chaîne de montagnes qu'on traverse */
+    pass: function (svg, W, H, seed) {
+      var mob = W < 760, r = rng(seed);
+      ridge(layer(svg, 0.15), W, H, { seed: seed, base: H * 0.78, amp: H * 0.3, depth: H * 0.22, n: mob ? 7 : 16, color: C.b2, contrast: 0.22, dark: C.b4, snow: H * 0.32, light: '#FFFFFF',
+        peaks: [{ x: W * (0.15 + r() * 0.7), w: W * (mob ? 0.3 : 0.15), h: H * 0.55, top: H * 0.12 }] });
+      ridge(layer(svg, 0.45), W, H, { seed: seed + 5, base: H * 0.96, amp: H * 0.22, depth: H * 0.2, n: mob ? 6 : 13, color: C.b3, contrast: 0.26, dark: C.b5, snow: H * 0.5, light: '#FFFFFF',
+        peaks: [{ x: W * (0.1 + r() * 0.8), w: W * (mob ? 0.26 : 0.12), h: H * 0.42, top: H * 0.38 }] });
+    },
     /* petit coin d'art (FAQ) */
     corner: function (svg, W, H) {
       var nz = noise(71);
@@ -211,15 +219,18 @@
       var kind = box.getAttribute('data-art');
       if (kind === 'plate') {   // planches : un diorama en 3D qui pivote au défilement et à la souris
         var plate = box.parentNode, h = plate._hov;
-        plate.style.setProperty('--rx', f1((h ? h[1] * -14 : 0) + c * 16) + 'deg');
-        plate.style.setProperty('--ry', f1(h ? h[0] * 18 : c * -6) + 'deg');
+        if (!h) return;
+        plate.style.setProperty('--rx', f1(h[1] * -14) + 'deg');
+        plate.style.setProperty('--ry', f1(h[0] * 18) + 'deg');
         return;
       }
       var sc = Math.max(0, -r.top);
       box._layers.forEach(function (L) {
         var d = L._d, y;
         if (kind === 'hero') y = L.classList.contains('sunlay') ? sc * 0.85 : sc * d * 0.6;   // le soleil se couche derrière les montagnes
-        else y = c * 90 * (d - 0.2);
+        else if (kind === 'pass') {   // on traverse la chaîne : les crêtes glissent en sens opposés et montent
+          L.style.translate = f1(c * 90 * (d < 0.3 ? 1 : -1) * d) + 'px ' + f1(Math.max(0, c) * 140 * d) + 'px'; return;
+        } else y = c * 90 * (d - 0.2);
         L.style.translate = f1(mx * d * 30) + 'px ' + f1(y + my * d * 12) + 'px';
       });
     });
@@ -230,7 +241,7 @@
     window.addEventListener('mousemove', function (e) { mx = e.clientX / window.innerWidth - 0.5; my = e.clientY / window.innerHeight - 0.5; ask(); }, { passive: true });
     document.querySelectorAll('.plate').forEach(function (p) {
       p.addEventListener('mousemove', function (e) { var r = p.getBoundingClientRect(); p._hov = [(e.clientX - r.left) / r.width - 0.5, (e.clientY - r.top) / r.height - 0.5]; p.classList.add('is-hov'); ask(); });
-      p.addEventListener('mouseleave', function () { p._hov = null; p.classList.remove('is-hov'); ask(); });
+      p.addEventListener('mouseleave', function () { p._hov = null; p.classList.remove('is-hov'); p.style.setProperty('--rx', '0deg'); p.style.setProperty('--ry', '0deg'); });
     });
   }
 
@@ -328,7 +339,7 @@
   if (cv && cv.getContext) (function () {
     var ctx = cv.getContext('2d'), nzA = noise(101), nzB = noise(202), W, H, dpr, cell, nx, ny, vals;
     var px = -1e4, py = -1e4, tx = -1e4, ty = -1e4, amp = 0, tAmp = 0, bumps = [], t0 = performance.now(), last = 0, running = true;
-    var LV = levels(0.18, 0.98, fine ? 15 : 11), RED = 0.58, cur = null, curTxt = null;
+    var LV = levels(0.18, 0.98, fine ? 12 : 9), RED = 0.58, cur = null, curTxt = null;
     if (fine && !reduce) {
       cur = document.createElement('div'); cur.className = 'cursor'; cur.setAttribute('aria-hidden', 'true');
       cur.innerHTML = '<i></i><b></b>'; document.body.appendChild(cur); curTxt = cur.querySelector('b');
@@ -341,11 +352,13 @@
       window.addEventListener('pointerdown', function () { cur.classList.remove('is-pop'); void cur.offsetWidth; cur.classList.add('is-pop'); });
     }
     function size() {
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5); W = window.innerWidth; H = window.innerHeight;
-      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      cell = W < 760 ? 15 : 13; nx = Math.ceil(W / cell) + 1; ny = Math.ceil(H / cell) + 1; vals = new Float32Array(nx * ny);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.25); W = window.innerWidth; H = Math.max(window.innerHeight, H || 0);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.height = H + 'px'; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cell = W < 760 ? 22 : 19; nx = Math.ceil(W / cell) + 1; ny = Math.ceil(H / cell) + 1; vals = new Float32Array(nx * ny);
     }
-    size(); window.addEventListener('resize', size);
+    var sw = 0; size(); sw = W;
+    /* téléphone : la barre d'adresse qui apparaît / disparaît ne doit pas effacer la carte */
+    window.addEventListener('resize', function () { if (window.innerWidth !== sw || window.innerHeight > H + 40) { sw = window.innerWidth; H = 0; size(); } });
     function point(x, y) { tx = x; ty = y; tAmp = 1; }
     window.addEventListener('pointermove', function (e) { point(e.clientX, e.clientY); }, { passive: true });
     window.addEventListener('pointerdown', function (e) {
@@ -358,7 +371,7 @@
     function frame(now) {
       if (!running) return;
       requestAnimationFrame(frame);
-      if (!fine && now - last < 33) return;   // téléphone : 30 images/s suffisent
+      if (now - last < (fine ? 30 : 40)) return;   // la carte bouge lentement : 25 à 30 images/s suffisent, le défilement reste à 60
       last = now;
       var t = reduce ? 0 : (now - t0) / 1000, sy = window.scrollY, k = 0;
       px += (tx - px) * 0.12; py += (ty - py) * 0.12; amp += (tAmp - amp) * 0.06;
