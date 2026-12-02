@@ -136,7 +136,7 @@ em{font-style:normal;color:var(--red)}
 .hero-title{max-width:14ch;font-size:clamp(50px,5.8vw,92px);line-height:.88}
 .hero-lead{max-width:44ch;margin-top:24px;font-size:clamp(16.5px,1.35vw,19px);line-height:1.55;color:var(--ink-2)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.hero-team{display:inline-flex;align-items:center;gap:14px;margin-top:26px;padding:8px 18px 8px 8px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:border-color .3s}
+.hero-team{display:inline-flex;align-items:center;gap:14px;margin-top:26px;padding:8px 18px 8px 8px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.9);transition:border-color .3s}
 .hero-team:hover{border-color:var(--ink)}
 .faces{display:flex;flex:none}
 .faces img{width:44px;height:44px;border-radius:50%;border:2px solid #fff;object-fit:cover;background:var(--b1)}
