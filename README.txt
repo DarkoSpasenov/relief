@@ -39,8 +39,8 @@ Dans site-config.js, « disponibilite » : nombre de places et mois (0 = mois pr
 VITESSE (Google Lighthouse 100)
 -------------------------------
 - assets/poster-d.webp / poster-m.webp : image fixe de la montagne, affichée tout de suite.
-  La 3D (relief-3d.min.js) se charge au premier geste (souris, toucher, molette, clavier) ou 6 s
-  après le chargement, déjà construite, et remplace l'image en fondu.
+  La 3D (relief-3d.min.js) se charge au premier geste (souris, toucher, molette, clavier),
+  déjà construite, et remplace l'image en fondu.
   Si la scène 3D change : refaire les deux images (capture de la 3D avec ?build=99, sans le texte).
 - Images des réalisations et de l'équipe : attribut data-lz-src, chargées un écran avant d'y arriver.
 - Polices allégées (Latin seulement) : mona-cond.woff2 = titres (900, condensé), mona.woff2 = 700-900 normal.
