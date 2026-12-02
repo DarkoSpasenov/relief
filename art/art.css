@@ -351,18 +351,14 @@ main,.footer{position:relative;z-index:1}
    ========================================================== */
 .hero-title,.sec-title,.site-copy h3,.contact-copy .sec-title{
   --x:.011em;
-  text-shadow:
-    calc(var(--x)*-1) var(--x) 0 #C3D8E6, calc(var(--x)*-2) calc(var(--x)*2) 0 #B4CEDF, calc(var(--x)*-3) calc(var(--x)*3) 0 #A5C3D8,
-    calc(var(--x)*-4) calc(var(--x)*4) 0 #96B8D0, calc(var(--x)*-5) calc(var(--x)*5) 0 #87ADC8, calc(var(--x)*-6) calc(var(--x)*6) 0 #78A1BF,
-    calc(var(--x)*-7) calc(var(--x)*7) 0 #6993B4, calc(var(--x)*-8) calc(var(--x)*8) 0 #5A84A8,
-    calc(var(--x)*-10) calc(var(--x)*14) .12em rgba(15,45,70,.22)}
-.site-copy h3{--x:.008em}
+  text-shadow:calc(var(--x)*-1) var(--x) 0 #D2E3ED,calc(var(--x)*-2) calc(var(--x)*2) 0 #C3D8E6,calc(var(--x)*-3) calc(var(--x)*3) 0 #B4CEDF}
+.site-copy h3{--x:.012em}
 /* la place pour l'épaisseur des lettres, sinon elle est coupée */
 .w{padding:0 .02em .16em .12em;margin:0 -.02em -.16em -.12em}
 /* le mot rouge : pas d'épaisseur, rempli d'une carte qui dérive lentement */
 .hero-title em,.sec-title em,.contact-copy .sec-title em{text-shadow:none}
 .hero-title em .w>span,.sec-title em .w>span,.hero-title em:not(:has(.w)),.sec-title em:not(:has(.w)){
-  color:transparent;background:var(--topo-fill,var(--red)) 0 0/3.6em auto repeat;-webkit-background-clip:text;background-clip:text;
-  animation:drift 30s linear infinite;filter:drop-shadow(-.025em .035em 0 #A51F15)}
-@keyframes drift{to{background-position:3.6em 2.5em}}
+  color:transparent;background:var(--topo-fill,var(--red)) 0 0/6em auto repeat;-webkit-background-clip:text;background-clip:text;
+  animation:drift 30s linear infinite}
+@keyframes drift{to{background-position:6em 4.15em}}
 @media (prefers-reduced-motion:reduce){.hero-title em .w>span,.sec-title em .w>span{animation:none}}

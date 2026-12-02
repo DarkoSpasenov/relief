@@ -419,8 +419,8 @@
     var d = contours(TW, TH, 8, function (x, y) {   // motif qui se répète sans couture (bords repliés)
       var u = x / TW * Math.PI * 2, v = y / TH * Math.PI * 2;
       return nz(Math.cos(u) * 0.9 + 3, Math.sin(u) * 0.9 + Math.cos(v) * 0.7 + 3) * 0.8 + nz(Math.sin(v) * 0.8 + 7, Math.cos(u) * 0.5 + 5) * 0.4;
-    }, levels(0.2, 1.1, 18));
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + TW + '" height="' + TH + '"><rect width="100%" height="100%" fill="#DA291C"/><path d="' + d + '" fill="none" stroke="#FFE3DF" stroke-opacity=".75" stroke-width="2.2" stroke-linecap="round"/></svg>';
+    }, levels(0.2, 1.1, 11));
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + TW + '" height="' + TH + '"><rect width="100%" height="100%" fill="#DA291C"/><path d="' + d + '" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round"/></svg>';
     document.documentElement.style.setProperty('--topo-fill', 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")');
   })();
 
