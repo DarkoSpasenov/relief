@@ -1,4 +1,4 @@
-RELIEF — STUDIO WEB (site statique, GitHub Pages)
+LE RELIEF — STUDIO WEB (site statique, GitHub Pages)
 ==================================================
 
 Nouveau site 3D, refait de zéro. Aucun PHP, aucune base de données.
@@ -44,7 +44,7 @@ VITESSE (Google Lighthouse 100)
   Si la scène 3D change : refaire les deux images (capture de la 3D avec ?build=99, sans le texte).
 - Images des réalisations et de l'équipe : attribut data-lz-src, chargées un écran avant d'y arriver.
 - Polices allégées (Latin seulement) : mona-cond.woff2 = titres (900, condensé), mona.woff2 = 700-900 normal.
-  Le mot « relief. » du logo est dessiné en SVG dans index.html (pas de police à charger).
+  Le mot « le relief. » du logo est dessiné en SVG dans index.html (pas de police à charger).
 - Mesurer : npx lighthouse <url> --only-categories=performance (mobile) et --preset=desktop.
 
 RECOMPILER LA SCÈNE 3D (seulement si src/relief-3d.js change)

@@ -9,22 +9,22 @@ Allemand de Suisse : jamais de « ß » (on écrit « ss »).
 import pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-BASE = 'https://darkospasenov.github.io/relief/'
+BASE = 'https://lerelief.ch/'
 
 # (français, allemand) : remplacés dans cet ordre, texte exact
 T = [
   # --- en-tête, référencement ---
   ('<html lang="fr-CH" class="cv-init">', '<html lang="de-CH" class="cv-init">'),
-  ('Relief — Création de sites internet à Fribourg | Studio web suisse', 'Relief — Websites aus Freiburg | Schweizer Webstudio'),
-  ('Relief, studio web à Belfaux (Fribourg) : sites vitrines, landing pages, refontes, boutiques en ligne et sites avec abonnement. Devis gratuit sous 48 h.',
-   'Relief, Webstudio in Belfaux (Freiburg): Firmenwebsites, Landingpages, Redesigns, Onlineshops und Websites mit Abo. Kostenlose Offerte in 48 Std.'),
+  ('Le Relief — Création de sites internet à Fribourg | Studio web suisse', 'Le Relief — Websites aus Freiburg | Schweizer Webstudio'),
+  ('Le Relief, studio web à Belfaux (Fribourg) : sites vitrines, landing pages, refontes, boutiques en ligne et sites avec abonnement. Devis gratuit sous 48 h.',
+   'Le Relief, Webstudio in Belfaux (Freiburg): Firmenwebsites, Landingpages, Redesigns, Onlineshops und Websites mit Abo. Kostenlose Offerte in 48 Std.'),
   (f'<link rel="canonical" href="{BASE}">', f'<link rel="canonical" href="{BASE}de/">'),
   ('<meta property="og:locale" content="fr_CH">', '<meta property="og:locale" content="de_CH">'),
   (f'<meta property="og:url" content="{BASE}">', f'<meta property="og:url" content="{BASE}de/">'),
-  ('Relief — Des sites qui prennent de la hauteur', 'Relief — Websites, die hoch hinaus wollen'),
+  ('Le Relief — Des sites qui prennent de la hauteur', 'Le Relief — Websites, die hoch hinaus wollen'),
   ('Studio web à Fribourg : sites vitrines, landing pages, refontes, boutiques et sites avec abonnement. Devis gratuit sous 48 h.',
    'Webstudio in Freiburg: Firmenwebsites, Landingpages, Redesigns, Shops und Websites mit Abo. Kostenlose Offerte in 48 Std.'),
-  ('Relief, studio web suisse : des sites qui prennent de la hauteur', 'Relief, Schweizer Webstudio: Websites, die hoch hinaus wollen'),
+  ('Le Relief, studio web suisse : des sites qui prennent de la hauteur', 'Le Relief, Schweizer Webstudio: Websites, die hoch hinaus wollen'),
   # données structurées
   ('"description":"Studio web suisse : création de sites internet sur mesure à Fribourg."', '"description":"Schweizer Webstudio: massgeschneiderte Websites aus Freiburg."'),
   ('{"@type":"AdministrativeArea","name":"Canton de Fribourg"},{"@type":"Country","name":"Suisse"}', '{"@type":"AdministrativeArea","name":"Kanton Freiburg"},{"@type":"Country","name":"Schweiz"}'),
@@ -37,8 +37,8 @@ T = [
   ('"name":"Refonte de site"', '"name":"Website-Redesign"'),
   ('"name":"Boutique en ligne"', '"name":"Onlineshop"'),
   ('"name":"Site avec abonnement"', '"name":"Website mit Abo"'),
-  (f'"@type":"WebSite","@id":"{BASE}#site","url":"{BASE}","name":"Relief","inLanguage":"fr-CH"',
-   f'"@type":"WebSite","@id":"{BASE}de/#site","url":"{BASE}de/","name":"Relief","inLanguage":"de-CH"'),
+  (f'"@type":"WebSite","@id":"{BASE}#site","url":"{BASE}","name":"Le Relief","inLanguage":"fr-CH"',
+   f'"@type":"WebSite","@id":"{BASE}de/#site","url":"{BASE}de/","name":"Le Relief","inLanguage":"de-CH"'),
   # --- FAQ (données structurées + page) ---
   ('Combien coûte un site ?', 'Was kostet eine Website?'),
   ('Chaque projet est différent. Décrivez-nous le vôtre : vous recevez un devis gratuit sous 48 h.', 'Jedes Projekt ist anders. Beschreiben Sie uns Ihres: Sie erhalten innert 48 Std. eine kostenlose Offerte.'),
@@ -52,7 +52,7 @@ T = [
   ('On reste là pour les mises à jour, les modifications et les nouvelles pages.', 'Wir bleiben für Updates, Änderungen und neue Seiten da.'),
   # --- navigation ---
   ('Aller au contenu', 'Zum Inhalt'),
-  ('aria-label="Relief, accueil"', 'aria-label="Relief, Startseite"'),
+  ('aria-label="Le Relief, accueil"', 'aria-label="Le Relief, Startseite"'),
   ('aria-label="Navigation principale"', 'aria-label="Hauptnavigation"'),
   ('<a href="#sommets">Réalisations</a>', '<a href="#sommets">Projekte</a>'),
   ('<a href="#services">Services</a>', '<a href="#services">Leistungen</a>'),
@@ -73,7 +73,7 @@ T = [
   ('<p class="kicker">Réalisations</p>', '<p class="kicker">Projekte</p>'),
   ('Nos <em>sommets</em>', 'Unsere <em>Gipfel</em>'),
   ('aria-label="Visiter ', 'aria-label="Besuchen: '),
-  (', réalisé par Relief"', ', erstellt von Relief"'),
+  (', réalisé par Le Relief"', ', erstellt von Le Relief"'),
   ('alt="Page d’accueil du site ', 'alt="Startseite von '),
   ('01 · Photo immobilière', '01 · Immobilienfotografie'),
   ('Photographe immobilier en Suisse romande : photo, vidéo, drone et home staging.', 'Immobilienfotograf in der Westschweiz: Foto, Video, Drohne und Home Staging.'),
@@ -121,7 +121,7 @@ T = [
   # --- contact / formulaire ---
   ('Au <em>sommet.</em>', 'Am <em>Gipfel.</em>'),
   ('Devis gratuit sous 48 h</p>', 'Kostenlose Offerte in 48 Std.</p>'),
-  ('value="Nouvelle demande — site Relief"', 'value="Nouvelle demande — site Relief (version allemande)"'),
+  ('value="Nouvelle demande — site Le Relief"', 'value="Nouvelle demande — site Le Relief (version allemande)"'),
   ('← Retour', '← Zurück'),
   ('Quel <em>projet</em> ?', 'Welches <em>Projekt</em>?'),
   ('<span>Site vitrine</span></label>', '<span>Firmenwebsite</span></label>'),
