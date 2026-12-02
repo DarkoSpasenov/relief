@@ -67,3 +67,11 @@ CACHE DES NAVIGATEURS
 Après chaque modification de relief.css ou des .js, changer le ?v=AAAAMMJJ dans les balises
 <link>/<script> en haut de index.html (et des pages légales pour le CSS), sinon les visiteurs
 gardent l'ancienne version en cache.
+
+VERSION ARTISTIQUE (/art/) — essai du 2 décembre 2026
+-----------------------------------------------------
+art/index.html   FABRIQUÉE par tools/build-art.py à partir de art/index.tpl.html
+                 (logo, formulaire et FAQ repris de index.html). Ne pas modifier à la main.
+art/art.css      Style de cette version
+art/art.js       Décor dessiné en code (montagnes à facettes, soleil, courbes de niveau), menu, formulaire
+Pas dans Google (noindex) tant qu'elle n'est pas choisie.

@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="fr-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Relief — Studio web à Fribourg · version artistique</title>
+<meta name="description" content="Relief, studio web à Belfaux (Fribourg) : sites vitrines, landing pages, refontes, boutiques en ligne et sites avec abonnement. Devis gratuit sous 48 h.">
+<!-- version d'essai : pas dans Google tant qu'elle n'est pas choisie -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6F9FA">
+<link rel="icon" href="../assets/logo-relief.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/mona-cond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="art.css?v=20261202">
+<script defer src="../site-config.js?v=20261202"></script>
+<script defer src="art.js?v=20261202"></script>
+</head>
+<body>
+<canvas class="topo" data-topo aria-hidden="true"></canvas>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="nav" data-nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="Relief, accueil"><img src="../assets/logo-relief.svg" alt="" width="30" height="30"><svg class="logo-word" viewBox="0 0 2549 1200" aria-hidden="true"><path d="M62 930V685V402H194L197 581H217Q224 511 243.5 469.5Q263 428 299.5 409.0Q336 390 390 390Q398 390 408.0 390.5Q418 391 431 393L425 565Q409 557 390.5 554.5Q372 552 358 552Q319 552 290.5 567.0Q262 582 245.5 613.0Q229 644 224 691V930ZM709.0 944Q643.0 944 591.0 926.5Q539.0 909 502.5 875.0Q466.0 841 447.0 791.0Q428.0 741 428.0 676Q428.0 613 446.5 560.0Q465.0 507 499.5 468.5Q534.0 430 584.5 409.0Q635.0 388 698.0 388Q762.0 388 810.5 408.5Q859.0 429 890.5 469.0Q922.0 509 937.0 566.5Q952.0 624 947.0 698L534.0 701V617L855.0 614L798.0 653Q805.0 603 792.0 571.5Q779.0 540 754.0 525.5Q729.0 511 700.0 511Q665.0 511 638.5 530.0Q612.0 549 597.0 585.0Q582.0 621 582.0 673Q582.0 755 617.5 792.0Q653.0 829 708.0 829Q735.0 829 753.0 821.5Q771.0 814 782.5 802.5Q794.0 791 800.5 777.0Q807.0 763 811.0 750L951.0 780Q943.0 817 925.5 847.0Q908.0 877 878.5 899.0Q849.0 921 807.5 932.5Q766.0 944 709.0 944ZM995.0 930V210H1153.0V930ZM1228.0 930V402H1389.0V930ZM1309.0 328Q1263.0 328 1238.5 308.5Q1214.0 289 1214.0 253Q1214.0 215 1238.5 195.5Q1263.0 176 1309.0 176Q1356.0 176 1380.5 195.5Q1405.0 215 1405.0 252Q1405.0 289 1380.5 308.5Q1356.0 328 1309.0 328ZM1715.0 944Q1649.0 944 1597.0 926.5Q1545.0 909 1508.5 875.0Q1472.0 841 1453.0 791.0Q1434.0 741 1434.0 676Q1434.0 613 1452.5 560.0Q1471.0 507 1505.5 468.5Q1540.0 430 1590.5 409.0Q1641.0 388 1704.0 388Q1768.0 388 1816.5 408.5Q1865.0 429 1896.5 469.0Q1928.0 509 1943.0 566.5Q1958.0 624 1953.0 698L1540.0 701V617L1861.0 614L1804.0 653Q1811.0 603 1798.0 571.5Q1785.0 540 1760.0 525.5Q1735.0 511 1706.0 511Q1671.0 511 1644.5 530.0Q1618.0 549 1603.0 585.0Q1588.0 621 1588.0 673Q1588.0 755 1623.5 792.0Q1659.0 829 1714.0 829Q1741.0 829 1759.0 821.5Q1777.0 814 1788.5 802.5Q1800.0 791 1806.5 777.0Q1813.0 763 1817.0 750L1957.0 780Q1949.0 817 1931.5 847.0Q1914.0 877 1884.5 899.0Q1855.0 921 1813.5 932.5Q1772.0 944 1715.0 944ZM2041.0 930V603H1960.0V486L2104.0 492V473Q2066.0 466 2041.5 447.5Q2017.0 429 2006.0 404.0Q1995.0 379 1995.0 350Q1995.0 306 2018.0 274.5Q2041.0 243 2083.0 226.0Q2125.0 209 2181.0 209Q2230.0 209 2270.0 220.5Q2310.0 232 2334.0 249L2325.0 394Q2300.0 377 2268.5 366.0Q2237.0 355 2210.0 355Q2182.0 355 2163.0 369.5Q2144.0 384 2144.0 417Q2144.0 443 2155.5 456.0Q2167.0 469 2184.0 473.5Q2201.0 478 2218.0 478H2334.0V603H2198.0V930Z"/><path fill="var(--red)" d="M2422.0 943Q2370.0 943 2344.5 921.0Q2319.0 899 2319.0 853Q2319.0 806 2344.5 784.0Q2370.0 762 2422.0 762Q2475.0 762 2501.0 784.0Q2527.0 806 2527.0 853Q2527.0 943 2422.0 943Z"/></svg></a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="#sommets">Réalisations</a>
+      <a href="#services">Services</a>
+      <a href="#studio">Studio</a>
+      <a href="#methode">Méthode</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-ink btn-sm nav-cta" href="#contact">Démarrer un projet</a>
+    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" data-burger><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" data-menu hidden>
+    <a href="#sommets">Réalisations</a>
+    <a href="#services">Services</a>
+    <a href="#studio">Studio</a>
+    <a href="#methode">Méthode</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ACCUEIL : affiche alpine dessinée en code (art.js → hero) -->
+  <section class="hero" id="top">
+    <div class="art-box hero-art" data-art="hero" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <p class="tag" data-in><span>Studio web suisse</span><span>Belfaux · Fribourg</span></p>
+      <h1 class="hero-title" data-in>Des sites qui prennent de la <em>hauteur.</em></h1>
+      <div class="hero-cta" data-in>
+        <a class="btn btn-red" href="#contact">Parler de mon projet <span aria-hidden="true">→</span></a>
+        <a class="btn btn-line" href="#sommets">Voir nos sites</a>
+      </div>
+      <p class="dispo" data-dispo hidden><i aria-hidden="true"></i><span data-dispo-txt></span></p>
+    </div>
+    <div class="coords" aria-hidden="true"><span>46°49′N</span><span>7°06′E</span><span>Alt. 640 m</span></div>
+    <div class="plate-no" aria-hidden="true"><span class="hint-d">Cliquez : un sommet pousse</span><span class="hint-m">Touchez : un sommet pousse</span></div>
+  </section>
+
+  <!-- RÉALISATIONS : une planche d'art par site -->
+  <section class="section sommets" id="sommets">
+    <div class="wrap">
+      <div class="sec-head" data-in>
+        <p class="kicker"><b>01</b>Réalisations</p>
+        <h2 class="sec-title">Nos <em>sommets</em></h2>
+      </div>
+      <article class="site" id="site-delta-view">
+        <a class="plate" href="https://delta-view.ch" target="_blank" rel="noopener" aria-label="Visiter delta-view.ch" data-in>
+          <span class="art-box plate-art" data-art="plate" data-seed="3" aria-hidden="true"></span>
+          <span class="plate-big" aria-hidden="true">01</span>
+          <span class="device">
+            <span class="screen"><img data-lz-src="../assets/work/delta-view.webp" data-lz-srcset="../assets/work/delta-view-640.webp 640w, ../assets/work/delta-view.webp 1280w" sizes="(max-width: 760px) 80vw, 44vw" alt="Page d’accueil du site delta-view.ch, réalisé par Relief" width="1280" height="800" decoding="async"></span>
+            <span class="phone"><img data-lz-src="../assets/work/delta-view-mobile.webp" data-lz-srcset="../assets/work/delta-view-mobile-300.webp 300w, ../assets/work/delta-view-mobile.webp 600w" sizes="(max-width: 760px) 22vw, 10vw" alt="" width="600" height="1300" decoding="async"></span>
+          </span>
+        </a>
+        <div class="site-copy" data-in>
+          <p class="site-lab">01 · Photo immobilière</p>
+          <h3>Delta View</h3>
+          <p class="site-desc">Photographe immobilier en Suisse romande : photo, vidéo, drone et home staging.</p>
+          <p class="site-foot"><span class="pill">Site vitrine</span><a class="link-arrow" href="https://delta-view.ch" target="_blank" rel="noopener">delta-view.ch ↗</a></p>
+        </div>
+      </article>
+      <article class="site site-r" id="site-tytoo">
+        <a class="plate" href="https://tytoo.ch" target="_blank" rel="noopener" aria-label="Visiter tytoo.ch" data-in>
+          <span class="art-box plate-art" data-art="plate" data-seed="8" aria-hidden="true"></span>
+          <span class="plate-big" aria-hidden="true">02</span>
+          <span class="device">
+            <span class="screen"><img data-lz-src="../assets/work/tytoo.webp" data-lz-srcset="../assets/work/tytoo-640.webp 640w, ../assets/work/tytoo.webp 1280w" sizes="(max-width: 760px) 80vw, 44vw" alt="Page d’accueil du site tytoo.ch, réalisé par Relief" width="1280" height="800" decoding="async"></span>
+            <span class="phone"><img data-lz-src="../assets/work/tytoo-mobile.webp" data-lz-srcset="../assets/work/tytoo-mobile-300.webp 300w, ../assets/work/tytoo-mobile.webp 600w" sizes="(max-width: 760px) 22vw, 10vw" alt="" width="600" height="1300" decoding="async"></span>
+          </span>
+        </a>
+        <div class="site-copy" data-in>
+          <p class="site-lab">02 · Logiciel SaaS</p>
+          <h3>Tytoo</h3>
+          <p class="site-desc">Logiciel suisse de planning d’équipe et de saisie des heures pour PME.</p>
+          <p class="site-foot"><span class="pill">Site produit d’un logiciel</span><a class="link-arrow" href="https://tytoo.ch" target="_blank" rel="noopener">tytoo.ch ↗</a></p>
+        </div>
+      </article>
+      <article class="site" id="site-fit2010">
+        <a class="plate" href="https://fit2010.ch" target="_blank" rel="noopener" aria-label="Visiter fit2010.ch" data-in>
+          <span class="art-box plate-art" data-art="plate" data-seed="14" aria-hidden="true"></span>
+          <span class="plate-big" aria-hidden="true">03</span>
+          <span class="device">
+            <span class="screen"><img data-lz-src="../assets/work/fit2010.webp" data-lz-srcset="../assets/work/fit2010-640.webp 640w, ../assets/work/fit2010.webp 1280w" sizes="(max-width: 760px) 80vw, 44vw" alt="Page d’accueil du site fit2010.ch, réalisé par Relief" width="1280" height="800" decoding="async"></span>
+            <span class="phone"><img data-lz-src="../assets/work/fit2010-mobile.webp" data-lz-srcset="../assets/work/fit2010-mobile-300.webp 300w, ../assets/work/fit2010-mobile.webp 600w" sizes="(max-width: 760px) 22vw, 10vw" alt="" width="600" height="1300" decoding="async"></span>
+          </span>
+        </a>
+        <div class="site-copy" data-in>
+          <p class="site-lab">03 · Salle de sport</p>
+          <h3>Fit2010</h3>
+          <p class="site-desc">Salle de fitness à Fribourg et Neuchâtel, inscription en ligne.</p>
+          <p class="site-foot"><span class="pill">Site avec abonnement</span><a class="link-arrow" href="https://fit2010.ch" target="_blank" rel="noopener">fit2010.ch ↗</a></p>
+        </div>
+      </article>
+      <article class="site site-r" id="site-chromepods">
+        <a class="plate" href="https://chromepods.ch" target="_blank" rel="noopener" aria-label="Visiter chromepods.ch" data-in>
+          <span class="art-box plate-art" data-art="plate" data-seed="19" aria-hidden="true"></span>
+          <span class="plate-big" aria-hidden="true">04</span>
+          <span class="device">
+            <span class="screen"><img data-lz-src="../assets/work/chromepods.webp" data-lz-srcset="../assets/work/chromepods-640.webp 640w, ../assets/work/chromepods.webp 1280w" sizes="(max-width: 760px) 80vw, 44vw" alt="Page d’accueil du site chromepods.ch, réalisé par Relief" width="1280" height="800" decoding="async"></span>
+            <span class="phone"><img data-lz-src="../assets/work/chromepods-mobile.webp" data-lz-srcset="../assets/work/chromepods-mobile-300.webp 300w, ../assets/work/chromepods-mobile.webp 600w" sizes="(max-width: 760px) 22vw, 10vw" alt="" width="600" height="1300" decoding="async"></span>
+          </span>
+        </a>
+        <div class="site-copy" data-in>
+          <p class="site-lab">04 · Écouteurs</p>
+          <h3>ChromePods</h3>
+          <p class="site-desc">Écouteurs filaires à finition chromée, vendus en ligne.</p>
+          <p class="site-foot"><span class="pill">Boutique en ligne</span><a class="link-arrow" href="https://chromepods.ch" target="_blank" rel="noopener">chromepods.ch ↗</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SERVICES : sur une carte en courbes de niveau -->
+  <section class="section services" id="services">
+    <div class="wrap">
+      <div class="sec-head" data-in>
+        <p class="kicker"><b>02</b>Services</p>
+        <h2 class="sec-title">Nos <em>voies</em></h2>
+      </div>
+      <ol class="voies" data-in>
+        <li><a href="#contact" data-projet="Site vitrine"><span class="v-n">01</span><span class="v-t">Site vitrine</span><span class="v-d">Présenter votre entreprise, simplement.</span><span class="v-go" aria-hidden="true">→</span></a></li>
+        <li><a href="#contact" data-projet="Landing page"><span class="v-n">02</span><span class="v-t">Landing page</span><span class="v-d">Une page, un objectif : des demandes.</span><span class="v-go" aria-hidden="true">→</span></a></li>
+        <li><a href="#contact" data-projet="Refonte"><span class="v-n">03</span><span class="v-t">Refonte</span><span class="v-d">Votre site actuel, en mieux.</span><span class="v-go" aria-hidden="true">→</span></a></li>
+        <li><a href="#contact" data-projet="Boutique en ligne"><span class="v-n">04</span><span class="v-t">Boutique en ligne</span><span class="v-d">Vendre vos produits 24 h/24.</span><span class="v-go" aria-hidden="true">→</span></a></li>
+        <li><a href="#contact" data-projet="Site avec abonnement"><span class="v-n">05</span><span class="v-t">Site avec abonnement</span><span class="v-d">Membres, inscriptions et paiements en ligne.</span><span class="v-go" aria-hidden="true">→</span></a></li>
+      </ol>
+      <p class="voies-foot" data-in><b>Devis gratuit</b> sous 48 h, sans engagement.</p>
+    </div>
+  </section>
+
+  <!-- STUDIO : chaque membre au centre de son sommet vu du ciel -->
+  <section class="section studio" id="studio">
+    <div class="wrap">
+      <div class="sec-head" data-in>
+        <p class="kicker"><b>03</b>L’équipe</p>
+        <h2 class="sec-title">La <em>cordée</em></h2>
+      </div>
+      <div class="team">
+        <article class="mate" data-in>
+          <div class="mate-art art-box" data-art="rings" data-seed="11" aria-hidden="true"></div>
+          <div class="mate-pic"><img data-lz-src="../assets/darko-portrait-600.webp" alt="Darko Spasenov" width="600" height="750" decoding="async"></div>
+          <h3 class="mate-name">Darko <span>Spasenov</span></h3>
+          <p class="mate-role">Fondateur · créateur de site web</p>
+        </article>
+        <article class="mate" data-in>
+          <div class="mate-art art-box" data-art="rings" data-seed="23" aria-hidden="true"></div>
+          <!-- Photo à venir : remplacer le <b> par <img src="../assets/boris-portrait.webp" alt="Boris Stankovski"> -->
+          <div class="mate-pic mono"><b aria-hidden="true">BS</b></div>
+          <h3 class="mate-name">Boris <span>Stankovski</span></h3>
+          <p class="mate-role">Créateur de site web</p>
+        </article>
+        <article class="mate" data-in>
+          <div class="mate-art art-box" data-art="rings" data-seed="37" aria-hidden="true"></div>
+          <!-- Photo à venir : remplacer le <b> par <img src="../assets/maik-portrait.webp" alt="Maik Haufschmid"> -->
+          <div class="mate-pic mono"><b aria-hidden="true">MH</b></div>
+          <h3 class="mate-name">Maik <span>Haufschmid</span></h3>
+          <p class="mate-role">Responsable commercial</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÉTHODE : le profil de la montée -->
+  <section class="section method" id="methode">
+    <div class="wrap">
+      <div class="sec-head" data-in>
+        <p class="kicker"><b>04</b>Méthode</p>
+        <h2 class="sec-title">L’<em>ascension</em></h2>
+      </div>
+      <div class="profile art-box" data-art="profile" aria-hidden="true" data-in></div>
+      <ol class="stages">
+        <li data-in><span class="st-n">01</span><h3>On discute</h3><p class="st-t">Devis sous 48 h</p><p>Un échange pour comprendre votre projet et vos objectifs.</p></li>
+        <li data-in><span class="st-n">02</span><h3>On crée</h3><p class="st-t">2 à 4 semaines</p><p>Design puis développement, vous validez chaque étape.</p></li>
+        <li data-in><span class="st-n">03</span><h3>On lance</h3><p class="st-t">En ligne en 1 jour</p><p>Mise en ligne, référencement Google et suivi.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq" id="faq">
+    <div class="wrap faq-in">
+      <div class="faq-side">
+        <div class="art-box faq-art" data-art="corner" aria-hidden="true"></div>
+        <div class="sec-head" data-in>
+          <p class="kicker"><b>05</b>FAQ</p>
+          <h2 class="sec-title">Vos <em>questions</em></h2>
+        </div>
+      </div>
+      <div class="qas">
+        <details class="qa" data-in>
+          <summary>Combien coûte un site ?</summary>
+          <p>Chaque projet est différent. Décrivez-nous le vôtre : vous recevez un devis gratuit sous 48 h.</p>
+        </details>
+        <details class="qa" data-in>
+          <summary>Combien de temps faut-il ?</summary>
+          <p>En général 2 à 4 semaines, selon la taille du site et la rapidité des contenus (textes, photos).</p>
+        </details>
+        <details class="qa" data-in>
+          <summary>Mon site sera-t-il visible sur Google et sur mobile ?</summary>
+          <p>Oui. Chaque site est pensé d’abord pour le téléphone, rapide, et préparé pour le référencement Google.</p>
+        </details>
+        <details class="qa" data-in>
+          <summary>Vous occupez-vous de l’hébergement et du nom de domaine ?</summary>
+          <p>Oui, on peut tout gérer pour vous, ou travailler avec ce que vous avez déjà.</p>
+        </details>
+        <details class="qa" data-in>
+          <summary>Et après la mise en ligne ?</summary>
+          <p>On reste là pour les mises à jour, les modifications et les nouvelles pages.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT : le sommet -->
+  <section class="section contact" id="contact">
+    <div class="art-box bg-art" data-art="summit" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="wrap contact-in">
+      <div class="contact-copy" data-in>
+        <p class="kicker"><b>06</b>Contact</p>
+        <h2 class="sec-title">Au <em>sommet.</em></h2>
+        <a class="contact-mail" data-email href="mailto:info@ds-digital.ch">info@ds-digital.ch</a>
+        <p class="contact-48">Devis gratuit sous 48 h</p>
+        <p class="dispo" data-dispo hidden><i aria-hidden="true"></i><span data-dispo-txt></span></p>
+      </div>
+      <div class="contact-card" data-in>
+        <form class="form quiz" data-form data-quiz action="https://formspree.io/f/xzebjypp" method="POST" novalidate>
+          <input type="hidden" name="_subject" value="Nouvelle demande — site Relief">
+          <div class="q-top">
+            <button class="q-back" type="button" data-q-back>← Retour</button>
+            <span class="q-count"><b data-q-n>1</b> / 5</span>
+          </div>
+          <div class="q-bar" aria-hidden="true"><i data-q-bar></i></div>
+
+          <div class="q-steps">
+            <fieldset class="q-step is-on" data-q-step>
+              <legend class="q-title">Quel <em>projet</em> ?</legend>
+              <div class="q-grid">
+                <label class="q-opt"><input type="radio" name="projet" value="Site vitrine"><span class="q-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span>Site vitrine</span></label>
+                <label class="q-opt"><input type="radio" name="projet" value="Landing page"><span class="q-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/></svg></span><span>Landing page</span></label>
+                <label class="q-opt"><input type="radio" name="projet" value="Refonte"><span class="q-ico"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></svg></span><span>Refonte</span></label>
+                <label class="q-opt"><input type="radio" name="projet" value="Boutique en ligne"><span class="q-ico"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span>Boutique</span></label>
+                <label class="q-opt"><input type="radio" name="projet" value="Site avec abonnement"><span class="q-ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 6.5a3 3 0 0 1 0 5.8M17.5 14.5A5 5 0 0 1 20.5 19"/></svg></span><span>Abonnement</span></label>
+                <label class="q-opt"><input type="radio" name="projet" value="Pas encore d’idée"><span class="q-ico"><svg viewBox="0 0 24 24"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/><circle cx="12" cy="12" r="3.5"/></svg></span><span>Je ne sais pas</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="q-step" data-q-step>
+              <legend class="q-title">Combien de <em>pages</em> ?</legend>
+              <output class="q-big" data-q-out><b data-q-val>5</b> <span data-q-unit>pages</span></output>
+              <input class="q-range" type="range" name="pages" min="1" max="15" value="5" step="1" aria-label="Nombre de pages" data-q-range>
+              <div class="q-scale" aria-hidden="true"><span>1</span><span>15+</span></div>
+              <button class="btn btn-ink q-next" type="button" data-q-next>Continuer <span aria-hidden="true">→</span></button>
+            </fieldset>
+
+            <fieldset class="q-step" data-q-step>
+              <legend class="q-title">Pour <em>quand</em> ?</legend>
+              <div class="q-list">
+                <label class="q-row"><input type="radio" name="delai" value="Dès que possible"><span class="q-ico"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span>Dès que possible</span><i aria-hidden="true">→</i></label>
+                <label class="q-row"><input type="radio" name="delai" value="Dans 1 à 2 mois"><span class="q-ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span>Dans 1 à 2 mois</span><i aria-hidden="true">→</i></label>
+                <label class="q-row"><input type="radio" name="delai" value="Pas pressé"><span class="q-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span>Pas pressé</span><i aria-hidden="true">→</i></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="q-step" data-q-step>
+              <legend class="q-title">Textes et <em>photos</em> ?</legend>
+              <div class="q-duo">
+                <label class="q-opt q-tall"><input type="radio" name="contenus" value="Prêts"><span class="q-ico"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>J’ai tout</span></label>
+                <label class="q-opt q-tall"><input type="radio" name="contenus" value="À créer avec Relief"><span class="q-ico"><svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="m14 7 3 3"/></svg></span><span>On les crée ensemble</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="q-step q-last" data-q-step>
+              <legend class="q-title">Dernière <em>étape.</em></legend>
+              <input name="nom" type="text" autocomplete="name" required placeholder="Nom" aria-label="Nom">
+              <input name="email" type="email" autocomplete="email" required placeholder="E-mail" aria-label="E-mail">
+              <textarea name="message" rows="2" placeholder="Un mot sur votre projet (facultatif)" aria-label="Un mot sur votre projet"></textarea>
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+              <button class="btn btn-red" type="submit">Recevoir mon devis <span aria-hidden="true">→</span></button>
+            </fieldset>
+
+            <div class="q-step q-done" data-q-done>
+              <span class="q-flag" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 21V3M6 4h12l-3 4 3 4H6"/></svg></span>
+              <p class="q-title">Merci, <em>c’est parti !</em></p>
+              <p class="q-sub">Votre devis arrive sous 48 h.</p>
+            </div>
+          </div>
+          <p class="form-status" data-form-status role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <a class="logo" href="#top" aria-label="Relief, accueil"><img src="../assets/logo-relief.svg" alt="" width="26" height="26"><svg class="logo-word" viewBox="0 0 2549 1200" aria-hidden="true"><path d="M62 930V685V402H194L197 581H217Q224 511 243.5 469.5Q263 428 299.5 409.0Q336 390 390 390Q398 390 408.0 390.5Q418 391 431 393L425 565Q409 557 390.5 554.5Q372 552 358 552Q319 552 290.5 567.0Q262 582 245.5 613.0Q229 644 224 691V930ZM709.0 944Q643.0 944 591.0 926.5Q539.0 909 502.5 875.0Q466.0 841 447.0 791.0Q428.0 741 428.0 676Q428.0 613 446.5 560.0Q465.0 507 499.5 468.5Q534.0 430 584.5 409.0Q635.0 388 698.0 388Q762.0 388 810.5 408.5Q859.0 429 890.5 469.0Q922.0 509 937.0 566.5Q952.0 624 947.0 698L534.0 701V617L855.0 614L798.0 653Q805.0 603 792.0 571.5Q779.0 540 754.0 525.5Q729.0 511 700.0 511Q665.0 511 638.5 530.0Q612.0 549 597.0 585.0Q582.0 621 582.0 673Q582.0 755 617.5 792.0Q653.0 829 708.0 829Q735.0 829 753.0 821.5Q771.0 814 782.5 802.5Q794.0 791 800.5 777.0Q807.0 763 811.0 750L951.0 780Q943.0 817 925.5 847.0Q908.0 877 878.5 899.0Q849.0 921 807.5 932.5Q766.0 944 709.0 944ZM995.0 930V210H1153.0V930ZM1228.0 930V402H1389.0V930ZM1309.0 328Q1263.0 328 1238.5 308.5Q1214.0 289 1214.0 253Q1214.0 215 1238.5 195.5Q1263.0 176 1309.0 176Q1356.0 176 1380.5 195.5Q1405.0 215 1405.0 252Q1405.0 289 1380.5 308.5Q1356.0 328 1309.0 328ZM1715.0 944Q1649.0 944 1597.0 926.5Q1545.0 909 1508.5 875.0Q1472.0 841 1453.0 791.0Q1434.0 741 1434.0 676Q1434.0 613 1452.5 560.0Q1471.0 507 1505.5 468.5Q1540.0 430 1590.5 409.0Q1641.0 388 1704.0 388Q1768.0 388 1816.5 408.5Q1865.0 429 1896.5 469.0Q1928.0 509 1943.0 566.5Q1958.0 624 1953.0 698L1540.0 701V617L1861.0 614L1804.0 653Q1811.0 603 1798.0 571.5Q1785.0 540 1760.0 525.5Q1735.0 511 1706.0 511Q1671.0 511 1644.5 530.0Q1618.0 549 1603.0 585.0Q1588.0 621 1588.0 673Q1588.0 755 1623.5 792.0Q1659.0 829 1714.0 829Q1741.0 829 1759.0 821.5Q1777.0 814 1788.5 802.5Q1800.0 791 1806.5 777.0Q1813.0 763 1817.0 750L1957.0 780Q1949.0 817 1931.5 847.0Q1914.0 877 1884.5 899.0Q1855.0 921 1813.5 932.5Q1772.0 944 1715.0 944ZM2041.0 930V603H1960.0V486L2104.0 492V473Q2066.0 466 2041.5 447.5Q2017.0 429 2006.0 404.0Q1995.0 379 1995.0 350Q1995.0 306 2018.0 274.5Q2041.0 243 2083.0 226.0Q2125.0 209 2181.0 209Q2230.0 209 2270.0 220.5Q2310.0 232 2334.0 249L2325.0 394Q2300.0 377 2268.5 366.0Q2237.0 355 2210.0 355Q2182.0 355 2163.0 369.5Q2144.0 384 2144.0 417Q2144.0 443 2155.5 456.0Q2167.0 469 2184.0 473.5Q2201.0 478 2218.0 478H2334.0V603H2198.0V930Z"/><path fill="var(--red)" d="M2422.0 943Q2370.0 943 2344.5 921.0Q2319.0 899 2319.0 853Q2319.0 806 2344.5 784.0Q2370.0 762 2422.0 762Q2475.0 762 2501.0 784.0Q2527.0 806 2527.0 853Q2527.0 943 2422.0 943Z"/></svg></a>
+    <p>Studio web · Route de Lossy 39, 1782 Belfaux</p>
+    <nav aria-label="Liens"><a href="../">Version actuelle</a><a href="../mentions-legales.html">Mentions légales</a><a href="../confidentialite.html">Confidentialité</a></nav>
+    <p class="copy">© <span data-year>2026</span> Relief</p>
+  </div>
+</footer>
+</body>
+</html>
