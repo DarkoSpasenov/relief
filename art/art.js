@@ -282,7 +282,7 @@
   /* ---------- navigation ---------- */
   var nav = document.querySelector('[data-nav]'), burger = document.querySelector('[data-burger]'), menu = document.querySelector('[data-menu]');
   var mcta = document.querySelector('[data-mcta]'), hero = document.querySelector('.hero'), contact = document.getElementById('contact');
-  var menuOpen = false, menuT;
+  var menuOpen = false, menuT, heroCta = document.querySelector('.hero-cta');
   function setMenu(open, back) {
     if (open === menuOpen) return;
     menuOpen = open; clearTimeout(menuT);
@@ -319,9 +319,11 @@
   function onScroll() {
     var y = window.scrollY, vh = window.innerHeight;
     nav.classList.toggle('is-scrolled', y > 20);
+    nav.classList.toggle('cta-on', !heroCta || heroCta.getBoundingClientRect().bottom < 0);   // un seul « Démarrer mon projet » à l'écran
     if (mcta) {
       var c = contact ? contact.getBoundingClientRect().top : 1e9;
-      mcta.classList.toggle('is-on', !menuOpen && y > (hero ? hero.offsetHeight * 0.7 : vh) && c > vh * 0.9);
+      var hc = heroCta ? heroCta.getBoundingClientRect().bottom : -1;
+      mcta.classList.toggle('is-on', !menuOpen && hc < 0 && c > vh * 0.9);
     }
   }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();

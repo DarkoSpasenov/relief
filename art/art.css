@@ -96,6 +96,8 @@ em{font-style:normal;color:var(--red)}
 .nav{position:fixed;inset:0 0 auto;z-index:60;transition:background .35s,box-shadow .35s}
 .nav.is-scrolled{background:rgba(246,249,250,.97);box-shadow:0 1px 0 var(--line)}
 .nav.is-menu{background:var(--bg);box-shadow:none}
+.nav-cta{transition:opacity .35s,visibility 0s .35s;opacity:0;visibility:hidden}
+.nav.cta-on .nav-cta,.nav.is-menu .nav-cta{opacity:1;visibility:visible;transition:opacity .35s}
 .nav-in{display:flex;align-items:center;gap:clamp(16px,2.4vw,32px);height:var(--nav-h)}
 .logo{display:inline-flex;align-items:center;gap:10px;flex:none}
 .logo-word{height:26px;width:auto;fill:var(--ink)}
