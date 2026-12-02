@@ -105,26 +105,24 @@
   /* ---------- les compositions ---------- */
   var ART = {
     /* accueil : soleil, courbes de niveau, RELIEF géant derrière les montagnes */
-    hero: function (svg, W, H, seed, box) {
-      /* le mot RELIEF a sa propre bande sous le texte : les montagnes passent derrière lui et ne couvrent que ses pieds */
-      var mob = W < 760, s = mob ? 21 : 3;
-      var pr = box.parentNode.querySelector('.hero-proof'), b0 = box.getBoundingClientRect().top;
-      var cb = pr ? pr.getBoundingClientRect().bottom - b0 : H * 0.62;
-      var top = Math.min(cb + (mob ? 36 : 48), H * 0.8), band = H - top;
-      var fs = Math.min(band * 0.7 / 0.72, mob ? W * 0.36 : W * 0.2), cap = fs * 0.72;
-      var base = H - Math.max(Math.min((band - cap) * 0.65, cap * 0.5), cap * 0.18);   // ligne d'appui des lettres, près du bas (écrans hauts : le mot reste en bas)
-      top = base - cap;
-      var gap = Math.max(0, top - cb - (mob ? 36 : 48));   // écran haut : la chaîne monte pour remplir le ciel vide
-      var sx = mob ? W * 0.78 : W * 0.74, sy = mob ? top + cap * 0.15 : H * 0.34, sr = mob ? W * 0.11 : Math.min(W, H) * 0.12;
+    hero: function (svg, W, H) {
+      var mob = W < 760, s = mob ? 21 : 3, nz = noise(s);
+      var sx = W * 0.74, sy = mob ? H * 0.63 : H * 0.34, sr = mob ? W * 0.12 : Math.min(W, H) * 0.12;
       var sl = layer(svg, 0.18); sl.parentNode.classList.add('sunlay'); sun(sl, sx, sy, sr, 5);
       var far = layer(svg, 0.26);
-      ridge(far, W, H, { seed: s + 1, base: top + cap * 0.55, amp: cap * 0.35, depth: cap * 0.3, n: mob ? 9 : 16, color: C.b2, contrast: 0.18, dark: C.b4, snow: top - cap * 0.05, light: '#FFFFFF',
-        peaks: [{ x: W * (mob ? 0.62 : 0.64), w: W * (mob ? 0.2 : 0.12) + gap * 0.5, h: cap * 1.1 + gap * 0.6, top: top - cap * 0.5 - gap * 0.6 }, { x: W * 0.18, w: W * 0.14 + gap * 0.3, h: cap * 0.5 + gap * 0.3 }] });
-      ridge(far, W, H, { seed: s + 2, base: base - cap * 0.18, amp: cap * 0.18, depth: cap * 0.25, n: mob ? 8 : 15, color: C.b3, contrast: 0.22, dark: C.b5 });
+      ridge(far, W, H, { seed: s + 1, base: H * (mob ? 0.79 : 0.70), amp: H * (mob ? 0.06 : 0.1), depth: H * 0.08, n: mob ? 9 : 16, color: C.b2, contrast: 0.18, dark: C.b4 });
+      ridge(far, W, H, { seed: s + 2, base: H * (mob ? 0.84 : 0.77), amp: H * (mob ? 0.05 : 0.08), depth: H * 0.09, n: mob ? 8 : 15, color: C.b3, contrast: 0.22, dark: C.b5 });
+      /* le mot RELIEF : ses pieds disparaissent derrière les sommets */
+      var word = layer(svg, 0.34);
+      var fs = mob ? W * 0.36 : Math.min(W * 0.2, H * 0.42);
+      var t = el('text', { x: W / 2, y: H * (mob ? 0.905 : 0.95), 'text-anchor': 'middle', class: 'giant', 'font-size': f1(fs), textLength: f1(W * (mob ? 0.94 : 0.94)), lengthAdjust: 'spacingAndGlyphs' }, word);
+      t.textContent = 'RELIEF';
       var mid = layer(svg, 0.5);
-      ridge(mid, W, H, { seed: s + 3, base: base + cap * 0.08, amp: cap * 0.14, depth: (H - base) * 0.6, n: mob ? 8 : 16, color: C.b5, contrast: 0.32, light: '#E9F2F7' });
+      ridge(mid, W, H, { seed: s + 3, base: H * (mob ? 0.915 : 0.93), amp: H * 0.03, depth: H * 0.06, n: mob ? 8 : 16, color: C.b5, contrast: 0.32, snow: H * (mob ? 0.79 : 0.74), light: '#E9F2F7',
+        peaks: [{ x: W * (mob ? 0.62 : 0.66), w: W * (mob ? 0.13 : 0.1), h: H * (mob ? 0.12 : 0.2), top: H * (mob ? 0.745 : 0.66) }, { x: W * 0.12, w: W * 0.12, h: H * 0.06 }] });
       var front = layer(svg, 0.72);
-      ridge(front, W, H, { seed: s + 4, base: H * 1.01, amp: (H - base) * 0.5, depth: (H - base) * 0.4, n: mob ? 7 : 14, color: C.b6, contrast: 0.3, light: C.b4 });
+      ridge(front, W, H, { seed: s + 4, base: H * (mob ? 0.985 : 1.0), amp: H * 0.025, depth: H * 0.04, n: mob ? 7 : 14, color: C.b6, contrast: 0.3, light: C.b4,
+        peaks: [{ x: W * (mob ? 0.2 : 0.3), w: W * 0.14, h: H * 0.05 }] });
     },
     /* une planche par réalisation : chaque site a son propre paysage */
     plate: function (svg, W, H, seed, box) {
