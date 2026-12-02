@@ -1,5 +1,5 @@
 /* ============================================================
-   DS DIGITAL STUDIO — CONFIGURATION
+   LE RELIEF — CONFIGURATION
    Le seul fichier à modifier pour les coordonnées et le formulaire.
    (Les réalisations s'ajoutent directement dans index.html,
     section "RÉALISATIONS", où un bloc modèle est commenté.)
@@ -32,6 +32,6 @@ window.DS_CONFIG = {
      places : nombre de projets qu'on peut encore prendre (0 = on cache).
      mois   : numéro du mois (1 = janvier … 12 = décembre).
               Laisse 0 pour afficher automatiquement le mois prochain.  */
-  disponibilite: { places: 2, mois: 0 }
+  disponibilite: { places: 0, mois: 0 }
 
 };
