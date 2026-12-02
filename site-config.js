@@ -8,7 +8,7 @@
 window.DS_CONFIG = {
 
   /* --- 1. E-MAIL PROFESSIONNEL --------------------------------------- */
-  contactEmail: 'info@ds-digital.ch',
+  contactEmail: 'info@lerelief.ch',
 
   /* --- 2. TÉLÉPHONE (optionnel) --------------------------------------
      Laisse vide pour ne rien afficher.
@@ -25,7 +25,7 @@ window.DS_CONFIG = {
   /* --- 4. FORMULAIRE --------------------------------------------------
      Endpoint Formspree utilisé par le formulaire de contact.
      Les demandes sont configurées côté Formspree pour arriver sur
-     info@ds-digital.ch.                                              */
+     info@lerelief.ch.                                              */
   formspreeEndpoint: 'https://formspree.io/f/xzebjypp',
 
   /* --- 5. PLACES LIBRES (affichées sur l'accueil et au contact) -------
