@@ -1,37 +1,78 @@
-"""Fabrique art/index.html à partir de art/index.tpl.html (logo, formulaire et FAQ repris de index.html)."""
-import re, pathlib
+"""Fabrique art/index.html à partir de art/index.tpl.html.
+- @@LOGO@@  : le mot RELIEF dessiné en SVG, repris de index.html
+- @@V@@     : version des fichiers (vide le cache du navigateur après une mise à jour)
+- @@CASES@@ : les études de cas des réalisations (contenu ci-dessous)
+
+Les textes des études de cas décrivent uniquement ce qu'on voit sur les sites en ligne.
+Aucun chiffre ni résultat commercial : à compléter seulement avec des informations vérifiées.
+"""
+import re, pathlib, html
 root = pathlib.Path(__file__).resolve().parent.parent
+V = '20261202d'
 src = (root / 'index.html').read_text()
 logo = re.search(r'<svg class="logo-word".*?</svg>', src, re.S).group(0)
-form = re.search(r'<form class="form quiz".*?</form>', src, re.S).group(0)
-faq = re.search(r'<div class="qas">.*?</div>\n', src, re.S).group(0).strip()
-faq = faq.replace('class="qa" data-scroll', 'class="qa" data-in')
-SITES = [
-  ('delta-view', 'Delta View', '01 · Photo immobilière', 'Photographe immobilier en Suisse romande : photo, vidéo, drone et home staging.', 'Site vitrine', 'delta-view.ch', 3),
-  ('tytoo', 'Tytoo', '02 · Logiciel SaaS', 'Logiciel suisse de planning d’équipe et de saisie des heures pour PME.', 'Site produit d’un logiciel', 'tytoo.ch', 8),
-  ('fit2010', 'Fit2010', '03 · Salle de sport', 'Salle de fitness à Fribourg et Neuchâtel, inscription en ligne.', 'Site avec abonnement', 'fit2010.ch', 14),
-  ('chromepods', 'ChromePods', '04 · Écouteurs', 'Écouteurs filaires à finition chromée, vendus en ligne.', 'Boutique en ligne', 'chromepods.ch', 19),
+
+# (clé, nom, domaine, graine du paysage, composition, secteur, présentation, enjeu, prestations, fonctionnalités)
+CASES = [
+  ('delta-view', 'Delta View', 'delta-view.ch', 3, 'a',
+   'Photographie immobilière · Suisse romande',
+   'Studio de production visuelle immobilière : photographie, film, drone et home staging.',
+   'Mettre les images au premier plan et transformer chaque visite en appel.',
+   ['Design', 'Développement', 'Version mobile'],
+   ['Appel en un geste, depuis le menu et l’accueil', 'Pages prestations, home staging et vidéo', 'Galerie de réalisations']),
+  ('tytoo', 'Tytoo', 'tytoo.ch', 8, 'b',
+   'Logiciel SaaS · Suisse',
+   'Logiciel suisse de planning d’équipe, de saisie des heures et de gestion des absences pour les PME.',
+   'Rendre un logiciel compréhensible en quelques secondes et amener les PME jusqu’à l’essai gratuit.',
+   ['Design', 'Développement', 'Version mobile'],
+   ['Essai gratuit de 14 jours et démo mis en avant', 'Tarifs, tutoriels et questions fréquentes', 'Accès client et choix de la langue']),
+  ('fit2010', 'Fit2010', 'fit2010.ch', 14, 'c',
+   'Fitness · Fribourg et Neuchâtel',
+   'Deux salles de fitness : Fribourg ouverte 24 h/24, Neuchâtel de 6 h à 23 h, un seul abonnement.',
+   'Présenter deux salles et permettre de s’inscrire en ligne, en trois langues.',
+   ['Design', 'Développement', 'Version mobile'],
+   ['Inscription en ligne et espace membre', 'Horaires d’ouverture affichés en direct', 'Français, allemand et anglais']),
+  ('chromepods', 'ChromePods', 'chromepods.ch', 19, 'd',
+   'E-commerce · Audio',
+   'Écouteurs filaires à finition chromée, vendus en ligne.',
+   'Faire désirer un produit unique et rendre l’achat simple, du téléphone au panier.',
+   ['Design', 'Développement', 'Boutique en ligne'],
+   ['Boutique avec panier et compte client', 'Offres limitées avec compte à rebours', 'Choix du connecteur de l’écouteur']),
 ]
+
+W = '../assets/work/'
 out = []
-for i, (k, name, lab, desc, typ, dom, seed) in enumerate(SITES):
-    w = '../assets/work/'
-    out.append(f'''      <article class="site{' site-r' if i % 2 else ''}" id="site-{k}">
-        <a class="plate" href="https://{dom}" target="_blank" rel="noopener" aria-label="Visiter {dom}" data-in>
+for i, (k, name, dom, seed, var, sector, lead, enjeu, tags, feats) in enumerate(CASES):
+    n = f'{i+1:02d}'
+    sizes_l = '(max-width: 760px) 86vw, (max-width: 1100px) 60vw, 720px' if var != 'c' else '(max-width: 760px) 86vw, 900px'
+    sizes_p = '(max-width: 760px) 30vw, 200px' if var == 'd' else '(max-width: 760px) 22vw, 130px'
+    tag_li = ''.join(f'<li>{html.escape(t)}</li>' for t in tags)
+    feat_li = ''.join(f'<li>{html.escape(f)}</li>' for f in feats)
+    out.append(f'''      <article class="case case-{var}" id="cas-{k}" aria-labelledby="t-{k}">
+        <a class="plate" href="https://{dom}" target="_blank" rel="noopener" data-in>
           <span class="art-box plate-art" data-art="plate" data-seed="{seed}" aria-hidden="true"></span>
-          <span class="plate-big" aria-hidden="true">{i+1:02d}</span>
+          <span class="plate-big" aria-hidden="true">{n}</span>
           <span class="device">
-            <span class="screen"><img data-lz-src="{w}{k}.webp" data-lz-srcset="{w}{k}-640.webp 640w, {w}{k}.webp 1280w" sizes="(max-width: 760px) 80vw, 44vw" alt="Page d’accueil du site {dom}, réalisé par Relief" width="1280" height="800" decoding="async"></span>
-            <span class="phone"><img data-lz-src="{w}{k}-mobile.webp" data-lz-srcset="{w}{k}-mobile-300.webp 300w, {w}{k}-mobile.webp 600w" sizes="(max-width: 760px) 22vw, 10vw" alt="" width="600" height="1300" decoding="async"></span>
+            <span class="laptop"><span class="screen"><img data-lz-src="{W}{k}.webp" data-lz-srcset="{W}{k}-640.webp 640w, {W}{k}.webp 1280w" sizes="{sizes_l}" alt="Le site {dom} sur ordinateur" width="1280" height="800" decoding="async"></span><span class="laptop-base" aria-hidden="true"></span></span>
+            <span class="phone"><img data-lz-src="{W}{k}-mobile.webp" data-lz-srcset="{W}{k}-mobile-300.webp 300w, {W}{k}-mobile.webp 600w" sizes="{sizes_p}" alt="Le site {dom} sur téléphone" width="600" height="1300" decoding="async"></span>
           </span>
+          <span class="visually-hidden">Visiter le site {dom} (nouvel onglet)</span>
         </a>
-        <div class="site-copy" data-in>
-          <p class="site-lab">{lab}</p>
-          <h3>{name}</h3>
-          <p class="site-desc">{desc}</p>
-          <p class="site-foot"><span class="pill">{typ}</span><a class="link-arrow" href="https://{dom}" target="_blank" rel="noopener">{dom} ↗</a></p>
+        <div class="case-copy" data-in>
+          <p class="case-n"><b>{n}</b> / {len(CASES):02d}<span>{sector}</span></p>
+          <h3 class="case-name" id="t-{k}">{name}</h3>
+          <p class="case-lead">{lead}</p>
+          <dl class="case-facts">
+            <div><dt>L’enjeu</dt><dd>{enjeu}</dd></div>
+            <div><dt>Notre travail</dt><dd><ul class="case-tags">{tag_li}</ul></dd></div>
+            <div><dt>Sur le site</dt><dd><ul class="case-feat">{feat_li}</ul></dd></div>
+          </dl>
+          <a class="link-arrow" href="https://{dom}" target="_blank" rel="noopener">Voir {dom} <span aria-hidden="true">↗</span><span class="visually-hidden">(nouvel onglet)</span></a>
         </div>
       </article>''')
+
 tpl = (root / 'art' / 'index.tpl.html').read_text()
-html = tpl.replace('@@LOGO@@', logo).replace('@@FORM@@', form).replace('@@FAQ@@', faq).replace('@@SITES@@', '\n'.join(out))
-(root / 'art' / 'index.html').write_text(html)
-print('art/index.html', len(html))
+page = tpl.replace('@@LOGO@@', logo).replace('@@V@@', V).replace('@@CASES@@', '\n'.join(out))
+assert '@@' not in page, 'balise non remplacée'
+(root / 'art' / 'index.html').write_text(page)
+print('art/index.html', len(page))
