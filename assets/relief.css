@@ -90,7 +90,7 @@ button{font:inherit;cursor:pointer}
 /* le monde 3D reste fixe derrière la page : le défilement fait monter la caméra */
 .world{position:fixed;inset:0;height:100lvh;z-index:-1;background:linear-gradient(180deg,#9FD0EA 0%,#C6E3F1 38%,#DCEBF3 62%,#DCEBF3 100%);pointer-events:none}
 /* image fixe de la montagne : affichée tout de suite, la 3D la remplace en fondu dès qu'on touche la page */
-.world::before{content:"";position:absolute;inset:0;background:url("poster-d.webp") 50% 100%/cover no-repeat;opacity:0;transition:opacity .5s}
+.world::before{content:"";position:absolute;inset:0;background:url("poster-d.webp") 50% 100%/cover no-repeat;opacity:0}
 @media (max-aspect-ratio:3/4){.world::before{background-image:url("poster-m.webp")}}
 html:not(.poster-on) .world::before{background-image:none}   /* image demandée juste après le premier affichage */
 .poster-on .world::before{opacity:1}

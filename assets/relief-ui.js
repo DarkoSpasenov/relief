@@ -41,8 +41,7 @@
     });
   }
 
-  /* ---------- montagne 3D : chargée au premier geste (toucher, molette, souris, clavier, défilement)
-     ou quelques secondes après le chargement. Avant, une image fixe de la même montagne s'affiche :
+  /* ---------- montagne 3D : chargée au premier geste (toucher, molette, souris, clavier). Avant, une image fixe de la même montagne s'affiche :
      la page apparaît tout de suite, même sur un téléphone lent. ---------- */
   var heroCanvas = document.querySelector('[data-hero-canvas]');
   /* l'image de la montagne arrive juste après le premier affichage du texte */
@@ -64,7 +63,6 @@
     if (!window.reliefSkipIntro) go3d();
     else {
       evs.forEach(function (e) { window.addEventListener(e, go3d, { passive: true }); });
-      window.addEventListener('load', function () { setTimeout(go3d, 6000); });
     }
   }
 
