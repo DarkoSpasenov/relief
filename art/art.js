@@ -121,9 +121,6 @@
       ridge(far, W, H, { seed: s + 1, base: top + cap * 0.55, amp: cap * 0.35, depth: cap * 0.3, n: mob ? 9 : 16, color: C.b2, contrast: 0.18, dark: C.b4, snow: top - cap * 0.05, light: '#FFFFFF',
         peaks: [{ x: W * (mob ? 0.62 : 0.64), w: W * (mob ? 0.2 : 0.12) + gap * 0.5, h: cap * 1.1 + gap * 0.6, top: top - cap * 0.5 - gap * 0.6 }, { x: W * 0.18, w: W * 0.14 + gap * 0.3, h: cap * 0.5 + gap * 0.3 }] });
       ridge(far, W, H, { seed: s + 2, base: base - cap * 0.18, amp: cap * 0.18, depth: cap * 0.25, n: mob ? 8 : 15, color: C.b3, contrast: 0.22, dark: C.b5 });
-      var word = layer(svg, 0.34);
-      var t = el('text', { x: W / 2, y: f1(base), 'text-anchor': 'middle', class: 'giant', 'font-size': f1(fs), textLength: f1(W * 0.94), lengthAdjust: 'spacingAndGlyphs' }, word);
-      t.textContent = 'RELIEF';
       var mid = layer(svg, 0.5);
       ridge(mid, W, H, { seed: s + 3, base: base + cap * 0.08, amp: cap * 0.14, depth: (H - base) * 0.6, n: mob ? 8 : 16, color: C.b5, contrast: 0.32, light: '#E9F2F7' });
       var front = layer(svg, 0.72);
