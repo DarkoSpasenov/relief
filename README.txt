@@ -5,7 +5,8 @@ Nouveau site 3D, refait de zéro. Aucun PHP, aucune base de données.
 
 FICHIERS
 --------
-index.html              Page d'accueil : la montagne se construit, puis le défilement fait monter la caméra jusqu'au sommet
+index.html              Page d'accueil (français) : la montagne se construit, puis le défilement fait monter la caméra jusqu'au sommet
+de/index.html           Version allemande, FABRIQUÉE par tools/build-de.py (ne pas modifier à la main)
 mentions-legales.html   Mentions légales
 confidentialite.html    Confidentialité
 404.html                Page introuvable
@@ -23,6 +24,28 @@ AJOUTER UNE RÉALISATION
 2. Dans index.html, section RÉALISATIONS, copier un bloc <article class="climb"> et changer
    le numéro du sommet, le nom, la catégorie, le texte, les liens et l'image.
    Captures prises à 1280×800 dans le navigateur, page d’accueil en haut.
+
+VERSION ALLEMANDE (/de/)
+------------------------
+Après chaque changement de texte dans index.html :
+  python3 tools/build-de.py
+Si une phrase n'a pas de traduction, le script la nomme : l'ajouter dans la liste T du script.
+Allemand de Suisse : « ss » et jamais « ß ».
+
+PLACES LIBRES
+-------------
+Dans site-config.js, « disponibilite » : nombre de places et mois (0 = mois prochain automatique).
+
+VITESSE (Google Lighthouse 100)
+-------------------------------
+- assets/poster-d.webp / poster-m.webp : image fixe de la montagne, affichée tout de suite.
+  La 3D (relief-3d.min.js) se charge au premier geste (souris, toucher, molette, clavier) ou 6 s
+  après le chargement, déjà construite, et remplace l'image en fondu.
+  Si la scène 3D change : refaire les deux images (capture de la 3D avec ?build=99, sans le texte).
+- Images des réalisations et de l'équipe : attribut data-lz-src, chargées un écran avant d'y arriver.
+- Polices allégées (Latin seulement) : mona-cond.woff2 = titres (900, condensé), mona.woff2 = 700-900 normal.
+  Le mot « relief. » du logo est dessiné en SVG dans index.html (pas de police à charger).
+- Mesurer : npx lighthouse <url> --only-categories=performance (mobile) et --preset=desktop.
 
 RECOMPILER LA SCÈNE 3D (seulement si src/relief-3d.js change)
 ------------------------------------------------------------

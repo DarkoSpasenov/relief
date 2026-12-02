@@ -15,6 +15,74 @@
   if (form && cfg.formspreeEndpoint) form.action = cfg.formspreeEndpoint;
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
+  /* ---------- textes affichés par le script, en français ou en allemand ---------- */
+  var DE = /^de/i.test(document.documentElement.lang);
+  var T = DE ? {
+    months: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+    dispo: function (n, m) { return 'Noch ' + n + (n > 1 ? ' freie Plätze' : ' freier Platz') + ' im ' + m; },
+    page: 'Seite', pages: 'Seiten',
+    badMail: 'Bitte eine gültige E-Mail angeben.', badName: 'Bitte Ihren Namen angeben.',
+    sending: 'Wird gesendet…', fail: 'Das Senden hat nicht geklappt. Schreiben Sie uns direkt per E-Mail.'
+  } : {
+    months: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
+    dispo: function (n, m) { return n + (n > 1 ? ' places libres' : ' place libre') + ' en ' + m; },
+    page: 'page', pages: 'pages',
+    badMail: 'Il manque un e-mail valide.', badName: 'Il manque votre nom.',
+    sending: 'Envoi en cours…', fail: 'Oups, l’envoi a échoué. Écrivez-nous directement par e-mail.'
+  };
+
+  /* ---------- places libres (site-config.js : disponibilite) ---------- */
+  var dsp = cfg.disponibilite;
+  if (dsp && +dsp.places > 0) {
+    var mo = +dsp.mois >= 1 && +dsp.mois <= 12 ? +dsp.mois - 1 : (new Date().getMonth() + 1) % 12;
+    var dtxt = T.dispo(+dsp.places, T.months[mo]);
+    document.querySelectorAll('[data-dispo]').forEach(function (el) {
+      el.querySelector('[data-dispo-txt]').textContent = dtxt; el.hidden = false;
+    });
+  }
+
+  /* ---------- montagne 3D : chargée au premier geste (toucher, molette, souris, clavier, défilement)
+     ou quelques secondes après le chargement. Avant, une image fixe de la même montagne s'affiche :
+     la page apparaît tout de suite, même sur un téléphone lent. ---------- */
+  var heroCanvas = document.querySelector('[data-hero-canvas]');
+  /* l'image de la montagne arrive juste après le premier affichage du texte */
+  if (heroCanvas) requestAnimationFrame(function () { setTimeout(function () {
+    var im = new Image(), on = function () { document.documentElement.classList.add('poster-on'); };
+    im.onload = on; im.onerror = on;
+    im.src = (heroCanvas.getAttribute('data-src') || '').replace(/relief-3d[^/]*$/, '') +
+      (window.matchMedia('(max-aspect-ratio: 3/4)').matches ? 'poster-m.webp' : 'poster-d.webp');
+  }, 0); });
+  if (heroCanvas && heroCanvas.getAttribute('data-src')) {
+    var evs = ['pointerdown', 'touchstart', 'wheel', 'keydown', 'mousemove'];
+    var go3d = function () {
+      if (go3d.done) return; go3d.done = true;
+      evs.forEach(function (e) { window.removeEventListener(e, go3d, { passive: true }); });
+      var sc = document.createElement('script'); sc.type = 'module'; sc.src = heroCanvas.getAttribute('data-src');
+      document.head.appendChild(sc);
+    };
+    window.reliefSkipIntro = !/[?&]build=/.test(location.search);   // la montagne arrive déjà construite (comme l'image)
+    if (!window.reliefSkipIntro) go3d();
+    else {
+      evs.forEach(function (e) { window.addEventListener(e, go3d, { passive: true }); });
+      window.addEventListener('load', function () { setTimeout(go3d, 6000); });
+    }
+  }
+
+  /* ---------- images des réalisations et de l'équipe : chargées un écran avant d'arriver dessus,
+     jamais pendant le premier affichage de la page ---------- */
+  var lazies = [].slice.call(document.querySelectorAll('img[data-lz-src]'));
+  var showImg = function (im) {
+    if (im.getAttribute('data-lz-srcset')) im.srcset = im.getAttribute('data-lz-srcset');
+    im.addEventListener('load', function () { if (window.reliefAskSnaps) window.reliefAskSnaps(); });
+    im.src = im.getAttribute('data-lz-src'); im.removeAttribute('data-lz-src');
+  };
+  if ('IntersectionObserver' in window) {
+    var lio = new IntersectionObserver(function (en) {
+      en.forEach(function (x) { if (x.isIntersecting) { lio.unobserve(x.target); showImg(x.target); } });
+    }, { rootMargin: '120% 0px 120% 0px' });
+    window.addEventListener('load', function () { lazies.forEach(function (im) { lio.observe(im); }); });
+  } else lazies.forEach(showImg);
+
   /* ---------- navigation ---------- */
   var nav = document.querySelector('[data-nav]');
   var toTop = document.querySelector('[data-to-top]');
@@ -52,11 +120,11 @@
   /* Les arrêts sont de petits repères invisibles posés dans la page (et non les blocs eux-mêmes) :
      les blocs bougent avec le défilement (effets d'entrée), et un arrêt qui bouge fait « trembler »
      la page quand elle s'arrête. Les repères, eux, ne bougent jamais. */
-  var marks = [], snapKey = '';
+  var marks = [], extra = [], snapKey = '';
   function layoutSnaps() {
     var faqHead = q('#faq .sec-head');
     if (!snapMq.matches) {
-      marks.forEach(function (mk) { mk.remove(); }); marks = []; snapYs = []; snapKey = '';
+      marks.concat(extra).forEach(function (mk) { mk.remove(); }); marks = []; extra = []; snapYs = []; snapKey = '';
       document.querySelectorAll('.snap-pt').forEach(function (el) { el.classList.remove('snap-pt'); delete el.dataset.snapY; });
       if (faqHead) faqHead.style.marginBottom = '';
       return;
@@ -84,7 +152,7 @@
       if (a === q('.contact .contact-card')) m = navH + Math.max(12, avail - h - 20);
       ys.push(Math.max(0, docTop(a) - Math.round(m))); owners.push(a);
     });
-    var key = ys.join(',');
+    var key = ys.join(',') + '|' + document.documentElement.scrollHeight;
     if (key === snapKey) return;   // rien n'a changé : on ne touche à rien (sinon la page se recale)
     snapKey = key; snapYs = ys;
     while (marks.length < ys.length) { var mk = document.createElement('i'); mk.className = 'snap-mark'; mk.setAttribute('aria-hidden', 'true'); document.body.appendChild(mk); marks.push(mk); }
@@ -93,12 +161,25 @@
       marks[i].style.top = y + 'px';
       if (owners[i]) { owners[i].classList.add('snap-pt'); owners[i].dataset.snapY = y; }
     });
+    /* bas de page : un arrêt tout en bas, et sur petit téléphone des arrêts intermédiaires,
+       sinon l'aimant ramène toujours au formulaire et on ne voit jamais le pied de page */
+    extra.forEach(function (mk) { mk.remove(); }); extra = [];
+    var endY = document.documentElement.scrollHeight - vh, lastY = ys[ys.length - 1], step = vh * 0.7;
+    var stops = [];
+    for (var y2 = lastY + step; y2 < endY - vh * 0.3; y2 += step) stops.push(y2);
+    if (endY > lastY + 2) stops.push(endY);   // dernier arrêt : tout en bas (pied de page)
+    stops.forEach(function (y3) {
+      var mk2 = document.createElement('i'); mk2.className = 'snap-mark'; mk2.setAttribute('aria-hidden', 'true');
+      mk2.style.top = Math.round(y3) + 'px'; document.body.appendChild(mk2); extra.push(mk2);
+    });
   }
   var snapT; function askSnaps() { clearTimeout(snapT); snapT = setTimeout(layoutSnaps, 120); }
+  window.reliefAskSnaps = askSnaps;
   window.addEventListener('resize', function () { if (window.innerWidth !== lastW) { lastW = window.innerWidth; askSnaps(); } }); window.addEventListener('load', layoutSnaps);
   if (snapMq.addEventListener) snapMq.addEventListener('change', layoutSnaps);
   document.querySelectorAll('img').forEach(function (im) { if (!im.complete) im.addEventListener('load', askSnaps); });
-  layoutSnaps();
+  /* après la première image affichée : le calcul des arrêts ne retarde pas l'affichage de la page */
+  requestAnimationFrame(function () { setTimeout(function () { document.documentElement.classList.remove('cv-init'); layoutSnaps(); }, 0); });
 
   /* logo, flèche et liens du menu : défilement sans être bloqué par l'aimant des écrans */
   var root = document.documentElement, unlockT;
@@ -218,26 +299,8 @@
     });
   }
 
-  /* ---------- titre : les mots montent un par un ---------- */
-  document.querySelectorAll('[data-words]').forEach(function (h) {
-    if (reduce) return;
-    var n = 0;
-    (function split(node) {
-      Array.prototype.slice.call(node.childNodes).forEach(function (c) {
-        if (c.nodeType === 3) {
-          var frag = document.createDocumentFragment();
-          c.textContent.split(/(\s+)/).forEach(function (w) {
-            if (!w.trim()) { frag.appendChild(document.createTextNode(w)); return; }
-            var o = document.createElement('span'); o.className = 'w';
-            var i = document.createElement('span'); i.textContent = w; i.style.animationDelay = (0.15 + n++ * 0.07) + 's';
-            o.appendChild(i); frag.appendChild(o);
-          });
-          node.replaceChild(frag, c);
-        } else if (c.nodeType === 1) split(c);
-      });
-    })(h);
-    h.classList.add('is-split');
-  });
+  /* titre : les mots montent un par un : script en ligne juste après le <h1> (index.html),
+     pour que le titre s'affiche découpé dès la première image */
 
   /* ---------- boutons aimantés ---------- */
   if (finePointer && !reduce) {
@@ -276,7 +339,7 @@
       var v = +range.value, pc = (v - range.min) / (range.max - range.min) * 100;
       range.style.setProperty('--v', pc + '%');
       qval.textContent = v >= +range.max ? range.max + '+' : v;
-      qunit.textContent = v > 1 ? 'pages' : 'page';
+      qunit.textContent = v > 1 ? T.pages : T.page;
     };
     range.addEventListener('input', paint); paint();
     /* un choix = on passe à la question suivante (pas avec les flèches du clavier) */
@@ -307,11 +370,11 @@
       [].forEach.call(steps[steps.length - 1].querySelectorAll('[required]'), function (f) {
         var ok = f.checkValidity(); f.classList.toggle('is-bad', !ok); if (!ok && !bad) bad = f;
       });
-      if (bad) { status.textContent = bad.type === 'email' ? 'Il manque un e-mail valide.' : 'Il manque votre nom.'; bad.focus(); return; }
+      if (bad) { status.textContent = bad.type === 'email' ? T.badMail : T.badName; bad.focus(); return; }
       var btn = form.querySelector('button[type="submit"]');
-      btn.disabled = true; status.textContent = 'Envoi en cours…';
+      btn.disabled = true; status.textContent = T.sending;
       var data = new FormData(form);
-      if (+range.value >= +range.max) data.set('pages', range.max + ' ou plus');
+      if (+range.value >= +range.max) data.set('pages', range.max + ' ou plus');   // en français pour la boîte mail
       fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
         .then(function (r) {
           if (!r.ok) throw new Error();
@@ -320,7 +383,7 @@
           done.removeAttribute('inert'); done.classList.add('is-on');
           form.classList.add('is-sent'); qbar.style.transform = 'scaleX(1)';
         })
-        .catch(function () { status.textContent = 'Oups, l’envoi a échoué. Écrivez-nous directement par e-mail.'; })
+        .catch(function () { status.textContent = T.fail; })
         .then(function () { btn.disabled = false; });
     });
   }
