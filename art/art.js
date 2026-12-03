@@ -355,7 +355,7 @@
     var steps = [].slice.call(form.querySelectorAll('[data-q-step]')), done = form.querySelector('[data-q-done]'), status = form.querySelector('[data-form-status]');
     var qn = form.querySelector('[data-q-n]'), qtot = form.querySelector('[data-q-tot]'), qbar = form.querySelector('[data-q-bar]');
     var range = form.querySelector('[data-q-range]'), qval = form.querySelector('[data-q-val]'), qunit = form.querySelector('[data-q-unit]');
-    var at = 0, navKey = false, arrow = false, mail = cfg.contactEmail || 'info@lerelief.ch';
+    var at = 0, navKey = false, arrow = false, mail = cfg.contactEmail || ['info', 'lerelief.ch'].join('@');
     if (qtot) qtot.textContent = steps.length;
     steps.forEach(function (st) { st.setAttribute('tabindex', '-1'); });
     var go = function (n, noFocus) {
