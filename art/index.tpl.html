@@ -8,6 +8,9 @@
 <!-- Version de développement : rester hors de Google tant qu'elle n'est pas choisie comme site principal -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://lerelief.ch/art/">
+<link rel="alternate" hreflang="fr-CH" href="https://lerelief.ch/art/">
+<link rel="alternate" hreflang="de-CH" href="https://lerelief.ch/art/de/">
+<link rel="alternate" hreflang="x-default" href="https://lerelief.ch/art/">
 <meta name="theme-color" content="#F6F9FA">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="../assets/logo-relief.svg" type="image/svg+xml">
@@ -31,7 +34,7 @@
 <script defer src="art.js?v=@@V@@"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"ProfessionalService","@id":"https://lerelief.ch/#studio","name":"Le Relief","slogan":"Un site à la hauteur de votre entreprise.","description":"Studio web indépendant : création de sites internet sur mesure à Fribourg.","url":"https://lerelief.ch/art/","logo":"https://lerelief.ch/assets/favicon.png","image":"https://lerelief.ch/assets/og-image.jpg","email":"info@lerelief.ch","address":{"@type":"PostalAddress","streetAddress":"Route de Lossy 39","postalCode":"1782","addressLocality":"Belfaux","addressRegion":"FR","addressCountry":"CH"},"areaServed":[{"@type":"AdministrativeArea","name":"Canton de Fribourg"},{"@type":"Country","name":"Suisse"}],"knowsLanguage":"fr",
+{"@type":"ProfessionalService","@id":"https://lerelief.ch/#studio","name":"Le Relief","slogan":"Un site à la hauteur de votre entreprise.","description":"Studio web indépendant : création de sites internet sur mesure à Fribourg.","url":"https://lerelief.ch/art/","logo":"https://lerelief.ch/assets/favicon.png","image":"https://lerelief.ch/assets/og-image.jpg","email":"info@lerelief.ch","address":{"@type":"PostalAddress","streetAddress":"Route de Lossy 39","postalCode":"1782","addressLocality":"Belfaux","addressRegion":"FR","addressCountry":"CH"},"areaServed":[{"@type":"AdministrativeArea","name":"Canton de Fribourg"},{"@type":"Country","name":"Suisse"}],"knowsLanguage":["fr","de"],
 "founder":{"@type":"Person","name":"Darko Spasenov"},
 "employee":[{"@type":"Person","name":"Darko Spasenov","jobTitle":"Fondateur et créateur de sites web"},{"@type":"Person","name":"Boris Stankovski","jobTitle":"Créateur de sites web"},{"@type":"Person","name":"Maik Hufschmid","jobTitle":"Responsable commercial"}],
 "hasOfferCatalog":{"@type":"OfferCatalog","name":"Expertises","itemListElement":[
@@ -68,6 +71,7 @@
       <a href="#studio" data-spy>Studio</a>
       <a href="#methode" data-spy>Méthode</a>
     </nav>
+    <div class="lang" role="group" aria-label="Langue / Sprache"><a href="./" hreflang="fr" lang="fr" aria-label="Version française" aria-current="page">FR</a><a href="de/" hreflang="de" lang="de" aria-label="Deutsche Version">DE</a></div>
     <a class="btn btn-ink btn-sm nav-cta" href="#contact">Démarrer mon projet</a>
     <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu" data-burger><span></span><span></span></button>
   </div>
@@ -309,6 +313,7 @@
       <div class="contact-card" data-in>
         <form class="quiz" data-form action="https://formspree.io/f/xzebjypp" method="POST" novalidate aria-labelledby="t-contact">
           <input type="hidden" name="_subject" value="Nouvelle demande — site Le Relief">
+          <input type="hidden" name="langue" value="Français">
           <div class="q-top">
             <button class="q-back" type="button" data-q-back>← Retour</button>
             <span class="q-count" aria-live="polite">Question <b data-q-n>1</b> sur <span data-q-tot>6</span></span>
@@ -419,6 +424,7 @@
     </address>
     <div class="foot-legal">
       <p>© <span data-year>2026</span> Le Relief</p>
+      <a href="de/" hreflang="de" lang="de">Deutsch</a>
       <a href="../mentions-legales.html">Mentions légales</a>
       <a href="../confidentialite.html">Confidentialité</a>
     </div>

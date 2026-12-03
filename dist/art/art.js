@@ -4,6 +4,8 @@
    Rien à télécharger : pas d'image de fond, juste du code. */
 (function () {
   'use strict';
+  var DE = /^de/i.test(document.documentElement.lang);   // version allemande (/de/)
+  function tr(fr, de) { return DE ? de : fr; }
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var NS = 'http://www.w3.org/2000/svg';
   var C = {
@@ -266,11 +268,11 @@
   var form = document.querySelector('[data-form]');
   if (form && cfg.formspreeEndpoint) form.action = cfg.formspreeEndpoint;
   document.querySelectorAll('[data-year]').forEach(function (e) { e.textContent = new Date().getFullYear(); });
-  var months = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  var months = DE ? ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'] : ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   var dsp = cfg.disponibilite;
   if (dsp && +dsp.places > 0) {
     var mo = +dsp.mois >= 1 && +dsp.mois <= 12 ? +dsp.mois - 1 : (new Date().getMonth() + 1) % 12;
-    document.querySelectorAll('[data-dispo]').forEach(function (e) { e.querySelector('[data-dispo-txt]').textContent = dsp.places + (dsp.places > 1 ? ' places libres' : ' place libre') + ' en ' + months[mo]; e.hidden = false; });
+    document.querySelectorAll('[data-dispo]').forEach(function (e) { e.querySelector('[data-dispo-txt]').textContent = (DE ? dsp.places + (dsp.places > 1 ? ' freie Plätze im ' : ' freier Platz im ') : dsp.places + (dsp.places > 1 ? ' places libres' : ' place libre') + ' en ') + months[mo]; e.hidden = false; });
   }
 
   /* ---------- navigation ---------- */
@@ -281,7 +283,7 @@
     if (open === menuOpen) return;
     menuOpen = open; clearTimeout(menuT);
     burger.setAttribute('aria-expanded', String(open));
-    burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+    burger.setAttribute('aria-label', open ? tr('Fermer le menu', 'Menü schliessen') : tr('Ouvrir le menu', 'Menü öffnen'));
     nav.classList.toggle('is-menu', open); body.classList.toggle('is-locked', open);
     if (open) {
       menu.hidden = false;
@@ -368,8 +370,8 @@
     };
     var paint = function () {
       var v = +range.value; range.style.setProperty('--v', ((v - range.min) / (range.max - range.min) * 100) + '%');
-      qval.textContent = v >= +range.max ? range.max + '+' : v; qunit.textContent = v > 1 ? 'pages' : 'page';
-      range.setAttribute('aria-valuetext', (v >= +range.max ? range.max + ' pages ou plus' : v + (v > 1 ? ' pages' : ' page')));
+      qval.textContent = v >= +range.max ? range.max + '+' : v; qunit.textContent = v > 1 ? tr('pages', 'Seiten') : tr('page', 'Seite');
+      range.setAttribute('aria-valuetext', (v >= +range.max ? range.max + tr(' pages ou plus', ' Seiten oder mehr') : v + (v > 1 ? tr(' pages', ' Seiten') : tr(' page', ' Seite'))));
     };
     if (range) { range.addEventListener('input', paint); paint(); }
     form.addEventListener('keydown', function (e) {
@@ -407,7 +409,7 @@
       var bad = null;
       Object.keys(rules).forEach(function (k) { var f = form.elements[k]; if (f && !check(f) && !bad) bad = f; });
       if (bad) { say(''); bad.focus(); return; }
-      var btn = form.querySelector('button[type="submit"]'); btn.disabled = true; say('Envoi en cours…', true);
+      var btn = form.querySelector('button[type="submit"]'); btn.disabled = true; say(tr('Envoi en cours…', 'Wird gesendet…'), true);
       var data = new FormData(form); if (range && +range.value >= +range.max) data.set('pages', range.max + ' ou plus');
       if (!data.get('budget')) data.set('budget', 'Non précisé');
       fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
@@ -416,12 +418,12 @@
           say('');
           var nm = String(data.get('nom') || '').trim().split(/\s+/)[0], em = String(data.get('email') || '').trim();
           var n1 = done.querySelector('[data-q-name]'), m1 = done.querySelector('[data-q-mail]');
-          if (n1 && nm) n1.textContent = ' ' + nm; if (m1 && em) m1.textContent = ' à l’adresse ' + em;
+          if (n1 && nm) n1.textContent = ' ' + nm; if (m1 && em) m1.textContent = tr(' à l’adresse ', ' unter ') + em;
           steps.forEach(function (st) { st.classList.remove('is-on'); st.classList.add('is-past'); st.setAttribute('inert', ''); });
           done.removeAttribute('inert'); done.classList.add('is-on'); form.classList.add('is-sent'); qbar.style.transform = 'scaleX(1)';
           setTimeout(function () { done.focus({ preventScroll: true }); }, reduce ? 0 : 300);
         })
-        .catch(function () { say('L’envoi n’a pas abouti. Vérifiez votre connexion et réessayez, ou écrivez-nous à <a href="mailto:' + mail + '">' + mail + '</a>.'); })
+        .catch(function () { say(tr('L’envoi n’a pas abouti. Vérifiez votre connexion et réessayez, ou écrivez-nous à ', 'Das Senden hat nicht geklappt. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut, oder schreiben Sie uns an ') + '<a href="mailto:' + mail + '">' + mail + '</a>.'); })
         .then(function () { btn.disabled = false; });
     });
   }

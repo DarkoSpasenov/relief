@@ -20,6 +20,19 @@ html = html.replace('<link rel="icon" href="assets/favicon.png" type="image/png"
 assert '../' not in html and 'noindex' not in html
 (dist / 'index.html').write_text(html)
 
+# Version allemande : art/de/index.html -> /de/
+de = (root / 'art/de/index.html').read_text()
+de = re.sub(r'<meta name="robots" content="noindex, nofollow">\s*', '', de)
+de = de.replace('https://lerelief.ch/art/', 'https://lerelief.ch/')
+de = de.replace('"../../', '"../').replace(' ../../assets/', ' ../assets/')
+de = re.sub(r'"\.\./art\.(js|css)\?', r'"../art/art.\1?', de)
+de = re.sub(r'<!-- Version de développement[^>]*-->\s*', '', de)
+de = de.replace('../assets/og-image.jpg', '../assets/og-lerelief.jpg').replace('assets/og-image.jpg', 'assets/og-lerelief.jpg')
+de = de.replace('<link rel="icon" href="../assets/favicon.png" type="image/png">', '<link rel="icon" href="../assets/favicon.png" type="image/png">\n<link rel="apple-touch-icon" href="../assets/favicon.png">')
+assert '../../' not in de and 'noindex' not in de and '/art/de/' not in de
+(dist / 'de').mkdir()
+(dist / 'de' / 'index.html').write_text(de)
+
 (dist / 'art').mkdir()
 for f in ('art.js', 'art.css'):
     (dist / 'art' / f).write_text((root / 'art' / f).read_text())
@@ -43,6 +56,7 @@ TODAY = __import__('datetime').date.today().isoformat()
 (dist / 'sitemap.xml').write_text(f'''<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://lerelief.ch/</loc><lastmod>{TODAY}</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://lerelief.ch/de/</loc><lastmod>{TODAY}</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://lerelief.ch/mentions-legales.html</loc><priority>0.2</priority></url>
   <url><loc>https://lerelief.ch/confidentialite.html</loc><priority>0.2</priority></url>
 </urlset>
