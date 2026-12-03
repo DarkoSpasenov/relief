@@ -33,6 +33,11 @@ to_dist('de/projekte/index.html', 'de/projekte/index.html', 3)  # Projekte (alle
 for f in ('art.js', 'art.css'):
     (dist / 'art' / f).write_text((root / 'art' / f).read_text())
 
+# Brief client (outil interne du commercial, non indexé) : /brief/
+(dist / 'brief').mkdir()
+for f in ('index.html', 'envoi.php', 'jspdf.umd.min.js', 'brief-client-vierge.pdf'):
+    shutil.copy(root / 'brief' / f, dist / 'brief' / f)
+
 for f in ('site-config.js', 'robots.txt'):
     shutil.copy(root / f, dist / f)
 HEAD_EXTRA = '<link rel="icon" href="/assets/favicon.png" type="image/png">\n'

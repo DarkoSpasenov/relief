@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brief client · Le Relief</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0F1B26">
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/favicon.png">
+<style>
+@font-face{font-family:"Inter";src:url("../assets/fonts/inter.woff2") format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"Mona";src:url("../assets/fonts/mona-cond.woff2") format("woff2");font-weight:900;font-stretch:78%;font-display:swap}
+:root{
+  --bg:#F6F9FA;--paper:#fff;--ink:#0F1B26;--ink-2:#263645;--muted:#4F6072;--line:rgba(15,27,38,.14);--line-2:rgba(15,27,38,.28);
+  --red:#DA291C;--red-dark:#B51F14;--b1:#E8F1F6;--b2:#D2E3ED;--b5:#4E789B;--ok:#1F7A4D;
+  --display:"Mona",ui-sans-serif,system-ui,sans-serif;--sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);--gut:clamp(16px,4vw,40px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.5 var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+button,input,textarea,select{font:inherit;color:inherit}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:900;font-stretch:78%;text-transform:uppercase;letter-spacing:0;line-height:.92;font-synthesis:none}
+p{margin:0}
+em{font-style:normal;color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{width:min(880px,100% - var(--gut)*2);margin-inline:auto}
+[hidden]{display:none!important}
+
+/* en-tête */
+.top{position:sticky;top:0;z-index:20;background:rgba(246,249,250,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:14px;min-height:62px}
+.logo{display:flex;align-items:center;gap:10px;white-space:nowrap;font:900 22px/1 var(--display);font-stretch:78%;text-transform:uppercase;text-decoration:none;color:var(--ink)}
+.logo img{width:30px;height:30px}
+.tag{font:800 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:6px 8px;border:1px solid var(--line-2);border-radius:2px}
+.save{margin-left:auto;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.save i{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block}
+.save.off i{background:#C98A00}
+@media (max-width:560px){.save>span{display:none}.tag{font-size:9.5px;padding:5px 6px}.logo{font-size:19px}.step h2{font-size:42px}}
+.bar{height:3px;background:var(--b2)}
+.bar i{display:block;height:100%;background:var(--red);transform-origin:left;transform:scaleX(0);transition:transform .5s var(--ease)}
+.steps-nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 0 12px}
+.steps-nav::-webkit-scrollbar{display:none}
+.steps-nav button{flex:none;border:0;background:transparent;padding:7px 10px;border-radius:2px;font:700 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);cursor:pointer;white-space:nowrap}
+.steps-nav button b{font-weight:800;color:var(--b5);margin-right:5px}
+.steps-nav button.is-done{color:var(--ink)}
+.steps-nav button.is-done b{color:var(--ok)}
+.steps-nav button[aria-current="step"]{background:var(--ink);color:#fff}
+.steps-nav button[aria-current="step"] b{color:#fff;opacity:.6}
+
+/* étapes */
+main{flex:1;padding:28px 0 140px}
+.step{display:none;animation:in .45s var(--ease)}
+.step.is-on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.kicker{font:800 11.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+.step h2{font-size:clamp(40px,8vw,68px);margin-bottom:10px}
+.lead{color:var(--muted);max-width:56ch;margin-bottom:26px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px}
+.f{grid-column:1/-1;min-width:0}
+.f.half{grid-column:auto}
+@media (max-width:620px){.f.half{grid-column:1/-1}}
+.f>label,.f>.lab{display:block;font:700 13.5px/1.3 var(--sans);margin-bottom:8px}
+.f .req{color:var(--red)}
+.f .help{display:block;font:400 13px/1.4 var(--sans);color:var(--muted);margin:-3px 0 9px}
+.f.sub{padding-left:16px;border-left:2px solid var(--red)}
+.inp{width:100%;min-height:52px;padding:13px 14px;background:var(--paper);border:1.5px solid var(--line-2);border-radius:2px;font-size:17px;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+textarea.inp{min-height:110px;resize:vertical;line-height:1.45}
+.inp:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 3px rgba(15,27,38,.12)}
+.inp::placeholder{color:#8A97A4}
+.f.bad .inp{border-color:var(--red)}
+.err{display:block;color:var(--red);font-size:13px;margin-top:6px}
+
+/* puces */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:flex;align-items:center;gap:8px;min-height:46px;padding:10px 15px;background:var(--paper);border:1.5px solid var(--line-2);border-radius:2px;font-size:15px;line-height:1.2;cursor:pointer;transition:background .15s,border-color .15s,color .15s;user-select:none}
+.chip span::before{content:"";flex:none;width:16px;height:16px;border:1.5px solid var(--line-2);border-radius:2px;background:#fff}
+.chip.radio span::before{border-radius:50%}
+.chip input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip input:checked+span::before{background:var(--red);border-color:var(--red);box-shadow:inset 0 0 0 3px var(--ink)}
+.chip input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.cards .chip span{flex-direction:column;align-items:flex-start;gap:4px;min-height:88px;padding:14px 16px 14px 44px;width:100%;position:relative}
+.cards .chip{display:flex}
+.cards .chip span::before{position:absolute;left:16px;top:16px}
+.cards .chip b{font:900 21px/1 var(--display);font-stretch:78%;text-transform:uppercase}
+.cards .chip small{font-size:13px;color:var(--muted);line-height:1.35}
+.cards .chip input:checked+span small{color:rgba(255,255,255,.72)}
+
+/* curseur pages */
+.range{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.range-val{font:900 64px/0.9 var(--display);font-stretch:78%;min-width:2.2ch;color:var(--ink)}
+.range-val small{font:700 13px/1 var(--sans);letter-spacing:.1em;color:var(--muted);margin-left:6px;text-transform:uppercase}
+.range input[type=range]{flex:1;min-width:200px;accent-color:var(--red);height:40px}
+.range.is-off .range-val,.range.is-off input[type=range]{opacity:.3}
+
+/* couleurs */
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.sw{position:relative}
+.sw input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.sw span{display:flex;flex-direction:column;gap:7px;padding:8px;background:var(--paper);border:1.5px solid var(--line-2);border-radius:2px;font-size:12.5px;line-height:1.15;cursor:pointer;min-height:84px}
+.sw span i{display:block;height:38px;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.sw input:checked+span{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink);font-weight:700}
+.sw input:checked+span i::after{content:"✓";display:grid;place-items:center;height:100%;color:#fff;font-weight:800;text-shadow:0 0 3px rgba(0,0,0,.6)}
+.sw input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.custom-color{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.custom-color input[type=color]{width:56px;height:48px;padding:3px;border:1.5px solid var(--line-2);border-radius:2px;background:#fff;cursor:pointer}
+.picked{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.picked button{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 6px;border:1.5px solid var(--line-2);background:#fff;border-radius:2px;font-size:13.5px;cursor:pointer}
+.picked button i{width:26px;height:26px;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.picked button:after{content:"×";color:var(--muted);font-size:17px;line-height:1}
+
+/* liens référence */
+.refs{display:grid;gap:10px}
+
+/* boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 24px;border:0;border-radius:2px;font:800 12.5px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;text-align:center;text-decoration:none;transition:background .2s,color .2s,box-shadow .2s}
+.btn-ink{background:var(--ink);color:#fff}.btn-ink:hover{background:var(--ink-2)}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-dark)}
+.btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.btn-line:hover{background:var(--ink);color:#fff}
+.btn-sm{min-height:42px;padding:0 16px;font-size:11px}
+.btn:disabled{opacity:.5;cursor:wait}
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(246,249,250,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+.foot-in{display:flex;gap:10px;align-items:center}
+.foot-in .count{font:700 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:auto}
+.foot-in .btn-next{min-width:170px}
+
+/* bandeau reprise */
+.resume{background:var(--ink);color:#fff;padding:16px 0}
+.resume .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.resume p{flex:1;min-width:220px;font-size:15px}
+.resume .btn-line{color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+
+/* récapitulatif */
+.recap{display:grid;gap:14px}
+.rc{background:var(--paper);border:1px solid var(--line);border-radius:2px;padding:18px 18px 14px}
+.rc-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.rc-h h3{font-size:26px}
+.rc-h button{border:0;background:none;color:var(--red);font:700 13px/1 var(--sans);cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+.rc dl{display:grid;grid-template-columns:minmax(120px,34%) 1fr;gap:6px 14px;margin:0;font-size:14.5px}
+.rc dt{color:var(--muted)}
+.rc dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.rc .empty{color:var(--muted);font-size:14px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:2px;vertical-align:-2px;margin-right:4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+@media (max-width:560px){.rc dl{grid-template-columns:1fr;gap:2px}.rc dd{margin-bottom:8px}}
+.msg{margin-top:16px;padding:14px 16px;border-radius:2px;font-size:14.5px}
+.msg.bad{background:#FDECEA;color:#8A1A11}
+.msg.info{background:var(--b1);color:var(--ink)}
+.msg a{color:inherit;font-weight:700}
+
+/* écran envoyé */
+.done{text-align:left;padding-top:10px}
+.done .big{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--ok);color:#fff;font-size:36px;margin-bottom:22px}
+.done .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+
+/* impression */
+#print{display:none}
+@media print{
+  @page{size:A4;margin:14mm 14mm 16mm}
+  body{background:#fff;display:block;font-size:10.5pt}
+  .top,.resume,main,.foot{display:none!important}
+  #print{display:block}
+  .p-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:12px}
+  .p-head .logo{font-size:20pt}
+  .p-head .logo img{width:26px;height:26px}
+  .p-head .meta{text-align:right;font-size:9pt;color:var(--muted);line-height:1.4}
+  .p-title{font:900 28pt/0.9 var(--display);font-stretch:78%;text-transform:uppercase;margin:4px 0 4px}
+  .p-sec{break-inside:auto;margin-top:12px}
+  .p-sec h2{font-size:15pt;border-bottom:1px solid var(--line-2);padding-bottom:3px;margin-bottom:7px;break-after:avoid}
+  .p-sec h2 b{color:var(--red);margin-right:6px}
+  .p-row{display:grid;grid-template-columns:42mm 1fr;gap:3mm;padding:2.2mm 0;border-bottom:.5pt solid var(--line);break-inside:avoid}
+  .p-row .k{font-weight:700;font-size:9.5pt}
+  .p-row .v{white-space:pre-wrap;overflow-wrap:anywhere}
+  .p-row .h{display:block;font-weight:400;color:var(--muted);font-size:8pt}
+  .p-blank .v{min-height:7mm}
+  .p-lines{display:block;height:var(--h,7mm);background:repeating-linear-gradient(transparent 0 calc(7mm - .5pt),#B9C3CC calc(7mm - .5pt) 7mm)}
+  .p-opts{display:flex;flex-wrap:wrap;gap:1.6mm 4.5mm}
+  .p-opts span{display:inline-flex;align-items:center;gap:1.6mm;font-size:9.5pt}
+  .p-opts span::before{content:"";width:3.4mm;height:3.4mm;border:.8pt solid var(--ink);border-radius:.4mm;flex:none}
+  .p-opts.radio span::before{border-radius:50%}
+  .p-opts .sw::before{display:none}
+  .p-opts .sw i{width:3.4mm;height:3.4mm;border:.8pt solid var(--ink);display:inline-block}
+  .p-opts .sw b{display:inline-block;width:5mm;height:3.4mm;border-radius:.4mm;box-shadow:inset 0 0 0 .5pt rgba(0,0,0,.25);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .p-sign{display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin-top:10mm;break-inside:avoid}
+  .p-sign div{border-top:.8pt solid var(--ink);padding-top:2mm;font-size:9pt;color:var(--muted)}
+  .p-foot{margin-top:8mm;font-size:8.5pt;color:var(--muted);text-align:center}
+  .dot{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (prefers-reduced-motion:reduce){.step{animation:none}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="../" aria-label="Le Relief, site"><img src="../assets/logo-relief.svg" alt="" width="30" height="30">Le Relief</a>
+    <span class="tag">Brief client</span>
+    <span class="save" data-save aria-live="polite"><i></i><span>Enregistré sur cet appareil</span></span>
+  </div>
+  <div class="bar" aria-hidden="true"><i data-bar></i></div>
+  <div class="wrap"><nav class="steps-nav" data-nav aria-label="Étapes du brief"></nav></div>
+</header>
+
+<div class="resume" data-resume hidden>
+  <div class="wrap">
+    <p data-resume-txt>Un brief non envoyé a été retrouvé sur cet appareil.</p>
+    <button class="btn btn-red btn-sm" type="button" data-resume-yes>Reprendre</button>
+    <button class="btn btn-line btn-sm" type="button" data-resume-no>Nouveau brief</button>
+  </div>
+</div>
+
+<main>
+  <form class="wrap" data-form novalidate autocomplete="off"></form>
+</main>
+
+<footer class="foot" data-foot>
+  <div class="wrap foot-in">
+    <span class="count" data-count></span>
+    <button class="btn btn-line btn-sm" type="button" data-prev>← Retour</button>
+    <button class="btn btn-ink btn-next" type="button" data-next>Suivant →</button>
+  </div>
+</footer>
+
+<div id="print" aria-hidden="true"></div>
+
+<script src="jspdf.umd.min.js" defer></script>
+<script>
+(function () {
+  'use strict';
+  var MAILER = 'envoi.php';
+  var ENDPOINT = 'https://formspree.io/f/xzebjypp';
+  var MAIL = ['info', 'lerelief.ch'].join('@');
+  var KEY = 'lerelief-brief-v1', KEY_SELLER = 'lerelief-brief-commercial';
+
+  var COLORS = [
+    ['Bleu marine', '#1F3A5F'], ['Bleu', '#2F6FDE'], ['Bleu ciel', '#8EC3EA'], ['Turquoise', '#1BA6A6'],
+    ['Vert sapin', '#1F5E3B'], ['Vert', '#4CAF50'], ['Vert olive', '#808A3C'], ['Jaune', '#F2C230'],
+    ['Orange', '#F28C28'], ['Rouge', '#DA291C'], ['Bordeaux', '#7A1F2B'], ['Rose', '#E86A92'],
+    ['Violet', '#6E4BA8'], ['Beige / sable', '#D8C3A0'], ['Brun', '#6B4A32'], ['Or', '#C9A24B'],
+    ['Gris', '#8C949C'], ['Anthracite', '#33393F'], ['Noir', '#111111'], ['Blanc / crème', '#F7F3EA']
+  ];
+
+  /* ---------- le questionnaire ----------
+     t : text, email, tel, url, date, area, one (choix unique), many (choix multiples),
+         cards (grands choix uniques), pages (curseur), colors, refs
+     when : [champ, valeur(s)] -> affiché seulement si la réponse correspond */
+  var STEPS = [
+    { id: 'rdv', nav: 'Rendez-vous', kicker: 'Avant de commencer', title: 'Le <em>rendez-vous</em>',
+      lead: 'Quelques infos sur la rencontre. Le brief est enregistré sur l’appareil à chaque réponse : rien n’est perdu si la page se ferme.',
+      fields: [
+        { k: 'commercial', l: 'Brief rempli par', t: 'one', req: 1, help: 'Tu reçois une copie du brief avec le PDF sur ton adresse @lerelief.ch.', o: ['Maik Hufschmid', 'Boris Stankovski', 'Darko Spasenov'] },
+        { k: 'date_rdv', l: 'Date du rendez-vous', t: 'date', half: 1 },
+        { k: 'lieu_rdv', l: 'Lieu', t: 'text', half: 1, ph: 'Ex. dans leurs locaux, Bulle' },
+        { k: 'source', l: 'Comment le client nous a connus', t: 'one', o: ['Démarchage', 'Bouche-à-oreille', 'Google', 'Réseaux sociaux', 'Affiche / flyer', 'Autre'] }
+      ] },
+    { id: 'contact', nav: 'Contact', kicker: 'Étape 1', title: 'La <em>personne</em> de contact',
+      lead: 'Qui est notre interlocuteur pour ce projet ?',
+      fields: [
+        { k: 'prenom', l: 'Prénom', t: 'text', req: 1, half: 1, ac: 'given-name' },
+        { k: 'nom', l: 'Nom', t: 'text', req: 1, half: 1, ac: 'family-name' },
+        { k: 'fonction', l: 'Fonction', t: 'text', half: 1, ph: 'Ex. gérant, directrice' },
+        { k: 'telephone', l: 'Téléphone', t: 'tel', half: 1, ph: '079 123 45 67', ac: 'tel' },
+        { k: 'email', l: 'E-mail', t: 'email', ph: 'nom@entreprise.ch', ac: 'email' },
+        { k: 'pref_contact', l: 'Comment préfère-t-il être contacté ?', t: 'many', o: ['Téléphone', 'E-mail', 'WhatsApp', 'En personne'] },
+        { k: 'decideur', l: 'Est-ce lui ou elle qui décide ?', t: 'one', o: ['Oui, seul·e', 'Oui, avec un associé', 'Non, quelqu’un d’autre décide'] },
+        { k: 'decideur_qui', l: 'Qui décide ?', t: 'text', when: ['decideur', 'Non, quelqu’un d’autre décide'], ph: 'Nom, fonction' }
+      ] },
+    { id: 'entreprise', nav: 'Entreprise', kicker: 'Étape 2', title: 'L’<em>entreprise</em>',
+      lead: 'De quoi a-t-on besoin pour comprendre le métier du client.',
+      fields: [
+        { k: 'entreprise', l: 'Nom de l’entreprise', t: 'text', req: 1, ac: 'organization' },
+        { k: 'secteur', l: 'Secteur d’activité', t: 'text', half: 1, ph: 'Ex. menuiserie, coiffure, fiduciaire' },
+        { k: 'localite', l: 'Localité', t: 'text', half: 1, ph: 'Ex. Fribourg' },
+        { k: 'adresse', l: 'Adresse', t: 'text', ph: 'Rue, NPA, localité' },
+        { k: 'taille', l: 'Taille de l’entreprise', t: 'one', o: ['Indépendant·e', '2 à 5', '6 à 20', '21 à 50', 'Plus de 50'] },
+        { k: 'activite', l: 'L’activité en deux phrases', t: 'area', ph: 'Ce qu’ils font, pour qui, ce qui les rend différents.' },
+        { k: 'clients', l: 'Leurs clients', t: 'many', o: ['Particuliers', 'Entreprises', 'Collectivités', 'Touristes'] },
+        { k: 'zone', l: 'Zone d’activité', t: 'many', o: ['Locale', 'Canton de Fribourg', 'Suisse romande', 'Toute la Suisse', 'International'] },
+        { k: 'concurrents', l: 'Principaux concurrents', t: 'area', ph: 'Noms ou sites des concurrents', rows: 2 }
+      ] },
+    { id: 'existant', nav: 'Existant', kicker: 'Étape 3', title: 'Ce qui <em>existe</em> déjà',
+      lead: 'Site actuel, réseaux sociaux, fiche Google.',
+      fields: [
+        { k: 'site_existant', l: 'Ont-ils déjà un site ?', t: 'one', o: ['Oui', 'Non'] },
+        { k: 'site_url', l: 'Adresse du site actuel', t: 'url', ph: 'www.exemple.ch', when: ['site_existant', 'Oui'] },
+        { k: 'site_plait', l: 'Ce qui leur plaît sur le site actuel', t: 'area', rows: 2, when: ['site_existant', 'Oui'] },
+        { k: 'site_deplait', l: 'Ce qui ne va pas / ce qu’il faut changer', t: 'area', rows: 2, when: ['site_existant', 'Oui'] },
+        { k: 'site_acces', l: 'Ont-ils les accès du site actuel ?', t: 'one', o: ['Oui', 'Non', 'Ne sait pas'], when: ['site_existant', 'Oui'] },
+        { k: 'reseaux', l: 'Réseaux et fiches en ligne', t: 'many', o: ['Instagram', 'Facebook', 'LinkedIn', 'TikTok', 'YouTube', 'Fiche Google', 'Aucun'] },
+        { k: 'reseaux_liens', l: 'Noms des comptes / liens', t: 'area', rows: 2, ph: '@nom_instagram, page Facebook…' }
+      ] },
+    { id: 'projet', nav: 'Projet', kicker: 'Étape 4', title: 'Le <em>projet</em>',
+      lead: 'Quel site, pour quoi faire, et combien de pages.',
+      fields: [
+        { k: 'type_site', l: 'Type de site', t: 'cards', req: 1, o: [
+          ['Site vitrine', 'Présenter l’entreprise et ses services'],
+          ['One page', 'Une seule page, tout en défilant'],
+          ['Boutique en ligne', 'Vendre des produits en ligne'],
+          ['Réservation', 'Prise de rendez-vous ou de tables'],
+          ['Portfolio', 'Montrer des réalisations, des photos'],
+          ['Page d’atterrissage', 'Une offre, une campagne, un événement'],
+          ['Refonte', 'Refaire le site existant'],
+          ['Autre', 'À préciser dans les notes']] },
+        { k: 'objectifs', l: 'Objectifs du site', t: 'many', help: 'Plusieurs choix possibles.', o: ['Être trouvé sur Google', 'Recevoir des demandes de devis', 'Vendre en ligne', 'Prendre des rendez-vous', 'Inspirer confiance', 'Présenter les réalisations', 'Recruter', 'Informer les clients actuels'] },
+        { k: 'pages', l: 'Nombre de pages', t: 'pages' },
+        { k: 'pages_liste', l: 'Pages souhaitées', t: 'many', o: ['Accueil', 'À propos', 'Services / prestations', 'Réalisations', 'Tarifs', 'Équipe', 'Avis clients', 'FAQ', 'Actualités / blog', 'Emplois', 'Boutique', 'Réservation', 'Contact'] },
+        { k: 'fonctions', l: 'Fonctionnalités', t: 'many', o: ['Formulaire de contact', 'Demande de devis', 'Réservation en ligne', 'Paiement en ligne', 'Newsletter', 'Galerie photos', 'Vidéo', 'Carte Google', 'Avis Google', 'Bouton WhatsApp', 'Espace client', 'Téléchargements (PDF)'] },
+        { k: 'nb_produits', l: 'Combien de produits à vendre ?', t: 'one', o: ['Moins de 20', '20 à 100', '100 à 500', 'Plus de 500'], when: ['type_site', 'Boutique en ligne'] },
+        { k: 'paiement', l: 'Moyens de paiement', t: 'many', o: ['TWINT', 'Carte de crédit', 'Facture', 'PayPal', 'Retrait sur place'], when: ['type_site', 'Boutique en ligne'] },
+        { k: 'langues', l: 'Langues du site', t: 'many', o: ['Français', 'Allemand', 'Anglais', 'Italien'] }
+      ] },
+    { id: 'identite', nav: 'Identité', kicker: 'Étape 5', title: 'Logo et <em>couleurs</em>',
+      lead: 'L’image de l’entreprise : logo, couleurs, ambiance, sites qu’ils aiment.',
+      fields: [
+        { k: 'logo', l: 'Ont-ils un logo ?', t: 'cards', o: [
+          ['Oui, fichier propre', 'Vectoriel (AI, SVG, PDF) ou haute qualité'],
+          ['Oui, image seulement', 'Une photo, un JPG du site ou de la carte de visite'],
+          ['Oui, à moderniser', 'Ils en ont un mais veulent le rafraîchir'],
+          ['Non, à créer', 'Le Relief crée le logo']] },
+        { k: 'logo_recup', l: 'Comment récupère-t-on le logo ?', t: 'text', help: 'Le client peut l’envoyer à ' + MAIL + '.', ph: 'Ex. envoi par e-mail, sur le site actuel, chez l’imprimeur', when: ['logo', ['Oui, fichier propre', 'Oui, image seulement', 'Oui, à moderniser']] },
+        { k: 'charte', l: 'Ont-ils une charte graphique (couleurs, polices définies) ?', t: 'one', o: ['Oui', 'Non', 'Ne sait pas'] },
+        { k: 'couleurs', l: 'Couleurs souhaitées', t: 'colors', help: 'Touchez jusqu’à 4 couleurs, ou ajoutez une teinte précise.' },
+        { k: 'couleurs_notes', l: 'Précisions sur les couleurs', t: 'text', ph: 'Ex. reprendre le vert du logo, pas de rose, plutôt clair' },
+        { k: 'ambiance', l: 'Ambiance recherchée', t: 'many', o: ['Moderne', 'Épuré, minimal', 'Élégant, haut de gamme', 'Chaleureux', 'Dynamique', 'Sérieux, technique', 'Naturel, local', 'Ludique', 'Artisanal', 'Audacieux'] },
+        { k: 'references', l: 'Sites qu’ils aiment', t: 'refs', help: 'Concurrents ou n’importe quel site. Notez ce qui leur plaît.' },
+        { k: 'a_eviter', l: 'Ce qu’ils ne veulent surtout pas', t: 'area', rows: 2 }
+      ] },
+    { id: 'contenu', nav: 'Contenu', kicker: 'Étape 6', title: 'Textes et <em>photos</em>',
+      lead: 'Qui fournit quoi.',
+      fields: [
+        { k: 'textes', l: 'Les textes', t: 'one', o: ['Le client les fournit', 'Le Relief les rédige', 'Un peu des deux', 'Reprendre le site actuel'] },
+        { k: 'photos', l: 'Les photos', t: 'one', o: ['Le client a de bonnes photos', 'Photos à faire (shooting)', 'Photos de banque d’images', 'À voir'] },
+        { k: 'video', l: 'Vidéo', t: 'one', o: ['Oui, ils en ont', 'Oui, à tourner', 'Non'] },
+        { k: 'mise_a_jour', l: 'Après la mise en ligne, qui met à jour le site ?', t: 'one', o: ['Le client lui-même', 'Le Relief (maintenance)', 'Pas de mises à jour prévues'] },
+        { k: 'frequence', l: 'À quelle fréquence ?', t: 'one', o: ['Chaque semaine', 'Chaque mois', 'Quelques fois par an'], when: ['mise_a_jour', ['Le client lui-même', 'Le Relief (maintenance)']] }
+      ] },
+    { id: 'technique', nav: 'Technique', kicker: 'Étape 7', title: 'Domaine et <em>e-mails</em>',
+      lead: 'Ne notez jamais de mot de passe ici : les accès se transmettent plus tard, de vive voix ou par message sécurisé.',
+      fields: [
+        { k: 'domaine', l: 'Nom de domaine (adresse du site)', t: 'one', o: ['Ils en ont un', 'À acheter', 'Ne sait pas'] },
+        { k: 'domaine_nom', l: 'Lequel ?', t: 'text', half: 1, ph: 'exemple.ch', when: ['domaine', 'Ils en ont un'] },
+        { k: 'domaine_chez', l: 'Chez qui ?', t: 'text', half: 1, ph: 'Infomaniak, Hostpoint, Swisscom…', when: ['domaine', 'Ils en ont un'] },
+        { k: 'domaine_idees', l: 'Idées de nom de domaine', t: 'text', ph: 'Ex. menuiserie-dupont.ch', when: ['domaine', ['À acheter', 'Ne sait pas']] },
+        { k: 'hebergement', l: 'Hébergement', t: 'one', o: ['Ils ont déjà un hébergement', 'Le Relief s’en occupe', 'Ne sait pas'] },
+        { k: 'emails', l: 'Adresses e-mail pro', t: 'one', o: ['Ils en ont déjà', 'À créer', 'Pas besoin'] },
+        { k: 'emails_nb', l: 'Combien d’adresses ?', t: 'text', half: 1, ph: 'Ex. 3 (info@, prénom@…)', when: ['emails', 'À créer'] },
+        { k: 'tech_notes', l: 'Autres outils à relier', t: 'text', ph: 'Ex. logiciel de réservation, caisse, CRM, Google Analytics' }
+      ] },
+    { id: 'planning', nav: 'Délais', kicker: 'Étape 8', title: 'Délais et <em>budget</em>',
+      lead: 'Le budget est facultatif : il aide à proposer la bonne solution.',
+      fields: [
+        { k: 'delai', l: 'Pour quand ?', t: 'one', o: ['Dès que possible', 'Dans 1 à 2 mois', 'Dans 2 à 3 mois', 'Pas pressé'] },
+        { k: 'date_cle', l: 'Date importante', t: 'date', half: 1 },
+        { k: 'date_cle_raison', l: 'Pourquoi cette date ?', t: 'text', half: 1, ph: 'Ex. ouverture, salon, saison' },
+        { k: 'budget', l: 'Budget envisagé (CHF)', t: 'one', o: ['Moins de 2 000', '2 000 à 4 000', '4 000 à 7 000', '7 000 à 12 000', 'Plus de 12 000', 'À définir'] },
+        { k: 'maintenance', l: 'Intéressé par un suivi mensuel (mises à jour, sécurité, petites modifs) ?', t: 'one', o: ['Oui', 'Peut-être', 'Non'] },
+        { k: 'autres_offres', l: 'Ont-ils demandé d’autres devis ?', t: 'one', o: ['Oui', 'Non', 'Ne sait pas'] }
+      ] },
+    { id: 'suite', nav: 'Suite', kicker: 'Étape 9', title: 'La <em>suite</em>',
+      lead: 'Ce qu’on a convenu et tout ce qui n’a pas trouvé sa place ailleurs.',
+      fields: [
+        { k: 'prochaine_etape', l: 'Prochaine étape', t: 'many', o: ['Envoyer un devis', 'Proposer une maquette', 'Rappeler le client', 'Deuxième rendez-vous', 'Attendre le logo / les contenus'] },
+        { k: 'rappel', l: 'Rappeler le', t: 'date', half: 1 },
+        { k: 'chaleur', l: 'Intérêt du client', t: 'one', half: 1, o: ['Chaud', 'Tiède', 'Froid'] },
+        { k: 'notes', l: 'Notes libres', t: 'area', rows: 5, ph: 'Tout ce qui compte : remarques, idées, contraintes…' },
+        { k: 'accord', l: 'Accord du client', t: 'many', req: 1, o: ['Le client accepte que Le Relief garde ces informations pour préparer son offre et le recontacter.'] }
+      ] }
+  ];
+  var RECAP = STEPS.length, DONE = STEPS.length + 1;
+
+  /* ---------- outils ---------- */
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+  function plain(html) { return html.replace(/<[^>]+>/g, ''); }
+  function opt(o) { return Array.isArray(o) ? o[0] : o; }
+
+  var form = $('[data-form]'), nav = $('[data-nav]');
+  var data = {}, cur = 0, sent = false;
+  var FIELDS = {}; STEPS.forEach(function (s, i) { s.fields.forEach(function (f) { f.step = i; FIELDS[f.k] = f; }); });
+
+  /* ---------- rendu ---------- */
+  function fieldHTML(f) {
+    var id = 'f_' + f.k, h = '', lab = esc(f.l) + (f.req ? ' <span class="req" aria-hidden="true">*</span>' : '');
+    var help = f.help ? '<span class="help">' + esc(f.help) + '</span>' : '';
+    var cls = 'f' + (f.half ? ' half' : '') + (f.when ? ' sub' : '');
+    var groupy = /^(one|many|cards|colors|refs|pages)$/.test(f.t);
+    h += '<div class="' + cls + '" data-f="' + f.k + '"' + (f.when ? ' hidden' : '') + (groupy ? ' role="group" aria-labelledby="' + id + '_l"' : '') + '>';
+    h += groupy ? '<span class="lab" id="' + id + '_l">' + lab + '</span>' + help : '<label for="' + id + '">' + lab + '</label>' + help;
+    if (f.t === 'area') {
+      h += '<textarea class="inp" id="' + id + '" name="' + f.k + '" rows="' + (f.rows || 3) + '" placeholder="' + esc(f.ph || '') + '"></textarea>';
+    } else if (f.t === 'one' || f.t === 'many' || f.t === 'cards') {
+      var type = f.t === 'many' ? 'checkbox' : 'radio';
+      h += '<div class="' + (f.t === 'cards' ? 'cards' : 'chips') + '">';
+      f.o.forEach(function (o) {
+        var v = opt(o), sub = Array.isArray(o) ? '<small>' + esc(o[1]) + '</small>' : '';
+        h += '<label class="chip ' + type + '"><input type="' + type + '" name="' + f.k + '" value="' + esc(v) + '"' + (f.req && type === 'checkbox' ? ' data-req' : '') + '><span>' + (f.t === 'cards' ? '<b>' + esc(v) + '</b>' + sub : esc(v)) + '</span></label>';
+      });
+      h += '</div>';
+    } else if (f.t === 'pages') {
+      h += '<div class="range" data-range><output class="range-val" for="' + id + '" data-range-val>5</output>' +
+        '<input type="range" id="' + id + '" name="pages" min="1" max="20" value="5" aria-label="Nombre de pages">' +
+        '<label class="chip checkbox"><input type="checkbox" name="pages_idk" value="À définir ensemble"><span>À définir ensemble</span></label></div>';
+    } else if (f.t === 'colors') {
+      h += '<div class="swatches">';
+      COLORS.forEach(function (c) { h += '<label class="sw"><input type="checkbox" name="couleurs" value="' + c[0] + ' ' + c[1] + '"><span><i style="background:' + c[1] + '"></i>' + c[0] + '</span></label>'; });
+      h += '</div><div class="custom-color"><input type="color" value="#2B4E70" aria-label="Choisir une teinte précise" data-cc><button class="btn btn-line btn-sm" type="button" data-cc-add>+ Ajouter cette teinte</button></div><div class="picked" data-cc-list></div>';
+    } else if (f.t === 'refs') {
+      h += '<div class="refs">';
+      for (var i = 1; i <= 3; i++) h += '<input class="inp" type="url" inputmode="url" name="ref' + i + '" placeholder="Site ' + i + ' : adresse + ce qui plaît" aria-label="Site de référence ' + i + '">';
+      h += '</div>';
+    } else {
+      var t = f.t === 'url' ? 'text' : f.t, im = f.t === 'url' ? ' inputmode="url" autocapitalize="off"' : f.t === 'email' ? ' autocapitalize="off"' : '';
+      h += '<input class="inp" type="' + t + '" id="' + id + '" name="' + f.k + '"' + im + (f.ac ? ' autocomplete="' + f.ac + '"' : '') + ' placeholder="' + esc(f.ph || '') + '">';
+    }
+    return h + '</div>';
+  }
+
+  function build() {
+    var h = '';
+    STEPS.forEach(function (s, i) {
+      h += '<section class="step" data-step="' + i + '" aria-labelledby="h_' + s.id + '"><p class="kicker">' + esc(s.kicker) + '</p><h2 id="h_' + s.id + '" tabindex="-1">' + s.title + '</h2><p class="lead">' + esc(s.lead) + '</p><div class="grid">';
+      s.fields.forEach(function (f) { h += fieldHTML(f); });
+      h += '</div></section>';
+    });
+    h += '<section class="step" data-step="' + RECAP + '" aria-labelledby="h_recap"><p class="kicker">Dernière étape</p><h2 id="h_recap" tabindex="-1">Vérifier et <em>envoyer</em></h2><p class="lead">Relisez avec le client. Le brief part à ' + MAIL + ', avec une copie à la personne qui le remplit.</p><div class="recap" data-recap></div><div data-msg></div></section>';
+    h += '<section class="step done" data-step="' + DONE + '" aria-labelledby="h_done"><div class="big" aria-hidden="true">✓</div><p class="kicker">C’est envoyé</p><h2 id="h_done" tabindex="-1">Brief <em>reçu</em></h2><p class="lead" data-done-txt></p><div class="acts"><button class="btn btn-ink" type="button" data-pdf>Télécharger le PDF</button><button class="btn btn-line" type="button" data-print>Imprimer</button><button class="btn btn-line" type="button" data-new>Nouveau brief</button></div></section>';
+    form.innerHTML = h;
+    var n = '';
+    STEPS.forEach(function (s, i) { n += '<button type="button" data-go="' + i + '"><b>' + (i === 0 ? '0' : i) + '</b>' + esc(s.nav) + '</button>'; });
+    n += '<button type="button" data-go="' + RECAP + '"><b>✓</b>Envoi</button>';
+    nav.innerHTML = n;
+  }
+
+  /* ---------- données ---------- */
+  function read() {
+    var d = {};
+    Object.keys(FIELDS).forEach(function (k) {
+      var f = FIELDS[k];
+      if (f.t === 'many' || f.t === 'colors') d[k] = $$('[name="' + k + '"]:checked', form).map(function (x) { return x.value; });
+      else if (f.t === 'one' || f.t === 'cards') { var c = $('[name="' + k + '"]:checked', form); d[k] = c ? c.value : ''; }
+      else if (f.t === 'pages') { d.pages = form.elements.pages.value; d.pages_idk = form.elements.pages_idk.checked; d.pages_touched = data.pages_touched || false; }
+      else if (f.t === 'refs') { d.ref1 = form.elements.ref1.value; d.ref2 = form.elements.ref2.value; d.ref3 = form.elements.ref3.value; }
+      else d[k] = form.elements[k].value;
+    });
+    d.couleurs_perso = data.couleurs_perso || [];
+    return d;
+  }
+  function write(d) {
+    Object.keys(FIELDS).forEach(function (k) {
+      var f = FIELDS[k], v = d[k];
+      if (f.t === 'many' || f.t === 'colors') $$('[name="' + k + '"]', form).forEach(function (x) { x.checked = (v || []).indexOf(x.value) > -1; });
+      else if (f.t === 'one' || f.t === 'cards') $$('[name="' + k + '"]', form).forEach(function (x) { x.checked = x.value === v; });
+      else if (f.t === 'pages') { form.elements.pages.value = d.pages || 5; form.elements.pages_idk.checked = !!d.pages_idk; }
+      else if (f.t === 'refs') { ['ref1', 'ref2', 'ref3'].forEach(function (r) { form.elements[r].value = d[r] || ''; }); }
+      else if (form.elements[k]) form.elements[k].value = v || '';
+    });
+    data = d; renderPicked(); syncRange(); syncWhen();
+  }
+  function isOn(f, d) {
+    if (!f.when) return true;
+    var v = d[f.when[0]], want = [].concat(f.when[1]);
+    if (!isOn(FIELDS[f.when[0]], d)) return false;
+    return Array.isArray(v) ? v.some(function (x) { return want.indexOf(x) > -1; }) : want.indexOf(v) > -1;
+  }
+  function syncWhen() { Object.keys(FIELDS).forEach(function (k) { var f = FIELDS[k]; if (f.when) $('[data-f="' + k + '"]', form).hidden = !isOn(f, data); }); }
+  function syncRange() {
+    var r = form.elements.pages, idk = form.elements.pages_idk, box = $('[data-range]', form);
+    $('[data-range-val]', form).innerHTML = (+r.value >= +r.max ? r.max + '+' : r.value) + '<small>' + (+r.value === 1 ? 'page' : 'pages') + '</small>';
+    box.classList.toggle('is-off', idk.checked);
+  }
+
+  /* valeur lisible d'un champ (pour l'e-mail et le récap) */
+  function val(f, d) {
+    if (!isOn(f, d)) return '';
+    var v = d[f.k];
+    if (f.t === 'pages') { if (d.pages_idk) return 'À définir ensemble'; if (!d.pages_touched) return ''; return +d.pages >= 20 ? '20 ou plus' : d.pages; }
+    if (f.t === 'colors') return (v || []).concat(d.couleurs_perso || []).join(', ');
+    if (f.t === 'refs') return [d.ref1, d.ref2, d.ref3].filter(function (x) { return x && x.trim(); }).join('\n');
+    if (f.k === 'accord') return (v || []).length ? 'Oui' : '';
+    if (Array.isArray(v)) return v.join(', ');
+    if (f.t === 'date' && v) { var p = v.split('-'); return p[2] + '.' + p[1] + '.' + p[0]; }
+    return (v || '').trim();
+  }
+
+  var saveT;
+  function save() {
+    data = read(); syncWhen();
+    clearTimeout(saveT);
+    saveT = setTimeout(function () { store(KEY, JSON.stringify({ d: data, step: cur, at: Date.now() })); if (data.commercial) store(KEY_SELLER, data.commercial); }, 250);
+  }
+
+  /* ---------- couleurs perso ---------- */
+  function renderPicked() {
+    var list = $('[data-cc-list]', form);
+    list.innerHTML = (data.couleurs_perso || []).map(function (c, i) { var hex = c.replace(/^.*(#[0-9a-fA-F]{6}).*$/, '$1'); return '<button type="button" data-cc-del="' + i + '" aria-label="Retirer ' + esc(c) + '"><i style="background:' + hex + '"></i>' + esc(c) + '</button>'; }).join('');
+  }
+  function colorCount() { return $$('[name="couleurs"]:checked', form).length + (data.couleurs_perso || []).length; }
+
+  /* ---------- navigation ---------- */
+  function show(i, focus) {
+    cur = i;
+    $$('[data-step]', form).forEach(function (s) { s.classList.toggle('is-on', +s.getAttribute('data-step') === i); });
+    $$('[data-go]', nav).forEach(function (b) {
+      var g = +b.getAttribute('data-go');
+      if (g === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+      b.classList.toggle('is-done', g < RECAP && stepFilled(g));
+      b.disabled = sent;
+    });
+    var cb = $('[aria-current="step"]', nav); if (cb && cb.scrollIntoView) cb.scrollIntoView({ block: 'nearest', inline: 'center' });
+    $('[data-bar]').style.transform = 'scaleX(' + Math.min(1, i / RECAP) + ')';
+    $('[data-count]').textContent = i < RECAP ? (i === 0 ? 'Préparation' : 'Étape ' + i + ' sur ' + (RECAP - 1)) : i === RECAP ? 'Récapitulatif' : '';
+    $('[data-prev]').hidden = i === 0 || i === DONE;
+    var nx = $('[data-next]');
+    nx.hidden = i === DONE;
+    nx.textContent = i === RECAP ? 'Envoyer le brief' : i === RECAP - 1 ? 'Vérifier →' : 'Suivant →';
+    nx.className = 'btn btn-next ' + (i === RECAP ? 'btn-red' : 'btn-ink');
+    $('[data-foot]').hidden = i === DONE;
+    if (i === RECAP) renderRecap();
+    window.scrollTo(0, 0);
+    if (focus) { var h = $('[data-step="' + i + '"] h2', form); if (h) h.focus({ preventScroll: true }); }
+    store(KEY, JSON.stringify({ d: data, step: cur, at: Date.now() }));
+  }
+  function stepFilled(i) { return STEPS[i].fields.some(function (f) { return val(f, data) !== '' && !(f.k === 'commercial'); }); }
+
+  function validate(i) {
+    var bad = null;
+    STEPS[i].fields.forEach(function (f) {
+      var box = $('[data-f="' + f.k + '"]', form), msg = '';
+      var old = $('.err', box); if (old) old.remove(); box.classList.remove('bad');
+      if (!isOn(f, data)) return;
+      var v = val(f, data);
+      if (f.req && !v) msg = f.k === 'accord' ? 'Cochez cette case avec l’accord du client.' : 'À remplir.';
+      if (!msg && f.t === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg = 'Cette adresse e-mail n’a pas l’air complète.';
+      if (!msg && f.k === 'email' && !v && !(data.telephone || '').trim()) msg = 'Il faut au moins un téléphone ou un e-mail.';
+      if (msg) { box.classList.add('bad'); box.insertAdjacentHTML('beforeend', '<span class="err" role="alert">' + msg + '</span>'); if (!bad) bad = box; }
+    });
+    if (bad) { var inp = $('input,textarea', bad); bad.scrollIntoView({ block: 'center', behavior: 'smooth' }); if (inp) setTimeout(function () { inp.focus({ preventScroll: true }); }, 300); }
+    return !bad;
+  }
+  function firstInvalid() { for (var i = 0; i < RECAP; i++) if (!validate(i)) return i; return -1; }
+
+  /* ---------- récapitulatif ---------- */
+  function renderRecap() {
+    var h = '';
+    STEPS.forEach(function (s, i) {
+      var rows = s.fields.map(function (f) {
+        var v = val(f, data); if (!v) return '';
+        if (f.t === 'colors') v = v.split(', ').map(function (c) { var m = c.match(/#[0-9a-fA-F]{6}/); return (m ? '<span class="dot" style="background:' + m[0] + '"></span>' : '') + esc(/^Teinte/.test(c) ? c : c.replace(/\s*#[0-9a-fA-F]{6}/, '')); }).join('  ');
+        else v = esc(v);
+        return '<dt>' + esc(f.l) + '</dt><dd>' + v + '</dd>';
+      }).join('');
+      h += '<div class="rc"><div class="rc-h"><h3>' + plain(s.title) + '</h3><button type="button" data-go="' + i + '">Modifier</button></div>' + (rows ? '<dl>' + rows + '</dl>' : '<p class="empty">Rien de noté.</p>') + '</div>';
+    });
+    $('[data-recap]', form).innerHTML = h;
+  }
+
+  /* ---------- envoi ---------- */
+  function payload() {
+    var p = {}, ent = (data.entreprise || '').trim(), who = ((data.prenom || '') + ' ' + (data.nom || '')).trim();
+    p._subject = 'Brief client — ' + (ent || who) + (data.commercial ? ' (par ' + data.commercial.split(' ')[0] + ')' : '');
+    p.type = 'Brief client (rendez-vous)';
+    STEPS.forEach(function (s, i) {
+      s.fields.forEach(function (f) { var v = val(f, data); if (v) p[i + '. ' + s.nav + ' — ' + f.l] = v; });
+    });
+    if (data.email && /@/.test(data.email)) p.email_client = data.email.trim();
+    return p;
+  }
+  /* envoi : envoi.php (e-mail direct à info@lerelief.ch) et Formspree en parallèle ; réussi si l'un des deux passe */
+  function post(url, withPdf) {
+    var p = payload();
+    if (withPdf) { try { var doc = buildPdf(data); if (doc) { p._pdf = doc.output('datauristring').split(',')[1]; p._pdf_name = pdfName(data); } } catch (e) {} }
+    return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(p) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r; });
+  }
+  function send() {
+    var i = firstInvalid(); if (i > -1) { show(i, false); validate(i); return; }
+    var btn = $('[data-next]'), msg = $('[data-msg]', form);
+    btn.disabled = true; btn.textContent = 'Envoi…';
+    msg.innerHTML = '';
+    Promise.all([post(MAILER, true).then(function () { return 1; }, function () { return 0; }), post(ENDPOINT).then(function () { return 1; }, function () { return 0; })])
+      .then(function (r) { if (!r[0] && !r[1]) throw new Error('envoi'); })
+      .then(function () {
+        sent = true; store(KEY, null);
+        $('[data-done-txt]', form).textContent = 'Le brief de ' + ((data.entreprise || '').trim() || 'ce client') + ' est arrivé à ' + MAIL + (data.commercial ? ', avec une copie pour ' + data.commercial.split(' ')[0] : '') + '. Le PDF du brief est joint à l’e-mail ; vous pouvez aussi le télécharger ici pour le client.';
+        show(DONE, true);
+      })
+      .catch(function () {
+        msg.innerHTML = '<div class="msg bad" role="alert"><b>L’envoi n’a pas abouti.</b> Le brief reste enregistré sur cet appareil : réessayez dès que la connexion revient. En attendant, vous pouvez <a href="#" data-pdf>télécharger le PDF</a>.</div>';
+      })
+      .then(function () { btn.disabled = false; if (!sent) btn.textContent = 'Envoyer le brief'; });
+  }
+
+  /* ---------- PDF du brief (jsPDF, servi depuis /brief/) ---------- */
+  function pdfLib() { return window.jspdf && window.jspdf.jsPDF; }
+  function hexRgb(h) { h = h.replace('#', ''); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; }
+  function pdfName(d) {
+    var n = (d.entreprise || ((d.prenom || '') + ' ' + (d.nom || ''))).trim() || 'client';
+    n = n.normalize ? n.normalize('NFD').replace(/[̀-ͯ]/g, '') : n;
+    return 'Brief-Le-Relief-' + n.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) + '.pdf';
+  }
+  function buildPdf(d) {
+    var J = pdfLib(); if (!J) return null;
+    var doc = new J({ unit: 'mm', format: 'a4' });
+    var W = 210, M = 16, KW = 52, VX = M + KW + 4, VW = W - M - VX, y = 0;
+    var INK = [15, 27, 38], MUTED = [79, 96, 114], RED = [218, 41, 28], LINE = [214, 221, 227];
+    function head(first) {
+      doc.setFillColor.apply(doc, RED); doc.roundedRect(M, 12, 9, 9, 2, 2, 'F');
+      doc.setFillColor(255, 255, 255); doc.triangle(M + 4.6, 14, M + 1.4, 19.6, M + 7.9, 19.6, 'F');
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.setTextColor.apply(doc, INK); doc.text('LE RELIEF', M + 12, 18.6);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor.apply(doc, MUTED);
+      doc.text(['Studio web · Canton de Fribourg', MAIL + ' · +41 77 915 49 43'], W - M, 15, { align: 'right' });
+      y = 27;
+      if (first) {
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(24); doc.setTextColor.apply(doc, INK);
+        doc.text('BRIEF CLIENT', M, y + 8);
+        var ent = (d.entreprise || '').trim();
+        if (ent) { doc.setFontSize(13); doc.setTextColor.apply(doc, RED); doc.text(doc.splitTextToSize(ent, W - 2 * M)[0], M, y + 15); }
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor.apply(doc, MUTED);
+        doc.text('Brief rempli' + (d.commercial ? ' par ' + d.commercial : '') + (val(FIELDS.date_rdv, d) ? ' le ' + val(FIELDS.date_rdv, d) : '') + (d.lieu_rdv ? ' · ' + d.lieu_rdv : ''), M, y + (ent ? 21 : 15));
+        y += ent ? 26 : 20;
+      }
+      doc.setDrawColor.apply(doc, INK); doc.setLineWidth(0.5); doc.line(M, y, W - M, y); y += 4;
+    }
+    function room(h) { if (y + h > 282) { doc.addPage(); head(false); } }
+    head(true);
+    STEPS.forEach(function (s, i) {
+      var rows = s.fields.map(function (f) { return [f, val(f, d)]; }).filter(function (r) { return r[1]; });
+      if (!rows.length) return;
+      room(16);
+      y += 3;
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(11.5);
+      doc.setTextColor.apply(doc, RED); doc.text(String(i), M, y + 4);
+      doc.setTextColor.apply(doc, INK); doc.text(plain(s.title).toUpperCase(), M + 6, y + 4);
+      y += 6.5; doc.setDrawColor.apply(doc, LINE); doc.setLineWidth(0.3); doc.line(M, y, W - M, y); y += 1;
+      rows.forEach(function (r) {
+        var f = r[0], v = r[1], kl, vl, h;
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); kl = doc.splitTextToSize(f.l, KW);
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(10);
+        if (f.t === 'colors') {
+          var cs = v.split(', '); h = Math.max(kl.length * 3.8, cs.length * 6) + 4; room(h);
+          cs.forEach(function (c, k) {
+            var m = c.match(/#[0-9a-fA-F]{6}/), yy = y + 3 + k * 6;
+            if (m) { doc.setFillColor.apply(doc, hexRgb(m[0])); doc.setDrawColor(180, 188, 196); doc.rect(VX, yy, 8, 4.4, 'FD'); }
+            doc.setTextColor.apply(doc, INK); doc.text(/^Teinte/.test(c) ? c : c.replace(/\s*#[0-9a-fA-F]{6}/, '') + (m ? '  ' + m[0].toUpperCase() : ''), VX + 11, yy + 3.4);
+          });
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor.apply(doc, MUTED); doc.text(kl, M, y + 6);
+        } else {
+          vl = doc.splitTextToSize(String(v), VW);
+          room(Math.min(Math.max(kl.length * 3.8, vl.length * 4.6) + 4, 30));
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor.apply(doc, MUTED); doc.text(kl, M, y + 6);
+          var top = y, ly = y + 6.2;
+          doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor.apply(doc, INK);
+          vl.forEach(function (line) {
+            if (ly > 285) { doc.addPage(); head(false); top = y - 6; ly = y + 2; doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor.apply(doc, INK); }
+            doc.text(line, VX, ly); ly += 4.6;
+          });
+          h = Math.max(top + kl.length * 3.8 + 4, ly - 4.6 + 3.2) - y;
+        }
+        y += h; doc.setDrawColor.apply(doc, LINE); doc.setLineWidth(0.15); doc.line(M, y, W - M, y);
+      });
+    });
+    var n = doc.getNumberOfPages();
+    for (var p = 1; p <= n; p++) {
+      doc.setPage(p); doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor.apply(doc, MUTED);
+      doc.text('Le Relief · lerelief.ch · ' + MAIL, M, 291); doc.text('Page ' + p + ' / ' + n, W - M, 291, { align: 'right' });
+    }
+    return doc;
+  }
+  function downloadPdf() { var doc = buildPdf(data); if (doc) doc.save(pdfName(data)); else printDoc(false); }
+  window.leReliefPdf = function (d) { return buildPdf(d || data); };
+
+  /* ---------- impression : brief rempli ou fiche vierge ---------- */
+  function printDoc(blank) {
+    var d = blank ? {} : data, today = new Date().toLocaleDateString('fr-CH');
+    var h = '<div class="p-head"><div><span class="logo"><img src="../assets/logo-relief.svg" alt="" width="26" height="26">Le Relief</span><div class="p-title">Brief client' + (!blank && d.entreprise ? ' — ' + esc(d.entreprise) : '') + '</div></div><div class="meta">Studio web · Canton de Fribourg<br>' + MAIL + ' · +41 77 915 49 43<br>' + (blank ? 'Date : ______________' : 'Imprimé le ' + today) + '</div></div>';
+    STEPS.forEach(function (s, i) {
+      var rows = '';
+      s.fields.forEach(function (f) {
+        if (blank) {
+          var cond = f.when ? '<span class="h">si « ' + esc([].concat(f.when[1]).join(' / ')) + ' »</span>' : '';
+          var v;
+          if (f.o) v = '<div class="p-opts' + (f.t === 'many' ? '' : ' radio') + '">' + f.o.map(function (o) { return '<span>' + esc(opt(o)) + '</span>'; }).join('') + (f.k === 'accord' ? '' : '') + '</div>';
+          else if (f.t === 'colors') v = '<div class="p-opts">' + COLORS.map(function (c) { return '<span class="sw"><i></i><b style="background:' + c[1] + '"></b>' + c[0] + '</span>'; }).join('') + '</div><span class="p-lines" style="--h:7mm"></span>';
+          else if (f.t === 'pages') v = '<span class="p-lines"></span>';
+          else if (f.t === 'refs') v = '<span class="p-lines" style="--h:21mm"></span>';
+          else v = '<span class="p-lines" style="--h:' + (f.t === 'area' ? (f.rows || 3) * 7 : 7) + 'mm"></span>';
+          rows += '<div class="p-row p-blank"><div class="k">' + esc(f.l) + cond + '</div><div class="v">' + v + '</div></div>';
+        } else {
+          var w = val(f, d); if (!w) return;
+          if (f.t === 'colors') w = w.split(', ').map(function (c) { var m = c.match(/#[0-9a-fA-F]{6}/); return (m ? '<span class="dot" style="background:' + m[0] + '"></span>' : '') + esc(/^Teinte/.test(c) ? c : c.replace(/\s*#[0-9a-fA-F]{6}/, '')); }).join('   ');
+          else w = esc(w);
+          rows += '<div class="p-row"><div class="k">' + esc(f.l) + '</div><div class="v">' + w + '</div></div>';
+        }
+      });
+      if (rows) h += '<section class="p-sec"><h2><b>' + i + '</b>' + plain(s.title) + '</h2>' + rows + '</section>';
+    });
+    if (blank) h += '<div class="p-sign"><div>Signature du client</div><div>Pour Le Relief</div></div>';
+    h += '<p class="p-foot">Le Relief · lerelief.ch · ' + MAIL + '</p>';
+    $('#print').innerHTML = h;
+    var t = document.title; document.title = blank ? 'Le Relief - brief client (fiche vierge)' : 'Le Relief - brief ' + (d.entreprise || '');
+    setTimeout(function () { window.print(); document.title = t; }, 60);
+  }
+  window.leReliefPrint = printDoc; // utilisé pour générer la fiche vierge en PDF
+
+  /* ---------- événements ---------- */
+  build();
+  form.addEventListener('input', function (e) {
+    if (e.target.name === 'pages') { data.pages_touched = true; if (form.elements.pages_idk.checked) form.elements.pages_idk.checked = false; syncRange(); }
+    if (e.target.name === 'pages_idk') syncRange();
+    if (e.target.name === 'couleurs' && e.target.checked && colorCount() > 4) { e.target.checked = false; }
+    var box = e.target.closest('[data-f]'); if (box && box.classList.contains('bad')) { box.classList.remove('bad'); var er = $('.err', box); if (er) er.remove(); }
+    save();
+  });
+  form.addEventListener('change', function (e) { if (e.target.type === 'radio' || e.target.type === 'checkbox') save(); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); });
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest('[data-go]'); if (g && !sent) { if (+g.getAttribute('data-go') === RECAP) data = read(); show(+g.getAttribute('data-go'), true); return; }
+    if (e.target.closest('[data-cc-add]')) {
+      if (colorCount() >= 4) return;
+      var hex = $('[data-cc]', form).value.toUpperCase(), name = 'Teinte ' + hex;
+      data.couleurs_perso = (data.couleurs_perso || []); if (data.couleurs_perso.indexOf(name) < 0) data.couleurs_perso.push(name);
+      renderPicked(); save(); return;
+    }
+    var del = e.target.closest('[data-cc-del]'); if (del) { data.couleurs_perso.splice(+del.getAttribute('data-cc-del'), 1); renderPicked(); save(); return; }
+    if (e.target.closest('[data-pdf]')) { e.preventDefault(); downloadPdf(); return; }
+    if (e.target.closest('[data-print]')) { e.preventDefault(); printDoc(false); return; }
+    if (e.target.closest('[data-new]')) { store(KEY, null); sent = false; data = {}; form.reset(); write(fresh()); show(0, true); return; }
+  });
+  $('[data-prev]').addEventListener('click', function () { if (cur > 0) show(cur - 1, true); });
+  $('[data-next]').addEventListener('click', function () {
+    if (cur === RECAP) return send();
+    data = read();
+    if (!validate(cur)) return;
+    show(cur + 1, true);
+  });
+  function fresh() { var t = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; }; return { commercial: store(KEY_SELLER) || '', date_rdv: t.getFullYear() + '-' + z(t.getMonth() + 1) + '-' + z(t.getDate()), couleurs_perso: [] }; }
+  function online() { var s = $('[data-save]'); s.classList.toggle('off', !navigator.onLine); $('span', s).textContent = navigator.onLine ? 'Enregistré sur cet appareil' : 'Hors ligne · enregistré sur l’appareil'; }
+  window.addEventListener('online', online); window.addEventListener('offline', online); online();
+
+  /* fiche vierge : ?vierge */
+  if (/[?&]vierge/.test(location.search)) { write({}); show(0); printDoc(true); }
+
+  var saved = null; try { saved = JSON.parse(store(KEY) || 'null'); } catch (e) {}
+  if (saved && saved.d && Object.keys(saved.d).some(function (k) { var v = saved.d[k]; return k !== 'commercial' && k !== 'date_rdv' && k !== 'pages' && k !== 'pages_touched' && (Array.isArray(v) ? v.length : v); })) {
+    write(fresh()); show(0);
+    var r = $('[data-resume]'), who = saved.d.entreprise || ((saved.d.prenom || '') + ' ' + (saved.d.nom || '')).trim();
+    $('[data-resume-txt]').textContent = 'Un brief non envoyé a été retrouvé' + (who ? ' : ' + who : '') + '.';
+    r.hidden = false;
+    $('[data-resume-yes]').onclick = function () { write(saved.d); r.hidden = true; show(Math.min(saved.step || 0, RECAP), true); };
+    $('[data-resume-no]').onclick = function () { store(KEY, null); r.hidden = true; write(fresh()); show(0, true); };
+  } else { write(fresh()); show(0); }
+})();
+</script>
+</body>
+</html>
