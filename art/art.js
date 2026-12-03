@@ -109,16 +109,6 @@
     el('circle', { cx: f1(cx), cy: f1(cy), r: f1(R), fill: 'url(#sunG)' }, gg);
     return gg;
   }
-  function sunBands(g, cx, cy, R) {   // affiche suisse : soleil rayé de bandes horizontales vers le bas
-    var svg = g.ownerSVGElement, d = el('defs', {}, svg), m = el('mask', { id: 'sunM' }, d);
-    el('rect', { x: f1(cx - R), y: f1(cy - R), width: f1(R * 2), height: f1(R * 2), fill: '#fff' }, m);
-    for (var i = 0; i < 6; i++) { var y = cy - R * 0.05 + i * R * 0.19, hh = R * (0.03 + i * 0.022); el('rect', { x: f1(cx - R), y: f1(y), width: f1(R * 2), height: f1(hh), fill: '#000' }, m); }
-    var gg = el('g', { class: 'sun' }, g);
-    el('circle', { cx: f1(cx), cy: f1(cy), r: f1(R * 1.5), fill: 'none', stroke: C.ink, 'stroke-opacity': 0.1, 'stroke-width': 1, 'stroke-dasharray': '2 6' }, gg);
-    el('circle', { cx: f1(cx), cy: f1(cy), r: f1(R), fill: C.red, mask: 'url(#sunM)' }, gg);
-    return gg;
-  }
-
   function lines(g, d, color, op, w) { return el('path', { d: d, fill: 'none', stroke: color, 'stroke-opacity': op, 'stroke-width': w || 1, 'stroke-linecap': 'round', 'vector-effect': 'non-scaling-stroke' }, g); }
 
   function layer(box, depth) {
@@ -132,13 +122,9 @@
     /* accueil : soleil, courbes de niveau et montagnes */
     hero: function (svg, W, H) {
       var mob = W < 760, s = mob ? 21 : 3, nz = noise(s);
-      var SV = (location.search.match(/soleil=(\w)/) || [])[1] || '';
-      var sx = W * 0.74, sy = mob ? H * 0.63 : H * 0.34, sr = mob ? W * 0.12 : Math.min(W, H) * 0.12;
-      if (SV === 'a' || SV === 'b') { sx = W * (mob ? 0.7 : 0.72); sy = mob ? H * 0.722 : H * 0.6; sr = mob ? W * 0.1 : Math.min(W, H) * 0.1; }
-      var sl = layer(svg, 0.18); sl.parentNode.classList.add('sunlay');
-      if (SV === 'a') sunGlow(sl, sx, sy, sr);
-      else if (SV === 'b') sunBands(sl, sx, sy, sr);
-      else if (SV !== 'c') sun(sl, sx, sy, sr, 5);
+      /* soleil levant (choix de Darko, 3 déc. 2026) : plus petit, en partie caché par les crêtes, dégradé + halo */
+      var sx = W * (mob ? 0.7 : 0.72), sy = mob ? H * 0.722 : H * 0.6, sr = mob ? W * 0.1 : Math.min(W, H) * 0.1;
+      var sl = layer(svg, 0.18); sl.parentNode.classList.add('sunlay'); sunGlow(sl, sx, sy, sr);
       var far = layer(svg, 0.26);
       ridge(far, W, H, { seed: s + 1, base: H * (mob ? 0.79 : 0.70), amp: H * (mob ? 0.06 : 0.1), depth: H * 0.08, n: mob ? 9 : 16, color: C.b2, contrast: 0.18, dark: C.b4 });
       ridge(far, W, H, { seed: s + 2, base: H * (mob ? 0.84 : 0.77), amp: H * (mob ? 0.05 : 0.08), depth: H * 0.09, n: mob ? 8 : 15, color: C.b3, contrast: 0.22, dark: C.b5 });

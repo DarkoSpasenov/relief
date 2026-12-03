@@ -12,7 +12,7 @@ Aucun chiffre ni résultat commercial : à compléter seulement avec des informa
 """
 import re, pathlib, html
 root = pathlib.Path(__file__).resolve().parent.parent
-V = '20261203f'
+V = '20261203g'
 src = (root / 'index.html').read_text()
 logo = re.search(r'<svg class="logo-word".*?</svg>', src, re.S).group(0)
 
