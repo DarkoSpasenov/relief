@@ -40,17 +40,16 @@ for f in ('index.html', 'envoi.php', 'jspdf.umd.min.js', 'brief-client-vierge.pd
 
 for f in ('site-config.js', 'robots.txt'):
     shutil.copy(root / f, dist / f)
-HEAD_EXTRA = '<link rel="icon" href="/assets/favicon.png" type="image/png">\n'
-for f, extra in (('mentions-legales.html', '<link rel="canonical" href="https://lerelief.ch/mentions-legales.html">\n'),
-                 ('confidentialite.html', '<link rel="canonical" href="https://lerelief.ch/confidentialite.html">\n'),
-                 ('404.html', '<meta name="robots" content="noindex">\n')):
-    t = (root / f).read_text()
-    t = t.replace('href="index.html#', 'href="/#').replace('href="index.html"', 'href="/"')
-    # chemins absolus : la page 404 est servie à n'importe quelle adresse
-    t = t.replace('href="assets/', 'href="/assets/').replace('src="assets/', 'src="/assets/')
-    t = t.replace('href="mentions-legales.html"', 'href="/mentions-legales.html"').replace('href="confidentialite.html"', 'href="/confidentialite.html"')
-    t = t.replace('</title>\n', '</title>\n' + extra, 1).replace('</head>', HEAD_EXTRA + '</head>', 1)
-    (dist / f).write_text(t)
+# Pages légales et 404, dans le style du site (générées par tools/build-art.py)
+to_dist('mentions-legales.html', 'mentions-legales.html', 1)
+to_dist('confidentialite.html', 'confidentialite.html', 1)
+to_dist('404.html', '404.html', 1)
+# la page 404 est servie à n'importe quelle adresse : chemins absolus, et hors de Google
+t = (dist / '404.html').read_text()
+t = re.sub(r'(href|src)="(?!https?:|#|mailto:|/)(\./)?', r'\1="/', t)
+t = t.replace('</title>\n', '</title>\n<meta name="robots" content="noindex">\n', 1)
+assert '="./' not in t
+(dist / '404.html').write_text(t)
 shutil.copytree(root / 'assets', dist / 'assets', ignore=shutil.ignore_patterns('relief-3d.min.js', 'relief-ui.js', 'poster-*.webp'))
 
 TODAY = __import__('datetime').date.today().isoformat()

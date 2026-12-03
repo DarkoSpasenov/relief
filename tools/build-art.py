@@ -12,7 +12,7 @@ Aucun chiffre ni résultat commercial : à compléter seulement avec des informa
 """
 import re, pathlib, html
 root = pathlib.Path(__file__).resolve().parent.parent
-V = '20261203q'
+V = '20261203r'
 src = (root / 'index.html').read_text()
 logo = re.search(r'<svg class="logo-word".*?</svg>', src, re.S).group(0)
 
@@ -194,3 +194,23 @@ de_sub = finish_sub(de_sub, 2, '../',
   render_cases(True, '../../../assets/work/'))
 assert 'ß' not in de_sub
 write('de/projekte/index.html', de_sub)
+
+# --- pages légales et 404, dans le style du site (textes : tools/legal_pages.py)
+spec = importlib.util.spec_from_file_location('legal_pages', root / 'tools' / 'legal_pages.py'); legal = importlib.util.module_from_spec(spec); spec.loader.exec_module(legal)
+def chrome_page(part):
+  """Habillage de l'accueil pour une page à côté de lui (art/), sans page courante dans le menu."""
+  assert LANG_HOME in part or FOOT_LANG in part
+  part = part.replace(LANG_HOME, LANG_HOME.replace(' aria-current="page"', ''))
+  part = part.replace('href="realisations/"', 'href="@@H@@realisations/"')
+  return part.replace('href="#top"', 'href="@@H@@"').replace('href="#main"', 'href="@@MAIN@@"').replace('href="#', 'href="@@H@@#').replace('@@MAIN@@', '#main')
+ltpl = (root / 'art' / 'legal.tpl.html').read_text().replace('@@V@@', V)
+ltpl = ltpl.replace('@@TOP@@', chrome_page(base[b0:b1]).strip('\n')).replace('@@BOTTOM@@', chrome_page(base[f0:f1]).strip('\n'))
+for out, p, canon in legal.PAGES:
+  page = ltpl.replace('@@BODY@@', p['body']).replace('@@INTRO@@', p['intro'] or '')
+  for k in ('title', 'desc', 'kicker', 'h1'):
+    page = page.replace('@@' + k.upper() + '@@', p[k])
+  page = page.replace('@@CANON@@', f'<link rel="canonical" href="https://lerelief.ch/art/{canon}">\n' if canon else '')
+  page = page.replace('@@H@@', './')
+  page = re.sub(r'\n\s*\n(\s*</header>)', r'\n\1', page)
+  assert '@@' not in page, out
+  write(out, page)
