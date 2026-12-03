@@ -39,7 +39,7 @@ for f in ('art.js', 'art.css'):
 
 # Brief client (outil interne du commercial, non indexé) : /brief/
 (dist / 'brief').mkdir()
-for f in ('index.html', 'brief-client-vierge.pdf'):
+for f in ('index.html', 'envoi.php', 'brief-client-vierge.pdf'):
     shutil.copy(root / 'brief' / f, dist / 'brief' / f)
 
 for f in ('site-config.js', 'robots.txt'):
