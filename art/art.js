@@ -112,12 +112,12 @@
       var mob = W < 760, s = mob ? 21 : 3, nz = noise(s);
       /* pas de soleil sur l'accueil (choix de Darko, 3 déc. 2026) */
       var far = layer(svg, 0.26);
-      ridge(far, W, H, { seed: s + 1, base: H * (mob ? 0.79 : 0.70), amp: H * (mob ? 0.06 : 0.1), depth: H * 0.08, n: mob ? 9 : 16, color: C.b2, contrast: 0.18, dark: C.b4 });
-      ridge(far, W, H, { seed: s + 2, base: H * (mob ? 0.84 : 0.77), amp: H * (mob ? 0.05 : 0.08), depth: H * 0.09, n: mob ? 8 : 15, color: C.b3, contrast: 0.22, dark: C.b5 });
+      ridge(far, W, H, { seed: s + 1, base: H * (mob ? 0.72 : 0.70), amp: H * (mob ? 0.07 : 0.1), depth: H * 0.08, n: mob ? 9 : 16, color: C.b2, contrast: 0.18, dark: C.b4 });
+      ridge(far, W, H, { seed: s + 2, base: H * (mob ? 0.79 : 0.77), amp: H * (mob ? 0.06 : 0.08), depth: H * 0.09, n: mob ? 8 : 15, color: C.b3, contrast: 0.22, dark: C.b5 });
       /* (le mot RELIEF géant a été retiré : jugé peu lisible, l'accueil reste plus calme) */
       var mid = layer(svg, 0.5);
-      ridge(mid, W, H, { seed: s + 3, base: H * (mob ? 0.915 : 0.93), amp: H * 0.03, depth: H * 0.06, n: mob ? 8 : 16, color: C.b5, contrast: 0.32, snow: H * (mob ? 0.79 : 0.74), light: '#E9F2F7',
-        peaks: [{ x: W * (mob ? 0.62 : 0.66), w: W * (mob ? 0.13 : 0.1), h: H * (mob ? 0.12 : 0.2), top: H * (mob ? 0.745 : 0.66) }, { x: W * 0.12, w: W * 0.12, h: H * 0.06 }] });
+      ridge(mid, W, H, { seed: s + 3, base: H * (mob ? 0.915 : 0.93), amp: H * 0.03, depth: H * 0.06, n: mob ? 8 : 16, color: C.b5, contrast: 0.32, snow: H * (mob ? 0.72 : 0.74), light: '#E9F2F7',
+        peaks: [{ x: W * (mob ? 0.62 : 0.66), w: W * (mob ? 0.13 : 0.1), h: H * (mob ? 0.17 : 0.2), top: H * (mob ? 0.66 : 0.66) }, { x: W * 0.12, w: W * 0.12, h: H * 0.06 }] });
       var front = layer(svg, 0.72);
       ridge(front, W, H, { seed: s + 4, base: H * (mob ? 0.985 : 1.0), amp: H * 0.025, depth: H * 0.04, n: mob ? 7 : 14, color: C.b6, contrast: 0.3, light: C.b4,
         peaks: [{ x: W * (mob ? 0.2 : 0.3), w: W * 0.14, h: H * 0.05 }] });
