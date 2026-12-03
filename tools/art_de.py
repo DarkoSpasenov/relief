@@ -91,9 +91,9 @@ T = [
 
   # ---------- réalisations ----------
   ('<p class="kicker"><b>01</b>Réalisations</p>', '<p class="kicker"><b>01</b>Projekte</p>'),
-  ('Nos <em>sommets</em>', 'Unsere <em>Gipfel</em>'),
-  ('Une sélection de nos sites. Chacun conçu et développé sur mesure, pour l’ordinateur comme pour le téléphone.',
-   'Eine Auswahl unserer Websites. Jede massgeschneidert gestaltet und entwickelt, für den Computer wie fürs Handy.'),
+  ('Quelques <em>sommets</em>', 'Einige <em>Gipfel</em>'),
+  ('Une sélection parmi nos nombreux projets. Chacun conçu et développé sur mesure, pour l’ordinateur comme pour le téléphone.',
+   'Eine Auswahl aus unseren vielen Projekten. Jede massgeschneidert gestaltet und entwickelt, für den Computer wie fürs Handy.'),
   ('href="realisations/"', 'href="projekte/"'),
   ('Voir nos réalisations', 'Alle Projekte ansehen'),
   ('Votre entreprise pourrait être le prochain sommet.', 'Ihr Unternehmen könnte der nächste Gipfel sein.'),
@@ -227,8 +227,8 @@ T_REAL = [
   ('<link rel="canonical" href="https://lerelief.ch/art/realisations/">', '<link rel="canonical" href="https://lerelief.ch/art/de/projekte/">'),
   ('<meta property="og:url" content="https://lerelief.ch/art/realisations/">', '<meta property="og:url" content="https://lerelief.ch/art/de/projekte/">'),
   ('content="Réalisations — Le Relief"', 'content="Projekte — Le Relief"'),
-  ('content="Une sélection de nos sites, chacun conçu et développé sur mesure par Le Relief, à Fribourg."',
-   'content="Eine Auswahl unserer Websites, jede massgeschneidert gestaltet und entwickelt von Le Relief in Freiburg."'),
+  ('content="Une sélection parmi nos nombreux projets, chacun conçu et développé sur mesure par Le Relief, à Fribourg."',
+   'content="Eine Auswahl aus unseren vielen Projekten, jede massgeschneidert gestaltet und entwickelt von Le Relief in Freiburg."'),
   ('{"@type":"CollectionPage","@id":"https://lerelief.ch/art/realisations/#page","url":"https://lerelief.ch/art/realisations/","name":"Réalisations — Le Relief","inLanguage":"fr-CH"',
    '{"@type":"CollectionPage","@id":"https://lerelief.ch/art/de/projekte/#page","url":"https://lerelief.ch/art/de/projekte/","name":"Projekte — Le Relief","inLanguage":"de-CH"'),
   ('{"@type":"ListItem","position":1,"name":"Accueil","item":"https://lerelief.ch/art/"},{"@type":"ListItem","position":2,"name":"Réalisations","item":"https://lerelief.ch/art/realisations/"}',
