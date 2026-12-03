@@ -135,7 +135,7 @@ T = [
   ('alt="Portrait de Darko Spasenov, fondateur du Relief"', 'alt="Porträt von Darko Spasenov, Gründer von Le Relief"'),
   ('alt="Portrait de Boris Stankovski"', 'alt="Porträt von Boris Stankovski"'),
   ('alt="Portrait de Maik Hufschmid"', 'alt="Porträt von Maik Hufschmid"'),
-  ('<p class="mate-role">Fondateur · création de sites</p>', '<p class="mate-role">Gründer · Webdesign</p>'),
+  ('<p class="mate-role"><span>Fondateur</span><span>Création de sites</span></p>', '<p class="mate-role"><span>Gründer</span><span>Webdesign</span></p>'),
   ('<p class="mate-role">Création de sites</p>', '<p class="mate-role">Webdesign</p>'),
   ('<p class="mate-role">Responsable commercial</p>', '<p class="mate-role">Verkaufsleiter</p>'),
 
