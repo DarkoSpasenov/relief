@@ -134,7 +134,8 @@ T = [
   # ---------- méthode ----------
   ('<p class="kicker"><b>04</b>Processus</p>', '<p class="kicker"><b>04</b>Prozess</p>'),
   ('Notre <em>méthode</em>', 'Unser <em>Ablauf</em>'),
-  ('Trois étapes, un interlocuteur, aucune surprise.', 'Drei Schritte, ein Ansprechpartner, keine Überraschungen.'),
+  ('Trois étapes, un seul interlocuteur, aucune surprise.', 'Drei Schritte, ein einziger Ansprechpartner, keine Überraschungen.'),
+  ('data-l1="Devis sous 48 h|Échange" data-l2="2 à 4 semaines|Création" data-l3="Après validation|En ligne" data-note="Vous validez chaque étape"', 'data-l1="Offerte in 48 Std.|Gespräch" data-l2="2 bis 4 Wochen|Gestaltung" data-l3="Nach Freigabe|Online" data-note="Sie geben jeden Schritt frei"'),
   ('<h3>Échange</h3><p class="st-t">Devis sous 48 h</p><p>Nous écoutons votre projet et vos objectifs, puis vous envoyons un devis clair.</p>',
    '<h3>Gespräch</h3><p class="st-t">Offerte innert 48 Std.</p><p>Wir hören uns Ihr Projekt und Ihre Ziele an und senden Ihnen eine klare Offerte.</p>'),
   ('<h3>Création</h3><p class="st-t">2 à 4 semaines</p><p>Maquette, puis développement. Vous validez chaque étape avant la suivante.</p>',

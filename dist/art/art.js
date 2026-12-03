@@ -117,7 +117,7 @@
       /* (le mot RELIEF géant a été retiré : jugé peu lisible, l'accueil reste plus calme) */
       var mid = layer(svg, 0.5);
       ridge(mid, W, H, { seed: s + 3, base: H * (mob ? 0.915 : 0.93), amp: H * 0.03, depth: H * 0.06, n: mob ? 8 : 16, color: C.b5, contrast: 0.32, snow: H * (mob ? 0.775 : 0.74), light: '#E9F2F7',
-        peaks: [{ x: W * (mob ? 0.62 : 0.66), w: W * (mob ? 0.13 : 0.1), h: H * (mob ? 0.13 : 0.2), top: H * (mob ? 0.725 : 0.66) }, { x: W * 0.12, w: W * 0.12, h: H * 0.06 }] });
+        peaks: [{ x: W * (mob ? 0.62 : 0.66), w: W * (mob ? 0.13 : 0.1), h: H * (mob ? 0.13 : 0.2), top: H * (mob ? 0.725 : 0.66) }, { x: W * 0.12, w: W * 0.12, h: H * 0.06 }], flagAt: mob ? 11 : 15 });
       var front = layer(svg, 0.72);
       ridge(front, W, H, { seed: s + 4, base: H * (mob ? 0.985 : 1.0), amp: H * 0.025, depth: H * 0.04, n: mob ? 7 : 14, color: C.b6, contrast: 0.3, light: C.b4,
         peaks: [{ x: W * (mob ? 0.2 : 0.3), w: W * 0.14, h: H * 0.05 }] });
@@ -147,20 +147,31 @@
       lines(layer(svg, 0), d, C.b5, 0.55);
     },
     /* profil de l'ascension (méthode) */
-    profile: function (svg, W, H) {
-      var mob = W < 640, g = layer(svg, 0);
+    profile: function (svg, W, H, seed, box) {
+      var mob = W < 640, g = layer(svg, 0), fs = mob ? 12 : 16;
       for (var k = 1; k <= 6; k++) el('path', { d: 'M0 ' + f1(H * k / 7) + 'H' + W, stroke: C.ink, 'stroke-opacity': 0.07, 'stroke-dasharray': '2 6' }, g);
-      var top = ridge(g, W, H, { seed: 77, base: H * 0.96, amp: H * 0.08, tilt: H * 0.62, depth: H * 0.14, n: mob ? 9 : 18, color: C.b3, contrast: 0.26, dark: C.b5, snow: H * 0.3, light: '#E9F2F7',
-        peaks: [{ x: W * 0.985, w: W * 0.12, h: H * 0.12, top: H * 0.1 }] });
+      var top = ridge(g, W, H, { seed: 77, base: H * 0.96, amp: H * 0.06, tilt: H * 0.5, depth: H * 0.14, n: mob ? 9 : 18, color: C.b3, contrast: 0.26, dark: C.b5, snow: H * 0.42, light: '#E9F2F7',
+        peaks: [{ x: W * 0.88, w: W * 0.12, h: H * 0.16, top: H * 0.3 }], flagAt: fs });
       var dd = 'M' + top.map(function (p) { return f1(p[0]) + ' ' + f1(p[1]); }).join('L');
       el('path', { d: dd, fill: 'none', stroke: C.ink, 'stroke-width': 2, 'stroke-linejoin': 'round', class: 'draw', pathLength: 1 }, g);
       function yAt(x) { for (var i = 0; i < top.length - 1; i++) if (x <= top[i + 1][0]) { var u = (x - top[i][0]) / (top[i + 1][0] - top[i][0]); return top[i][1] + (top[i + 1][1] - top[i][1]) * u; } return top[top.length - 1][1]; }
-      [0.06, 0.5, 0.94].forEach(function (t, i) {
+      function lab(gg, x, y, anchor, txt) {   // petit sur-titre + grand mot, comme sur la présentation
+        var t = (txt || '').split('|'), kz = mob ? 8.5 : 11, tz = mob ? 22 : 38;
+        el('text', { x: f1(x), y: f1(y - tz - 6), 'text-anchor': anchor, class: 'pf-k', 'font-size': kz }, gg).textContent = t[0] || '';
+        el('text', { x: f1(x), y: f1(y), 'text-anchor': anchor, class: 'pf-t', 'font-size': tz }, gg).textContent = t[1] || '';
+      }
+      [0.07, 0.5].forEach(function (t, i) {
         var x = W * t, y = yAt(x);
         var m = el('g', { class: 'mark m' + (i + 1), transform: 'translate(' + f1(x) + ' ' + f1(y) + ')' }, g);
         el('circle', { r: 10, fill: '#fff', stroke: C.red, 'stroke-width': 3 }, m);
         el('circle', { r: 4, fill: C.red }, m);
+        lab(m, i ? 0 : -12, -20, i ? 'middle' : 'start', box.getAttribute('data-l' + (i + 1)));
       });
+      var hi = top.reduce(function (m, p) { return p[1] < m[1] ? p : m; }, top[0]);
+      var m3 = el('g', { class: 'mark m3', transform: 'translate(' + f1(hi[0]) + ' ' + f1(hi[1] - fs * 2.3) + ')' }, g);
+      lab(m3, -14, fs * 0.9, 'end', box.getAttribute('data-l3'));
+      var note = box.getAttribute('data-note');
+      if (note) el('text', { x: f1(W * 0.02), y: f1(H - (mob ? 8 : 12)), class: 'pf-k pf-note', 'font-size': mob ? 8.5 : 11 }, el('g', { class: 'mark m1' }, g)).textContent = note;
     },
     /* le sommet final (contact) */
     summit: function (svg, W, H) {   // le sommet final reste dans la bande du bas : jamais derrière le texte

@@ -315,7 +315,10 @@ em{font-style:normal;color:var(--red)}
 .mate-mail:hover,.mate-mail:focus-visible{color:var(--red)}
 
 /* ---------- méthode ---------- */
-.profile{position:relative;inset:auto;height:clamp(180px,22vw,280px)}
+.profile{position:relative;inset:auto;height:clamp(300px,30vw,420px)}
+.profile .pf-k{font-family:var(--sans);font-weight:700;letter-spacing:.2em;text-transform:uppercase;fill:var(--ink-2)}
+.profile .pf-t{font-family:var(--display);font-weight:900;font-stretch:78%;text-transform:uppercase;fill:var(--ink)}
+.profile .pf-note{fill:var(--ink)}
 .profile .draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s var(--ease) .2s}
 .profile.is-in .draw{stroke-dashoffset:0}
 .profile .mark{opacity:0;transition:opacity .6s}
@@ -579,7 +582,7 @@ em{font-style:normal;color:var(--red)}
   .mate:nth-child(even) .mate-pic{grid-column:2}
   .mate:nth-child(even)>:not(.mate-pic){grid-column:1}
   .stages{grid-template-columns:1fr;gap:26px}
-  .profile{height:160px}
+  .profile{height:250px}
   .qa summary{font-size:16px;padding:18px 2px}
   .qa p{padding-right:8px}
   .contact{padding-bottom:210px}
