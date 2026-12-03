@@ -18,9 +18,19 @@ $origin = $_SERVER['HTTP_ORIGIN'] ?? ($_SERVER['HTTP_REFERER'] ?? '');
 $host = parse_url($origin, PHP_URL_HOST) ?: '';
 if (!in_array($host, ['lerelief.ch', 'www.lerelief.ch'], true)) out(403, ['ok' => false]);
 
-$raw = file_get_contents('php://input', false, null, 0, 65536);
+$raw = file_get_contents('php://input', false, null, 0, 3000000);
 $data = json_decode($raw ?: '', true);
 if (!is_array($data) || count($data) > 120) out(400, ['ok' => false]);
+
+// PDF du brief généré dans la page (facultatif)
+$pdf = null;
+if (!empty($data['_pdf']) && is_string($data['_pdf'])) {
+    $bin = base64_decode($data['_pdf'], true);
+    if ($bin !== false && strlen($bin) < 2000000 && strncmp($bin, '%PDF', 4) === 0) $pdf = $bin;
+}
+$pdfName = preg_replace('/[^A-Za-z0-9._-]+/', '-', (string)($data['_pdf_name'] ?? 'Brief-Le-Relief.pdf'));
+if (!preg_match('/\.pdf$/', $pdfName)) $pdfName .= '.pdf';
+unset($data['_pdf'], $data['_pdf_name']);
 if (!empty($data['_site_web'])) out(200, ['ok' => true]); // pot de miel anti-robots
 
 // au plus 20 envois par heure et par adresse IP
@@ -56,9 +66,19 @@ $body .= "\n--\nEnvoyé depuis le formulaire de brief, le " . date('d.m.Y à H:i
 $headers = [
     'From: Le Relief - Brief <' . FROM . '>',
     'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=UTF-8',
-    'Content-Transfer-Encoding: 8bit',
 ];
+if ($pdf !== null) {
+    $b = 'brief-' . bin2hex(random_bytes(12));
+    $headers[] = 'Content-Type: multipart/mixed; boundary="' . $b . '"';
+    $body = "--$b\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
+          . chunk_split(base64_encode($body . "\nLe brief complet est en PDF dans la pièce jointe.\n"))
+          . "--$b\r\nContent-Type: application/pdf; name=\"$pdfName\"\r\nContent-Transfer-Encoding: base64\r\nContent-Disposition: attachment; filename=\"$pdfName\"\r\n\r\n"
+          . chunk_split(base64_encode($pdf))
+          . "--$b--\r\n";
+} else {
+    $headers[] = 'Content-Type: text/plain; charset=UTF-8';
+    $headers[] = 'Content-Transfer-Encoding: 8bit';
+}
 $reply = $oneline($data['email_client'] ?? '');
 if ($reply !== '' && filter_var($reply, FILTER_VALIDATE_EMAIL)) $headers[] = 'Reply-To: ' . $reply;
 

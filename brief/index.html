@@ -225,6 +225,7 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.45}
 
 <div id="print" aria-hidden="true"></div>
 
+<script src="jspdf.umd.min.js" defer></script>
 <script>
 (function () {
   'use strict';
@@ -426,7 +427,7 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.45}
       h += '</div></section>';
     });
     h += '<section class="step" data-step="' + RECAP + '" aria-labelledby="h_recap"><p class="kicker">Dernière étape</p><h2 id="h_recap" tabindex="-1">Vérifier et <em>envoyer</em></h2><p class="lead">Relisez avec le client. Le brief part à ' + MAIL + '.</p><div class="recap" data-recap></div><div data-msg></div></section>';
-    h += '<section class="step done" data-step="' + DONE + '" aria-labelledby="h_done"><div class="big" aria-hidden="true">✓</div><p class="kicker">C’est envoyé</p><h2 id="h_done" tabindex="-1">Brief <em>reçu</em></h2><p class="lead" data-done-txt></p><div class="acts"><button class="btn btn-ink" type="button" data-print>Imprimer / PDF du brief</button><button class="btn btn-line" type="button" data-new>Nouveau brief</button></div></section>';
+    h += '<section class="step done" data-step="' + DONE + '" aria-labelledby="h_done"><div class="big" aria-hidden="true">✓</div><p class="kicker">C’est envoyé</p><h2 id="h_done" tabindex="-1">Brief <em>reçu</em></h2><p class="lead" data-done-txt></p><div class="acts"><button class="btn btn-ink" type="button" data-pdf>Télécharger le PDF</button><button class="btn btn-line" type="button" data-print>Imprimer</button><button class="btn btn-line" type="button" data-new>Nouveau brief</button></div></section>';
     form.innerHTML = h;
     var n = '';
     STEPS.forEach(function (s, i) { n += '<button type="button" data-go="' + i + '"><b>' + (i === 0 ? '0' : i) + '</b>' + esc(s.nav) + '</button>'; });
@@ -569,8 +570,10 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.45}
     return p;
   }
   /* envoi : envoi.php (e-mail direct à info@lerelief.ch) et Formspree en parallèle ; réussi si l'un des deux passe */
-  function post(url) {
-    return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload()) })
+  function post(url, withPdf) {
+    var p = payload();
+    if (withPdf) { try { var doc = buildPdf(data); if (doc) { p._pdf = doc.output('datauristring').split(',')[1]; p._pdf_name = pdfName(data); } } catch (e) {} }
+    return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(p) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r; });
   }
   function send() {
@@ -578,18 +581,97 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.45}
     var btn = $('[data-next]'), msg = $('[data-msg]', form);
     btn.disabled = true; btn.textContent = 'Envoi…';
     msg.innerHTML = '';
-    Promise.all([post(MAILER).then(function () { return 1; }, function () { return 0; }), post(ENDPOINT).then(function () { return 1; }, function () { return 0; })])
+    Promise.all([post(MAILER, true).then(function () { return 1; }, function () { return 0; }), post(ENDPOINT).then(function () { return 1; }, function () { return 0; })])
       .then(function (r) { if (!r[0] && !r[1]) throw new Error('envoi'); })
       .then(function () {
         sent = true; store(KEY, null);
-        $('[data-done-txt]', form).textContent = 'Le brief de ' + ((data.entreprise || '').trim() || 'ce client') + ' est arrivé à ' + MAIL + '. Vous pouvez en imprimer une copie ou l’enregistrer en PDF pour le client.';
+        $('[data-done-txt]', form).textContent = 'Le brief de ' + ((data.entreprise || '').trim() || 'ce client') + ' est arrivé à ' + MAIL + '. Le PDF du brief est joint à l’e-mail ; vous pouvez aussi le télécharger ici pour le client.';
         show(DONE, true);
       })
       .catch(function () {
-        msg.innerHTML = '<div class="msg bad" role="alert"><b>L’envoi n’a pas abouti.</b> Le brief reste enregistré sur cet appareil : réessayez dès que la connexion revient. En attendant, vous pouvez <a href="#" data-print>l’enregistrer en PDF</a>.</div>';
+        msg.innerHTML = '<div class="msg bad" role="alert"><b>L’envoi n’a pas abouti.</b> Le brief reste enregistré sur cet appareil : réessayez dès que la connexion revient. En attendant, vous pouvez <a href="#" data-pdf>télécharger le PDF</a>.</div>';
       })
       .then(function () { btn.disabled = false; if (!sent) btn.textContent = 'Envoyer le brief'; });
   }
+
+  /* ---------- PDF du brief (jsPDF, servi depuis /brief/) ---------- */
+  function pdfLib() { return window.jspdf && window.jspdf.jsPDF; }
+  function hexRgb(h) { h = h.replace('#', ''); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; }
+  function pdfName(d) {
+    var n = (d.entreprise || ((d.prenom || '') + ' ' + (d.nom || ''))).trim() || 'client';
+    n = n.normalize ? n.normalize('NFD').replace(/[̀-ͯ]/g, '') : n;
+    return 'Brief-Le-Relief-' + n.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) + '.pdf';
+  }
+  function buildPdf(d) {
+    var J = pdfLib(); if (!J) return null;
+    var doc = new J({ unit: 'mm', format: 'a4' });
+    var W = 210, M = 16, KW = 52, VX = M + KW + 4, VW = W - M - VX, y = 0;
+    var INK = [15, 27, 38], MUTED = [79, 96, 114], RED = [218, 41, 28], LINE = [214, 221, 227];
+    function head(first) {
+      doc.setFillColor.apply(doc, RED); doc.roundedRect(M, 12, 9, 9, 2, 2, 'F');
+      doc.setFillColor(255, 255, 255); doc.triangle(M + 4.6, 14, M + 1.4, 19.6, M + 7.9, 19.6, 'F');
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.setTextColor.apply(doc, INK); doc.text('LE RELIEF', M + 12, 18.6);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor.apply(doc, MUTED);
+      doc.text(['Studio web · Canton de Fribourg', MAIL + ' · +41 77 915 49 43'], W - M, 15, { align: 'right' });
+      y = 27;
+      if (first) {
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(24); doc.setTextColor.apply(doc, INK);
+        doc.text('BRIEF CLIENT', M, y + 8);
+        var ent = (d.entreprise || '').trim();
+        if (ent) { doc.setFontSize(13); doc.setTextColor.apply(doc, RED); doc.text(doc.splitTextToSize(ent, W - 2 * M)[0], M, y + 15); }
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor.apply(doc, MUTED);
+        doc.text('Brief rempli' + (d.commercial ? ' par ' + d.commercial : '') + (val(FIELDS.date_rdv, d) ? ' le ' + val(FIELDS.date_rdv, d) : '') + (d.lieu_rdv ? ' · ' + d.lieu_rdv : ''), M, y + (ent ? 21 : 15));
+        y += ent ? 26 : 20;
+      }
+      doc.setDrawColor.apply(doc, INK); doc.setLineWidth(0.5); doc.line(M, y, W - M, y); y += 4;
+    }
+    function room(h) { if (y + h > 282) { doc.addPage(); head(false); } }
+    head(true);
+    STEPS.forEach(function (s, i) {
+      var rows = s.fields.map(function (f) { return [f, val(f, d)]; }).filter(function (r) { return r[1]; });
+      if (!rows.length) return;
+      room(16);
+      y += 3;
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(11.5);
+      doc.setTextColor.apply(doc, RED); doc.text(String(i), M, y + 4);
+      doc.setTextColor.apply(doc, INK); doc.text(plain(s.title).toUpperCase(), M + 6, y + 4);
+      y += 6.5; doc.setDrawColor.apply(doc, LINE); doc.setLineWidth(0.3); doc.line(M, y, W - M, y); y += 1;
+      rows.forEach(function (r) {
+        var f = r[0], v = r[1], kl, vl, h;
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); kl = doc.splitTextToSize(f.l, KW);
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(10);
+        if (f.t === 'colors') {
+          var cs = v.split(', '); h = Math.max(kl.length * 3.8, cs.length * 6) + 4; room(h);
+          cs.forEach(function (c, k) {
+            var m = c.match(/#[0-9a-fA-F]{6}/), yy = y + 3 + k * 6;
+            if (m) { doc.setFillColor.apply(doc, hexRgb(m[0])); doc.setDrawColor(180, 188, 196); doc.rect(VX, yy, 8, 4.4, 'FD'); }
+            doc.setTextColor.apply(doc, INK); doc.text(/^Teinte/.test(c) ? c : c.replace(/\s*#[0-9a-fA-F]{6}/, '') + (m ? '  ' + m[0].toUpperCase() : ''), VX + 11, yy + 3.4);
+          });
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor.apply(doc, MUTED); doc.text(kl, M, y + 6);
+        } else {
+          vl = doc.splitTextToSize(String(v), VW);
+          room(Math.min(Math.max(kl.length * 3.8, vl.length * 4.6) + 4, 30));
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor.apply(doc, MUTED); doc.text(kl, M, y + 6);
+          var top = y, ly = y + 6.2;
+          doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor.apply(doc, INK);
+          vl.forEach(function (line) {
+            if (ly > 285) { doc.addPage(); head(false); top = y - 6; ly = y + 2; doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor.apply(doc, INK); }
+            doc.text(line, VX, ly); ly += 4.6;
+          });
+          h = Math.max(top + kl.length * 3.8 + 4, ly - 4.6 + 3.2) - y;
+        }
+        y += h; doc.setDrawColor.apply(doc, LINE); doc.setLineWidth(0.15); doc.line(M, y, W - M, y);
+      });
+    });
+    var n = doc.getNumberOfPages();
+    for (var p = 1; p <= n; p++) {
+      doc.setPage(p); doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor.apply(doc, MUTED);
+      doc.text('Le Relief · lerelief.ch · ' + MAIL, M, 291); doc.text('Page ' + p + ' / ' + n, W - M, 291, { align: 'right' });
+    }
+    return doc;
+  }
+  function downloadPdf() { var doc = buildPdf(data); if (doc) doc.save(pdfName(data)); else printDoc(false); }
+  window.leReliefPdf = function (d) { return buildPdf(d || data); };
 
   /* ---------- impression : brief rempli ou fiche vierge ---------- */
   function printDoc(blank) {
@@ -644,6 +726,7 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.45}
       renderPicked(); save(); return;
     }
     var del = e.target.closest('[data-cc-del]'); if (del) { data.couleurs_perso.splice(+del.getAttribute('data-cc-del'), 1); renderPicked(); save(); return; }
+    if (e.target.closest('[data-pdf]')) { e.preventDefault(); downloadPdf(); return; }
     if (e.target.closest('[data-print]')) { e.preventDefault(); printDoc(false); return; }
     if (e.target.closest('[data-new]')) { store(KEY, null); sent = false; data = {}; form.reset(); write(fresh()); show(0, true); return; }
   });
