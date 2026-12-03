@@ -536,7 +536,7 @@ em{font-style:normal;color:var(--red)}
   .nav-in{gap:12px}
   .nav-cta{display:none}
   .logo-word{height:23px}
-  .hero-in{padding-top:96px;padding-bottom:22vh;padding-bottom:22svh}
+  .hero-in{padding-top:96px;padding-bottom:30vh;padding-bottom:30svh}
   .tag{flex-direction:column;gap:4px;margin-bottom:14px;font-size:10px}
   .tag span+span::before{display:none}
   .hero-title{font-size:clamp(44px,12.6vw,62px);max-width:none}
