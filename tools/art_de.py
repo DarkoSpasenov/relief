@@ -83,8 +83,6 @@ T = [
    'Wir gestalten und entwickeln massgeschneiderte Websites für KMU, Geschäfte und Selbstständige in der Schweiz. Klar, schnell und darauf ausgelegt, Ihnen Kunden zu bringen.'),
   ('<b>Darko, Boris et Maik</b>', '<b>Darko, Boris und Maik</b>'),
   ('Vous parlez directement à l’équipe qui crée votre site.', 'Sie sprechen direkt mit dem Team, das Ihre Website erstellt.'),
-  ('<li>Devis gratuit sous 48 h</li>', '<li>Kostenlose Offerte innert 48 Std.</li>'),
-  ('<li>Sans engagement</li>', '<li>Unverbindlich</li>'),
   ('<span>Fribourg, 610 m</span>', '<span>Freiburg, 610 m</span>'),
   ('Cliquez : un sommet pousse', 'Klicken: ein Gipfel wächst'),
   ('Touchez : un sommet pousse', 'Tippen: ein Gipfel wächst'),

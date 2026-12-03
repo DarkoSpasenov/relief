@@ -97,14 +97,6 @@
     return gg;
   }
 
-  function sunFacets(g, cx, cy, R) {   // soleil à facettes, comme le logo
-    var gg = el('g', { class: 'sun' }, g), n = 10, pts = [], tones = ['#C92A1E', '#DB2C20', '#E8493B', '#F06A5A', '#D63A2E'];
-    for (var i = 0; i < n; i++) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; pts.push([cx + R * Math.cos(a), cy + R * Math.sin(a)]); }
-    var c = [cx - R * 0.18, cy - R * 0.2];
-    for (var k = 0; k < n; k++) { var p = pts[k], q = pts[(k + 1) % n];
-      el('path', { d: 'M' + f1(c[0]) + ' ' + f1(c[1]) + 'L' + f1(p[0]) + ' ' + f1(p[1]) + 'L' + f1(q[0]) + ' ' + f1(q[1]) + 'Z', fill: tones[k % tones.length], stroke: tones[k % tones.length], 'stroke-width': 0.6, 'stroke-linejoin': 'round' }, gg); }
-    return gg;
-  }
   function lines(g, d, color, op, w) { return el('path', { d: d, fill: 'none', stroke: color, 'stroke-opacity': op, 'stroke-width': w || 1, 'stroke-linecap': 'round', 'vector-effect': 'non-scaling-stroke' }, g); }
 
   function layer(box, depth) {
@@ -118,10 +110,7 @@
     /* accueil : soleil, courbes de niveau et montagnes */
     hero: function (svg, W, H) {
       var mob = W < 760, s = mob ? 21 : 3, nz = noise(s);
-      /* soleil à facettes, comme le logo (choix de Darko, 3 déc. 2026), en partie caché par les crêtes */
-      var sx = W * (mob ? 0.7 : 0.72), sy = mob ? H * 0.722 : H * 0.6, sr = mob ? W * 0.1 : Math.min(W, H) * 0.1;
-      var sl = layer(svg, 0.18); sl.parentNode.classList.add('sunlay');
-      sunFacets(sl, sx, sy, sr * 1.1);
+      /* pas de soleil sur l'accueil (choix de Darko, 3 déc. 2026) */
       var far = layer(svg, 0.26);
       ridge(far, W, H, { seed: s + 1, base: H * (mob ? 0.79 : 0.70), amp: H * (mob ? 0.06 : 0.1), depth: H * 0.08, n: mob ? 9 : 16, color: C.b2, contrast: 0.18, dark: C.b4 });
       ridge(far, W, H, { seed: s + 2, base: H * (mob ? 0.84 : 0.77), amp: H * (mob ? 0.05 : 0.08), depth: H * 0.09, n: mob ? 8 : 15, color: C.b3, contrast: 0.22, dark: C.b5 });

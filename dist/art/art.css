@@ -149,6 +149,7 @@ em{font-style:normal;color:var(--red)}
 .hero-team-t{display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.35;color:var(--ink-2)}
 .hero-team-t b{font-size:14px;color:var(--ink)}
 .hero-proof{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:22px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.hero-proof:not(:has(li:not([hidden]))){display:none}
 .hero-proof li{display:inline-flex;align-items:center;gap:9px}
 .hero-proof li:not(.dispo)::before{content:"";width:10px;height:6px;border-left:2px solid var(--red);border-bottom:2px solid var(--red);transform:rotate(-45deg) translateY(-2px)}
 .dispo{display:inline-flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
