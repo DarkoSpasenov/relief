@@ -47,8 +47,8 @@ em{font-style:normal;color:var(--red)}
 .giant{font-family:var(--display);font-weight:900;font-stretch:78%;fill:var(--ink);letter-spacing:0}
 .grain{position:absolute;inset:0;pointer-events:none;opacity:.22;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .06 0 0 0 0 .1 0 0 0 0 .15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
-.flag-cloth{animation:wave 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:left center}
-@keyframes wave{50%{transform:translate(0,-1px) skewY(-6deg) scaleX(.92)}}
+.flag-cloth{animation:wave 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:left center;will-change:transform}
+@keyframes wave{0%,100%{transform:skewY(0) scaleX(1)}25%{transform:skewY(-7deg) scaleX(.9)}50%{transform:skewY(2deg) scaleX(.97)}75%{transform:skewY(-4deg) scaleX(.93)}}
 /* une section hors de l'écran : ses animations s'arrêtent */
 .is-off,.is-off *{animation-play-state:paused!important}
 
@@ -309,6 +309,8 @@ em{font-style:normal;color:var(--red)}
 .mate-n{margin-top:16px;font:800 12px/1 var(--display);font-stretch:100%;color:var(--red)}
 .mate-name{margin-top:8px;font-size:clamp(26px,2.6vw,38px);line-height:.92}
 .mate-role{margin-top:8px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.mate-mail{display:inline-block;margin-top:12px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:2px;overflow-wrap:anywhere}
+.mate-mail:hover,.mate-mail:focus-visible{color:var(--red)}
 
 /* ---------- méthode ---------- */
 .profile{position:relative;inset:auto;height:clamp(180px,22vw,280px)}
@@ -565,8 +567,9 @@ em{font-style:normal;color:var(--red)}
   .xp-d{font-size:15px}
   .incl ul{display:grid;gap:10px}
   .team{grid-template-columns:1fr;gap:22px}
-  .mate,.mate:nth-child(2),.mate:nth-child(3){display:grid;grid-template-columns:44% minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:18px;margin-top:0}
-  .mate-pic{grid-row:1/6}
+  .mate,.mate:nth-child(2),.mate:nth-child(3){display:grid;grid-template-columns:44% minmax(0,1fr);grid-template-rows:1fr auto auto auto auto 1fr;column-gap:18px;margin-top:0}
+  .mate-pic{grid-row:1/7}
+  .mate-mail{grid-row:5;justify-self:start;font-size:13px}
   .mate-n{grid-row:2;margin:0}
   .mate-name{grid-row:3}
   .mate-role{grid-row:4}

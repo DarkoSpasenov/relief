@@ -82,7 +82,8 @@
       var hi2 = top.reduce(function (m, p) { return p[1] < m[1] ? p : m; }, top[0]), s = o.flagAt;
       var fg = el('g', { class: 'flag', transform: 'translate(' + f1(hi2[0]) + ' ' + f1(hi2[1]) + ')' }, g);
       el('path', { d: 'M0 0V' + (-s * 2.3), stroke: C.ink, 'stroke-width': Math.max(1.2, s * 0.08), 'stroke-linecap': 'round' }, fg);
-      var fl = el('g', { class: 'flag-cloth', transform: 'translate(0 ' + (-s * 2.3) + ')' }, fg);
+      var fp = el('g', { transform: 'translate(0 ' + (-s * 2.3) + ')' }, fg);   // position au sommet du mât (attribut)
+      var fl = el('g', { class: 'flag-cloth' }, fp);                             // le flottement (CSS) n'écrase plus la position
       el('rect', { width: s * 1.2, height: s * 0.9, fill: C.red }, fl);
       el('path', { d: 'M' + s * 0.6 + ' ' + s * 0.2 + 'v' + s * 0.5 + 'M' + s * 0.35 + ' ' + s * 0.45 + 'h' + s * 0.5, stroke: '#fff', 'stroke-width': s * 0.14 }, fl);
     }
@@ -262,6 +263,11 @@
   /* ---------- configuration (site-config.js) ---------- */
   var cfg = window.DS_CONFIG || {}, body = document.body;
   if (cfg.contactEmail) document.querySelectorAll('[data-email]').forEach(function (a) { a.href = 'mailto:' + cfg.contactEmail; a.textContent = cfg.contactEmail; });
+  document.querySelectorAll('[data-mail]').forEach(function (a) {   // e-mails de l'équipe, assemblés ici (invisibles pour les robots)
+    var u = a.getAttribute('data-mail'), d = ['lerelief', 'ch'].join('.');
+    a.href = 'mailto:' + u + String.fromCharCode(64) + d;
+    a.textContent = ''; a.appendChild(document.createTextNode(u)); a.appendChild(document.createElement('wbr')); a.appendChild(document.createTextNode(String.fromCharCode(64) + d));
+  });
   if (cfg.phone) document.querySelectorAll('[data-phone]').forEach(function (a) {   // affiché seulement si un numéro est renseigné
     a.href = 'tel:' + String(cfg.phone).replace(/[^\d+]/g, ''); a.textContent = cfg.phone; a.hidden = false;
   });

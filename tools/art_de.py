@@ -16,7 +16,7 @@ T = [
   ('<html lang="fr-CH">', '<html lang="de-CH">'),
   ('<title>Le Relief — Création de sites internet sur mesure à Fribourg | Studio web suisse</title>',
    '<title>Le Relief — Massgeschneiderte Websites aus Freiburg | Schweizer Webstudio</title>'),
-  ('content="Le Relief, studio web indépendant à Belfaux (Fribourg) : sites vitrines, boutiques en ligne, refontes et sites avec abonnement pour PME, commerces et indépendants. Devis gratuit sous 48 h."',
+  ('content="Le Relief, studio web indépendant à Fribourg : sites vitrines, boutiques en ligne, refontes et sites avec abonnement pour PME, commerces et indépendants. Devis gratuit sous 48 h."',
    'content="Le Relief, unabhängiges Webstudio in Freiburg: Firmenwebsites, Onlineshops, Redesigns und Websites mit Abo für KMU, Geschäfte und Selbstständige. Kostenlose Offerte innert 48 Std."'),
   ('<link rel="canonical" href="https://lerelief.ch/art/">', '<link rel="canonical" href="https://lerelief.ch/art/de/">'),
   ('<meta property="og:locale" content="fr_CH">', '<meta property="og:locale" content="de_CH">\n<meta property="og:locale:alternate" content="fr_CH">'),
@@ -85,7 +85,7 @@ T = [
   ('Vous parlez directement à l’équipe qui crée votre site.', 'Sie sprechen direkt mit dem Team, das Ihre Website erstellt.'),
   ('<li>Devis gratuit sous 48 h</li>', '<li>Kostenlose Offerte innert 48 Std.</li>'),
   ('<li>Sans engagement</li>', '<li>Unverbindlich</li>'),
-  ('<span>Belfaux, 640 m</span>', '<span>Freiburg, Schweiz</span>'),
+  ('<span>Fribourg, 610 m</span>', '<span>Freiburg, 610 m</span>'),
   ('Cliquez : un sommet pousse', 'Klicken: ein Gipfel wächst'),
   ('Touchez : un sommet pousse', 'Tippen: ein Gipfel wächst'),
 
@@ -128,7 +128,7 @@ T = [
   # ---------- studio ----------
   ('<p class="kicker"><b>03</b>L’équipe</p>', '<p class="kicker"><b>03</b>Das Team</p>'),
   ('Notre <em>studio</em>', 'Unser <em>Studio</em>'),
-  ('Un studio indépendant, installé à Belfaux, près de Fribourg.', 'Ein unabhängiges Studio aus Freiburg.'),
+  ('Un studio indépendant, installé à Fribourg.', 'Ein unabhängiges Studio aus Freiburg.'),
   ('Vous échangez directement avec l’équipe qui conçoit et développe votre site, du premier appel à la mise en ligne.',
    'Sie sprechen direkt mit dem Team, das Ihre Website gestaltet und entwickelt, vom ersten Anruf bis zum Launch.'),
   ('>Parler avec nous<', '>Sprechen Sie mit uns<'),
@@ -213,7 +213,7 @@ T = [
 
   # ---------- pied de page ----------
   ('<p>Un site à la hauteur de votre entreprise.</p>', '<p>Eine Website auf Augenhöhe mit Ihrem Unternehmen.</p>'),
-  ('Le Relief, studio web<br>Route de Lossy 39<br>1782 Belfaux, Suisse<br>', 'Le Relief, Webstudio<br>Route de Lossy 39<br>1782 Belfaux, Schweiz<br>'),
+  ('Le Relief, studio web<br>Fribourg, Suisse<br>', 'Le Relief, Webstudio<br>Freiburg, Schweiz<br>'),
   ('<a href="../mentions-legales.html">Mentions légales</a>', '<a href="../mentions-legales.html" hreflang="fr">Impressum (FR)</a>'),
   ('<a href="../confidentialite.html">Confidentialité</a>', '<a href="../confidentialite.html" hreflang="fr">Datenschutz (FR)</a>'),
 ]
