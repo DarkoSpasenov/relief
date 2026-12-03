@@ -91,7 +91,7 @@ def render_cases(de, W):
           <span class="visually-hidden">{L(f'Visiter le site {dom} (nouvel onglet)', f'Website {dom} besuchen (neuer Tab)')}</span>
         </a>
         <div class="case-copy" data-in>
-          <p class="case-n"><b>{n}</b> / {len(CASES):02d}<span>{sector}</span></p>
+          <p class="case-n"><b>{n}</b><span>{sector}</span></p>
           <h3 class="case-name" id="t-{k}">{name}</h3>
           <p class="case-lead">{lead}</p>
           <dl class="case-facts">
