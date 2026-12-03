@@ -1,4 +1,5 @@
 User-agent: *
 Disallow: /brief/
+Disallow: /espace/
 Allow: /
 Sitemap: https://lerelief.ch/sitemap.xml
