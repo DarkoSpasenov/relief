@@ -244,7 +244,7 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.45}
 
   /* ---------- le questionnaire ----------
      t : text, email, tel, url, date, area, one (choix unique), many (choix multiples),
-         cards (grands choix uniques), pages (curseur), colors, refs
+         cards (grands choix ; multi: 1 = plusieurs), pages (curseur), colors, refs
      when : [champ, valeur(s)] -> affiché seulement si la réponse correspond */
   var STEPS = [
     { id: 'rdv', nav: 'Rendez-vous', kicker: 'Avant de commencer', title: 'Le <em>rendez-vous</em>',
@@ -294,7 +294,7 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.45}
     { id: 'projet', nav: 'Projet', kicker: 'Étape 4', title: 'Le <em>projet</em>',
       lead: 'Quel site, pour quoi faire, et combien de pages.',
       fields: [
-        { k: 'type_site', l: 'Type de site', t: 'cards', req: 1, o: [
+        { k: 'type_site', l: 'Type de site', t: 'cards', multi: 1, req: 1, help: 'Plusieurs choix possibles : par exemple un garage avec prise de rendez-vous et boutique.', o: [
           ['Site vitrine', 'Présenter l’entreprise et ses services'],
           ['One page', 'Une seule page, tout en défilant'],
           ['Boutique en ligne', 'Vendre des produits en ligne'],
@@ -303,11 +303,11 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.45}
           ['Page d’atterrissage', 'Une offre, une campagne, un événement'],
           ['Refonte', 'Refaire le site existant'],
           ['Autre', 'À préciser dans les notes']] },
+        { k: 'nb_produits', l: 'Combien de produits à vendre ?', t: 'one', o: ['1 à 20', '20 à 100', '100 à 500', 'Plus de 500', 'Ne sait pas encore'], when: ['type_site', 'Boutique en ligne'] },
         { k: 'objectifs', l: 'Objectifs du site', t: 'many', help: 'Plusieurs choix possibles.', o: ['Être trouvé sur Google', 'Recevoir des demandes de devis', 'Vendre en ligne', 'Prendre des rendez-vous', 'Inspirer confiance', 'Présenter les réalisations', 'Recruter', 'Informer les clients actuels'] },
         { k: 'pages', l: 'Nombre de pages', t: 'pages' },
         { k: 'pages_liste', l: 'Pages souhaitées', t: 'many', o: ['Accueil', 'À propos', 'Services / prestations', 'Réalisations', 'Tarifs', 'Équipe', 'Avis clients', 'FAQ', 'Actualités / blog', 'Emplois', 'Boutique', 'Réservation', 'Contact'] },
         { k: 'fonctions', l: 'Fonctionnalités', t: 'many', o: ['Formulaire de contact', 'Demande de devis', 'Réservation en ligne', 'Paiement en ligne', 'Newsletter', 'Galerie photos', 'Vidéo', 'Carte Google', 'Avis Google', 'Bouton WhatsApp', 'Espace client', 'Téléchargements (PDF)'] },
-        { k: 'nb_produits', l: 'Combien de produits à vendre ?', t: 'one', o: ['Moins de 20', '20 à 100', '100 à 500', 'Plus de 500'], when: ['type_site', 'Boutique en ligne'] },
         { k: 'paiement', l: 'Moyens de paiement', t: 'many', o: ['TWINT', 'Carte de crédit', 'Facture', 'PayPal', 'Retrait sur place'], when: ['type_site', 'Boutique en ligne'] },
         { k: 'langues', l: 'Langues du site', t: 'many', o: ['Français', 'Allemand', 'Anglais', 'Italien'] }
       ] },
@@ -393,7 +393,7 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.45}
     if (f.t === 'area') {
       h += '<textarea class="inp" id="' + id + '" name="' + f.k + '" rows="' + (f.rows || 3) + '" placeholder="' + esc(f.ph || '') + '"></textarea>';
     } else if (f.t === 'one' || f.t === 'many' || f.t === 'cards') {
-      var type = f.t === 'many' ? 'checkbox' : 'radio';
+      var type = (f.t === 'many' || f.multi) ? 'checkbox' : 'radio';
       h += '<div class="' + (f.t === 'cards' ? 'cards' : 'chips') + '">';
       f.o.forEach(function (o) {
         var v = opt(o), sub = Array.isArray(o) ? '<small>' + esc(o[1]) + '</small>' : '';
@@ -440,7 +440,7 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.45}
     var d = {};
     Object.keys(FIELDS).forEach(function (k) {
       var f = FIELDS[k];
-      if (f.t === 'many' || f.t === 'colors') d[k] = $$('[name="' + k + '"]:checked', form).map(function (x) { return x.value; });
+      if (f.t === 'many' || f.t === 'colors' || f.multi) d[k] = $$('[name="' + k + '"]:checked', form).map(function (x) { return x.value; });
       else if (f.t === 'one' || f.t === 'cards') { var c = $('[name="' + k + '"]:checked', form); d[k] = c ? c.value : ''; }
       else if (f.t === 'pages') { d.pages = form.elements.pages.value; d.pages_idk = form.elements.pages_idk.checked; d.pages_touched = data.pages_touched || false; }
       else if (f.t === 'refs') { d.ref1 = form.elements.ref1.value; d.ref2 = form.elements.ref2.value; d.ref3 = form.elements.ref3.value; }
@@ -452,7 +452,7 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.45}
   function write(d) {
     Object.keys(FIELDS).forEach(function (k) {
       var f = FIELDS[k], v = d[k];
-      if (f.t === 'many' || f.t === 'colors') $$('[name="' + k + '"]', form).forEach(function (x) { x.checked = (v || []).indexOf(x.value) > -1; });
+      if (f.t === 'many' || f.t === 'colors' || f.multi) $$('[name="' + k + '"]', form).forEach(function (x) { x.checked = [].concat(v || []).indexOf(x.value) > -1; });
       else if (f.t === 'one' || f.t === 'cards') $$('[name="' + k + '"]', form).forEach(function (x) { x.checked = x.value === v; });
       else if (f.t === 'pages') { form.elements.pages.value = d.pages || 5; form.elements.pages_idk.checked = !!d.pages_idk; }
       else if (f.t === 'refs') { ['ref1', 'ref2', 'ref3'].forEach(function (r) { form.elements[r].value = d[r] || ''; }); }
@@ -683,7 +683,7 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.45}
         if (blank) {
           var cond = f.when ? '<span class="h">si « ' + esc([].concat(f.when[1]).join(' / ')) + ' »</span>' : '';
           var v;
-          if (f.o) v = '<div class="p-opts' + (f.t === 'many' ? '' : ' radio') + '">' + f.o.map(function (o) { return '<span>' + esc(opt(o)) + '</span>'; }).join('') + (f.k === 'accord' ? '' : '') + '</div>';
+          if (f.o) v = '<div class="p-opts' + (f.t === 'many' || f.multi ? '' : ' radio') + '">' + f.o.map(function (o) { return '<span>' + esc(opt(o)) + '</span>'; }).join('') + (f.k === 'accord' ? '' : '') + '</div>';
           else if (f.t === 'colors') v = '<div class="p-opts">' + COLORS.map(function (c) { return '<span class="sw"><i></i><b style="background:' + c[1] + '"></b>' + c[0] + '</span>'; }).join('') + '</div><span class="p-lines" style="--h:7mm"></span>';
           else if (f.t === 'pages') v = '<span class="p-lines"></span>';
           else if (f.t === 'refs') v = '<span class="p-lines" style="--h:21mm"></span>';

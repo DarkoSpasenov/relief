@@ -220,7 +220,7 @@ function page_api_brief(): void
     }
     foreach (array_keys($fields) as $k) if (preg_match('/—\s*Brief rempli par$/u', $k)) $fields[$k] = $u['name'];
 
-    $s = fn($k, $n = 200) => trim(mb_substr((string)($rawClean[$k] ?? ''), 0, $n));
+    $s = fn($k, $n = 200) => trim(mb_substr(is_array($rawClean[$k] ?? null) ? implode(', ', $rawClean[$k]) : (string)($rawClean[$k] ?? ''), 0, $n));
     $contact = trim($s('prenom', 80) . ' ' . $s('nom', 80));
     $ent = $s('entreprise');
     $email = filter_var($s('email'), FILTER_VALIDATE_EMAIL) ? $s('email') : '';

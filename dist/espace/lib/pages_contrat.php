@@ -39,6 +39,10 @@ function contrat_defaults(?array $brief, ?array $client): array
     $pr[] = 'Réalisation du site' . ($pages && ctype_digit($pages) ? ' de ' . $pages . ' page' . ((int)$pages > 1 ? 's' : '') : '') . ($liste ? ' : ' . $liste : '');
     $pr[] = 'Affichage adapté aux ordinateurs, tablettes et téléphones';
     if ($fonc) $pr[] = 'Fonctionnalités : ' . $fonc;
+    $nbProd = bf($f, 'Combien de produits à vendre ?');
+    $paie = bf($f, 'Moyens de paiement');
+    if (stripos($type, 'Boutique') !== false) $pr[] = 'Boutique en ligne' . ($nbProd && $nbProd !== 'Ne sait pas encore' ? ' : mise en place du catalogue (' . $nbProd . ' produits)' : '') . ($paie ? ', paiement par ' . $paie : '');
+    if (stripos($type, 'Réservation') !== false) $pr[] = 'Prise de rendez-vous / réservation en ligne';
     $pr[] = 'Langue' . (strpos($lang, ',') !== false ? 's' : '') . ' du site : ' . $lang . (strpos($lang, ',') !== false ? ' (traductions fournies par le Client, sauf mention contraire)' : '');
     if (in_array($textes, ['Le Relief les rédige', 'Un peu des deux'], true)) $pr[] = 'Rédaction des textes' . ($textes === 'Un peu des deux' ? ' en complément de ceux fournis par le Client' : '');
     if ($photos === 'Photos à faire (shooting)') $pr[] = 'Séance photo (lieu et durée à convenir)';
@@ -58,7 +62,7 @@ function contrat_defaults(?array $brief, ?array $client): array
         'client_adresse' => $client['adresse'] ?? bf($f, 'Adresse'),
         'client_email' => $client['email'] ?? ($brief['email'] ?? ''),
         'client_tel' => $client['telephone'] ?? ($brief['telephone'] ?? ''),
-        'objet' => 'Conception et réalisation d’un site internet (' . mb_strtolower($type) . ') pour ' . ($ent ?: 'le Client') . '.',
+        'objet' => 'Conception et réalisation d’un site internet (' . mb_strtolower(str_replace(', ', ' + ', $type)) . ') pour ' . ($ent ?: 'le Client') . '.',
         'prestations' => implode("\n", $pr),
         'non_compris' => "Frais du nom de domaine et de l’hébergement (facturés au prix coûtant ou directement par le fournisseur)\nPhotos, vidéos, polices ou licences payantes non prévues ci-dessus\nTraductions, sauf mention contraire\nModifications demandées après la validation de la maquette, au-delà des tours de corrections prévus",
         'corrections' => '2',
