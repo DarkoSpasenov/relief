@@ -104,7 +104,7 @@
 
   /* ---------- les compositions ---------- */
   var ART = {
-    /* accueil : soleil, courbes de niveau, RELIEF géant derrière les montagnes */
+    /* accueil : soleil, courbes de niveau et montagnes */
     hero: function (svg, W, H) {
       var mob = W < 760, s = mob ? 21 : 3, nz = noise(s);
       var sx = W * 0.74, sy = mob ? H * 0.63 : H * 0.34, sr = mob ? W * 0.12 : Math.min(W, H) * 0.12;
@@ -112,11 +112,7 @@
       var far = layer(svg, 0.26);
       ridge(far, W, H, { seed: s + 1, base: H * (mob ? 0.79 : 0.70), amp: H * (mob ? 0.06 : 0.1), depth: H * 0.08, n: mob ? 9 : 16, color: C.b2, contrast: 0.18, dark: C.b4 });
       ridge(far, W, H, { seed: s + 2, base: H * (mob ? 0.84 : 0.77), amp: H * (mob ? 0.05 : 0.08), depth: H * 0.09, n: mob ? 8 : 15, color: C.b3, contrast: 0.22, dark: C.b5 });
-      /* le mot RELIEF : ses pieds disparaissent derrière les sommets */
-      var word = layer(svg, 0.34);
-      var fs = mob ? W * 0.36 : Math.min(W * 0.2, H * 0.42);
-      var t = el('text', { x: W / 2, y: H * (mob ? 0.905 : 0.95), 'text-anchor': 'middle', class: 'giant', 'font-size': f1(fs), textLength: f1(W * (mob ? 0.94 : 0.94)), lengthAdjust: 'spacingAndGlyphs' }, word);
-      t.textContent = 'RELIEF';
+      /* (le mot RELIEF géant a été retiré : jugé peu lisible, l'accueil reste plus calme) */
       var mid = layer(svg, 0.5);
       ridge(mid, W, H, { seed: s + 3, base: H * (mob ? 0.915 : 0.93), amp: H * 0.03, depth: H * 0.06, n: mob ? 8 : 16, color: C.b5, contrast: 0.32, snow: H * (mob ? 0.79 : 0.74), light: '#E9F2F7',
         peaks: [{ x: W * (mob ? 0.62 : 0.66), w: W * (mob ? 0.13 : 0.1), h: H * (mob ? 0.12 : 0.2), top: H * (mob ? 0.745 : 0.66) }, { x: W * 0.12, w: W * 0.12, h: H * 0.06 }] });
@@ -323,7 +319,17 @@
       var hc = heroCta ? heroCta.getBoundingClientRect().bottom : -1;
       mcta.classList.toggle('is-on', !menuOpen && hc < 0 && c > vh * 0.9);
     }
+    if (skip && !skipOff) {
+      var sa = sommets.getBoundingClientRect().top, sb = nextSec.getBoundingClientRect().top;
+      skip.classList.toggle('is-on', !menuOpen && sa < vh * 0.35 && sb > vh * 0.85);
+    }
   }
+  /* « Passer les réalisations » : visible seulement dans cette section, se masque avec × */
+  var skip = document.querySelector('[data-skip]'), sommets = document.getElementById('sommets'), nextSec = document.getElementById('expertises'), skipOff = false;
+  if (skip && sommets && nextSec) {
+    skip.hidden = false;
+    skip.querySelector('[data-skip-x]').addEventListener('click', function () { skipOff = true; skip.classList.remove('is-on'); });
+  } else skip = null;
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   /* le lien de la section en cours est souligné */
   var spy = [].slice.call(document.querySelectorAll('[data-spy]'));
@@ -447,7 +453,7 @@
     var sw = 0; size(); sw = W;
     /* téléphone : la barre d'adresse qui apparaît / disparaît ne doit pas effacer la carte */
     /* au repos (ni défilement ni souris depuis 7 s), la carte s'arrête : la batterie et le processeur respirent */
-    var lastAct = performance.now(), asleep = false, sleepAt = 0;
+    var lastAct = -1e9, asleep = false, sleepAt = 0;   // au chargement : une image fixe, la carte ne coule qu'après un geste (scroll, souris, doigt)
     function wake() { lastAct = performance.now(); if (asleep && running) { asleep = false; t0 += performance.now() - sleepAt; requestAnimationFrame(frame); } }
     window.addEventListener('resize', function () { if (window.innerWidth !== sw || window.innerHeight > H + 40) { sw = window.innerWidth; H = 0; size(); wake(); } });
     function point(x, y) { tx = x; ty = y; tAmp = 1; wake(); }
