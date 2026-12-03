@@ -1,0 +1,18 @@
+.xa-head{margin-bottom:clamp(20px,3vw,36px)}
+.xa-list{border-top:1.5px solid var(--ink);counter-reset:x}
+.xa-list li{border-bottom:1px solid var(--line-2)}
+.xa-list summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(10px,2vw,28px);padding:clamp(10px,1.6vw,18px) 0}
+.xa-list summary::-webkit-details-marker{display:none}
+.xa-n{font:800 12px/1 var(--display);font-stretch:100%;color:var(--red);align-self:start;padding-top:.9em}
+.xa-t{font:900 clamp(44px,9.6vw,150px)/.86 var(--display);font-stretch:78%;text-transform:uppercase;transition:color .3s,transform .5s var(--ease)}
+.xa-list i{width:22px;height:22px;position:relative}
+.xa-list i::before,.xa-list i::after{content:"";position:absolute;left:0;top:10px;width:22px;height:2px;background:var(--ink);transition:transform .4s var(--ease)}
+.xa-list i::after{transform:rotate(90deg)}
+.xa-list details[open] i::after{transform:rotate(0)}
+.xa-list details[open] .xa-t{color:var(--red)}
+.xa-b{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 28px;padding:0 0 clamp(16px,2vw,26px) calc(12px + clamp(10px,2vw,28px) + 1.4ch)}
+.xa-b p{font-size:17px;color:var(--ink-2);max-width:46ch}
+.xa-b a{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red);white-space:nowrap}
+@media (hover:hover){.xa-list summary:hover .xa-t{transform:translateX(10px)}}
+.xa-incl{margin-top:clamp(22px,3vw,36px);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.9}
+@media (max-width:760px){.xa-t{font-size:clamp(40px,12.4vw,64px)}.xa-b{padding-left:0}.xa-n{padding-top:.5em}}
