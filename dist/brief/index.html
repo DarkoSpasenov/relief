@@ -232,7 +232,7 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.45}
   var MAILER = 'envoi.php';
   var ENDPOINT = 'https://formspree.io/f/xzebjypp';
   var MAIL = 'info@lerelief.ch';
-  var KEY = 'lerelief-brief-v1', KEY_SELLER = 'lerelief-brief-commercial';
+  var KEY = 'lerelief-brief-v1', KEY_SELLER = 'lerelief-brief-commercial', KEY_SELLER_MAIL = 'lerelief-brief-email';
 
   var COLORS = [
     ['Bleu marine', '#1F3A5F'], ['Bleu', '#2F6FDE'], ['Bleu ciel', '#8EC3EA'], ['Turquoise', '#1BA6A6'],
@@ -251,6 +251,7 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.45}
       lead: 'Quelques infos sur la rencontre. Le brief est enregistré sur l’appareil à chaque réponse : rien n’est perdu si la page se ferme.',
       fields: [
         { k: 'commercial', l: 'Brief rempli par', t: 'one', req: 1, o: ['Maik Hufschmid', 'Boris Stankovski', 'Darko Spasenov'] },
+        { k: 'email_commercial', l: 'Ton e-mail', t: 'email', req: 1, help: 'Tu reçois une copie du brief avec le PDF. Retenu sur cet appareil.', ph: 'prenom@exemple.ch', ac: 'email' },
         { k: 'date_rdv', l: 'Date du rendez-vous', t: 'date', half: 1 },
         { k: 'lieu_rdv', l: 'Lieu', t: 'text', half: 1, ph: 'Ex. dans leurs locaux, Bulle' },
         { k: 'source', l: 'Comment le client nous a connus', t: 'one', o: ['Démarchage', 'Bouche-à-oreille', 'Google', 'Réseaux sociaux', 'Affiche / flyer', 'Autre'] }
@@ -426,7 +427,7 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.45}
       s.fields.forEach(function (f) { h += fieldHTML(f); });
       h += '</div></section>';
     });
-    h += '<section class="step" data-step="' + RECAP + '" aria-labelledby="h_recap"><p class="kicker">Dernière étape</p><h2 id="h_recap" tabindex="-1">Vérifier et <em>envoyer</em></h2><p class="lead">Relisez avec le client. Le brief part à ' + MAIL + '.</p><div class="recap" data-recap></div><div data-msg></div></section>';
+    h += '<section class="step" data-step="' + RECAP + '" aria-labelledby="h_recap"><p class="kicker">Dernière étape</p><h2 id="h_recap" tabindex="-1">Vérifier et <em>envoyer</em></h2><p class="lead">Relisez avec le client. Le brief part à ' + MAIL + ', avec une copie à votre adresse.</p><div class="recap" data-recap></div><div data-msg></div></section>';
     h += '<section class="step done" data-step="' + DONE + '" aria-labelledby="h_done"><div class="big" aria-hidden="true">✓</div><p class="kicker">C’est envoyé</p><h2 id="h_done" tabindex="-1">Brief <em>reçu</em></h2><p class="lead" data-done-txt></p><div class="acts"><button class="btn btn-ink" type="button" data-pdf>Télécharger le PDF</button><button class="btn btn-line" type="button" data-print>Imprimer</button><button class="btn btn-line" type="button" data-new>Nouveau brief</button></div></section>';
     form.innerHTML = h;
     var n = '';
@@ -490,7 +491,7 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.45}
   function save() {
     data = read(); syncWhen();
     clearTimeout(saveT);
-    saveT = setTimeout(function () { store(KEY, JSON.stringify({ d: data, step: cur, at: Date.now() })); if (data.commercial) store(KEY_SELLER, data.commercial); }, 250);
+    saveT = setTimeout(function () { store(KEY, JSON.stringify({ d: data, step: cur, at: Date.now() })); if (data.commercial) store(KEY_SELLER, data.commercial); if (data.email_commercial) store(KEY_SELLER_MAIL, data.email_commercial.trim()); }, 250);
   }
 
   /* ---------- couleurs perso ---------- */
@@ -567,6 +568,7 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.45}
       s.fields.forEach(function (f) { var v = val(f, data); if (v) p[i + '. ' + s.nav + ' — ' + f.l] = v; });
     });
     if (data.email && /@/.test(data.email)) p.email_client = data.email.trim();
+    if (data.email_commercial && /@/.test(data.email_commercial)) p._copie = data.email_commercial.trim();
     return p;
   }
   /* envoi : envoi.php (e-mail direct à info@lerelief.ch) et Formspree en parallèle ; réussi si l'un des deux passe */
@@ -585,7 +587,7 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.45}
       .then(function (r) { if (!r[0] && !r[1]) throw new Error('envoi'); })
       .then(function () {
         sent = true; store(KEY, null);
-        $('[data-done-txt]', form).textContent = 'Le brief de ' + ((data.entreprise || '').trim() || 'ce client') + ' est arrivé à ' + MAIL + '. Le PDF du brief est joint à l’e-mail ; vous pouvez aussi le télécharger ici pour le client.';
+        $('[data-done-txt]', form).textContent = 'Le brief de ' + ((data.entreprise || '').trim() || 'ce client') + ' est arrivé à ' + MAIL + (data.email_commercial ? ', avec une copie à ' + data.email_commercial.trim() : '') + '. Le PDF du brief est joint à l’e-mail ; vous pouvez aussi le télécharger ici pour le client.';
         show(DONE, true);
       })
       .catch(function () {
@@ -737,7 +739,7 @@ textarea.inp{min-height:110px;resize:vertical;line-height:1.45}
     if (!validate(cur)) return;
     show(cur + 1, true);
   });
-  function fresh() { var t = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; }; return { commercial: store(KEY_SELLER) || '', date_rdv: t.getFullYear() + '-' + z(t.getMonth() + 1) + '-' + z(t.getDate()), couleurs_perso: [] }; }
+  function fresh() { var t = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; }; return { commercial: store(KEY_SELLER) || '', email_commercial: store(KEY_SELLER_MAIL) || '', date_rdv: t.getFullYear() + '-' + z(t.getMonth() + 1) + '-' + z(t.getDate()), couleurs_perso: [] }; }
   function online() { var s = $('[data-save]'); s.classList.toggle('off', !navigator.onLine); $('span', s).textContent = navigator.onLine ? 'Enregistré sur cet appareil' : 'Hors ligne · enregistré sur l’appareil'; }
   window.addEventListener('online', online); window.addEventListener('offline', online); online();
 

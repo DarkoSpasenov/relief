@@ -82,5 +82,11 @@ if ($pdf !== null) {
 $reply = $oneline($data['email_client'] ?? '');
 if ($reply !== '' && filter_var($reply, FILTER_VALIDATE_EMAIL)) $headers[] = 'Reply-To: ' . $reply;
 
+$copie = $oneline($data['_copie'] ?? '');
 $ok = mail(DEST, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, implode("\r\n", $headers), '-f' . FROM);
+// copie à la personne qui a rempli le brief (une seule adresse)
+if ($ok && $copie !== '' && filter_var($copie, FILTER_VALIDATE_EMAIL) && strcasecmp($copie, DEST) !== 0) {
+    $h2 = array_values(array_filter($headers, fn($h) => stripos($h, 'Reply-To:') !== 0));
+    mail($copie, '=?UTF-8?B?' . base64_encode('Copie — ' . $subject) . '?=', $body, implode("\r\n", $h2), '-f' . FROM);
+}
 out($ok ? 200 : 500, ['ok' => $ok]);
