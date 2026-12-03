@@ -25,8 +25,15 @@ AJOUTER UNE RÉALISATION
    le numéro du sommet, le nom, la catégorie, le texte, les liens et l'image.
    Captures prises à 1280×800 dans le navigateur, page d’accueil en haut.
 
-VERSION ALLEMANDE (/de/)
-------------------------
+VERSION ALLEMANDE DU SITE EN LIGNE (lerelief.ch/de/)
+----------------------------------------------------
+Le site en ligne est la version artistique (art/). Sa version allemande art/de/index.html est FABRIQUÉE
+par tools/build-art.py avec les traductions de tools/art_de.py (ne pas modifier la page à la main).
+Après un changement de texte dans art/index.tpl.html : python3 tools/build-art.py puis python3 tools/build-infomaniak.py.
+Si une phrase n'a plus de traduction, le script la nomme : la mettre à jour dans tools/art_de.py.
+
+ANCIENNE VERSION ALLEMANDE (/de/, site 3D)
+------------------------------------------
 Après chaque changement de texte dans index.html :
   python3 tools/build-de.py
 Si une phrase n'a pas de traduction, le script la nomme : l'ajouter dans la liste T du script.
