@@ -1,4 +1,6 @@
-"""Traductions allemandes de la version artistique (art/index.tpl.html -> art/de/index.html).
+"""Traductions allemandes de la version artistique.
+T : accueil et habillage commun (art/index.tpl.html -> art/de/index.html et art/de/projekte/).
+T_REAL : en plus, pour la page des réalisations (art/realisations.tpl.html -> art/de/projekte/index.html).
 
 Utilisé par tools/build-art.py. Chaque paire (français, allemand) remplace un texte EXACT du modèle.
 Si une phrase française change dans le modèle, le script s'arrête et nomme la phrase à mettre à jour ici.
@@ -89,11 +91,11 @@ T = [
 
   # ---------- réalisations ----------
   ('<p class="kicker"><b>01</b>Réalisations</p>', '<p class="kicker"><b>01</b>Projekte</p>'),
-  ('Nos <em>sommets</em>', 'Unsere <em>Gipfel</em>'),
-  ('Quatre sites, quatre métiers. Chacun conçu et développé sur mesure, pour l’ordinateur comme pour le téléphone.',
-   'Vier Websites, vier Branchen. Jede massgeschneidert gestaltet und entwickelt, für den Computer wie fürs Handy.'),
-  ('Passer les réalisations', 'Projekte überspringen'),
-  ('aria-label="Masquer ce bouton"', 'aria-label="Diesen Button ausblenden"'),
+  ('Quelques <em>sommets</em>', 'Einige <em>Gipfel</em>'),
+  ('Une sélection parmi nos nombreux projets. Chacun conçu et développé sur mesure, pour l’ordinateur comme pour le téléphone.',
+   'Eine Auswahl aus unseren vielen Projekten. Jede massgeschneidert gestaltet und entwickelt, für den Computer wie fürs Handy.'),
+  ('href="realisations/"', 'href="projekte/"'),
+  ('Voir nos réalisations', 'Alle Projekte ansehen'),
   ('Votre entreprise pourrait être le prochain sommet.', 'Ihr Unternehmen könnte der nächste Gipfel sein.'),
 
   # ---------- expertises ----------
@@ -214,4 +216,26 @@ T = [
   ('Le Relief, studio web<br>Route de Lossy 39<br>1782 Belfaux, Suisse<br>', 'Le Relief, Webstudio<br>Route de Lossy 39<br>1782 Belfaux, Schweiz<br>'),
   ('<a href="../mentions-legales.html">Mentions légales</a>', '<a href="../mentions-legales.html" hreflang="fr">Impressum (FR)</a>'),
   ('<a href="../confidentialite.html">Confidentialité</a>', '<a href="../confidentialite.html" hreflang="fr">Datenschutz (FR)</a>'),
+]
+
+# ---------- page des réalisations (art/realisations.tpl.html) ----------
+T_REAL = [
+  ('<title>Réalisations — Sites internet créés par Le Relief, studio web à Fribourg</title>',
+   '<title>Projekte — Websites von Le Relief, Webstudio in Freiburg</title>'),
+  ('content="Delta View, Tytoo, Fit2010, ChromePods et d’autres : des sites conçus et développés sur mesure par Le Relief, studio web à Fribourg. Ce que nous avons fait, et ce qu’on trouve sur chaque site."',
+   'content="Delta View, Tytoo, Fit2010, ChromePods und mehr: Websites, massgeschneidert gestaltet und entwickelt von Le Relief, Webstudio in Freiburg. Was wir gemacht haben und was man auf jeder Website findet."'),
+  ('<link rel="canonical" href="https://lerelief.ch/art/realisations/">', '<link rel="canonical" href="https://lerelief.ch/art/de/projekte/">'),
+  ('<meta property="og:url" content="https://lerelief.ch/art/realisations/">', '<meta property="og:url" content="https://lerelief.ch/art/de/projekte/">'),
+  ('content="Réalisations — Le Relief"', 'content="Projekte — Le Relief"'),
+  ('content="Une sélection parmi nos nombreux projets, chacun conçu et développé sur mesure par Le Relief, à Fribourg."',
+   'content="Eine Auswahl aus unseren vielen Projekten, jede massgeschneidert gestaltet und entwickelt von Le Relief in Freiburg."'),
+  ('{"@type":"CollectionPage","@id":"https://lerelief.ch/art/realisations/#page","url":"https://lerelief.ch/art/realisations/","name":"Réalisations — Le Relief","inLanguage":"fr-CH"',
+   '{"@type":"CollectionPage","@id":"https://lerelief.ch/art/de/projekte/#page","url":"https://lerelief.ch/art/de/projekte/","name":"Projekte — Le Relief","inLanguage":"de-CH"'),
+  ('{"@type":"ListItem","position":1,"name":"Accueil","item":"https://lerelief.ch/art/"},{"@type":"ListItem","position":2,"name":"Réalisations","item":"https://lerelief.ch/art/realisations/"}',
+   '{"@type":"ListItem","position":1,"name":"Startseite","item":"https://lerelief.ch/art/de/"},{"@type":"ListItem","position":2,"name":"Projekte","item":"https://lerelief.ch/art/de/projekte/"}'),
+  ('>Accueil</a>', '>Startseite</a>'),
+  ('<span aria-current="page">Réalisations</span>', '<span aria-current="page">Projekte</span>'),
+  ('<b>—</b>Réalisations</p>', '<b>—</b>Projekte</p>'),
+  ('aria-label="Aller à une réalisation"', 'aria-label="Zu einem Projekt springen"'),
+  ('aria-label="Études de cas"', 'aria-label="Fallstudien"'),
 ]

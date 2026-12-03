@@ -1,14 +1,18 @@
-"""Fabrique art/index.html à partir de art/index.tpl.html.
+"""Fabrique les pages de la version artistique :
+- art/index.html            (accueil)        <- art/index.tpl.html
+- art/realisations/index.html (réalisations) <- art/realisations.tpl.html
+- et leurs versions allemandes art/de/ et art/de/projekte/ (traductions dans tools/art_de.py)
 - @@LOGO@@  : le mot RELIEF dessiné en SVG, repris de index.html
 - @@V@@     : version des fichiers (vide le cache du navigateur après une mise à jour)
 - @@CASES@@ : les études de cas des réalisations (contenu ci-dessous)
+- @@TEASER@@ : l'aperçu des réalisations sur l'accueil
 
 Les textes des études de cas décrivent uniquement ce qu'on voit sur les sites en ligne.
 Aucun chiffre ni résultat commercial : à compléter seulement avec des informations vérifiées.
 """
 import re, pathlib, html
 root = pathlib.Path(__file__).resolve().parent.parent
-V = '20261203b'
+V = '20261203c'
 src = (root / 'index.html').read_text()
 logo = re.search(r'<svg class="logo-word".*?</svg>', src, re.S).group(0)
 
@@ -87,7 +91,7 @@ def render_cases(de, W):
           <span class="visually-hidden">{L(f'Visiter le site {dom} (nouvel onglet)', f'Website {dom} besuchen (neuer Tab)')}</span>
         </a>
         <div class="case-copy" data-in>
-          <p class="case-n"><b>{n}</b> / {len(CASES):02d}<span>{sector}</span></p>
+          <p class="case-n"><b>{n}</b><span>{sector}</span></p>
           <h3 class="case-name" id="t-{k}">{name}</h3>
           <p class="case-lead">{lead}</p>
           <dl class="case-facts">
@@ -100,30 +104,93 @@ def render_cases(de, W):
       </article>''')
   return '\n'.join(out)
 
+def render_teaser(de, W):
+  """Accueil : quatre vignettes sobres qui mènent à la page des réalisations."""
+  L = (lambda fr, d: d) if de else (lambda fr, d: fr)
+  page = 'projekte/' if de else 'realisations/'
+  out = ['      <ol class="works">']
+  for i, c in enumerate(CASES):
+    k, name, dom, seed, var, sector = c[:6]
+    if de: sector = CASES_DE[i][0]
+    out.append(f'''        <li class="work" data-in>
+          <a href="{page}#cas-{k}">
+            <span class="work-pic"><img data-lz-src="{W}{k}-640.webp" data-lz-srcset="{W}{k}-640.webp 640w, {W}{k}.webp 1280w" sizes="(max-width: 760px) 44vw, (max-width: 1100px) 46vw, 300px" alt="" width="640" height="400" decoding="async"></span>
+            <span class="work-n">{i+1:02d}</span>
+            <span class="work-name">{name}</span>
+            <span class="work-sec">{sector}</span>
+          </a>
+        </li>''')
+  out.append('      </ol>')
+  return '\n'.join(out)
+
+def render_jump(de):
+  return '\n'.join(f'        <li><a href="#cas-{c[0]}"><b>{i+1:02d}</b>{c[1]}</a></li>' for i, c in enumerate(CASES))
+
+import importlib.util
+spec = importlib.util.spec_from_file_location('art_de', root / 'tools' / 'art_de.py'); art_de = importlib.util.module_from_spec(spec); spec.loader.exec_module(art_de)
+
+def translate(text, pairs, used):
+  for fr, d in pairs:
+    if fr in text:
+      text = text.replace(fr, d); used.add(fr)
+  return text
+
+def depth(text, n):
+  """Le modèle est écrit pour art/ (racine = ../) ; on l'adapte à une page n dossiers plus bas."""
+  if n == 0: return text
+  up = '../' * n
+  text = text.replace('"../', '"../' + up).replace(' ../assets/', ' ../' + up + 'assets/')
+  return text.replace('href="art.css?', f'href="{up}art.css?').replace('src="art.js?', f'src="{up}art.js?')
+
 tpl = (root / 'art' / 'index.tpl.html').read_text()
 base = tpl.replace('@@LOGO@@', logo).replace('@@V@@', V)
 
-# --- français : art/index.html
-page = base.replace('@@CASES@@', render_cases(False, '../assets/work/'))
-assert '@@' not in page, 'balise non remplacée'
-(root / 'art' / 'index.html').write_text(page)
-print('art/index.html', len(page))
+# --- habillage commun (bandeau, menu, pied de page) repris de l'accueil pour la page des réalisations
+b0 = base.index('<body>') + len('<body>'); b1 = base.index('<main id="main">')
+f0 = base.index('</main>') + len('</main>'); f1 = base.index('</body>')
+LANG_HOME = '<div class="lang" role="group" aria-label="Langue / Sprache"><a href="./" hreflang="fr" lang="fr" aria-label="Version française" aria-current="page">FR</a><a href="de/" hreflang="de" lang="de" aria-label="Deutsche Version">DE</a></div>'
+FOOT_LANG = '<a href="de/" hreflang="de" lang="de">Deutsch</a>'
+def chrome(part):
+  assert LANG_HOME in part or FOOT_LANG in part
+  part = part.replace(LANG_HOME, '@@LANG@@').replace(FOOT_LANG, '@@FLANG@@')
+  part = part.replace('href="realisations/"', 'href="./" aria-current="page"')
+  part = part.replace('href="#top"', 'href="@@H@@"').replace('href="#main"', 'href="@@MAIN@@"').replace('href="#', 'href="@@H@@#').replace('@@MAIN@@', '#main')
+  return part
+sub = (root / 'art' / 'realisations.tpl.html').read_text().replace('@@V@@', V)
+sub = sub.replace('@@TOP@@', chrome(base[b0:b1]).strip('\n')).replace('@@BOTTOM@@', chrome(base[f0:f1]).strip('\n'))
+sub = sub.replace('@@JUMP@@', render_jump(False))
 
-# --- allemand : art/de/index.html (traductions dans tools/art_de.py)
-import importlib.util
-spec = importlib.util.spec_from_file_location('art_de', root / 'tools' / 'art_de.py'); art_de = importlib.util.module_from_spec(spec); spec.loader.exec_module(art_de)
-de = base
-missing = []
-for fr, d in art_de.T:
-    if fr not in de: missing.append(fr); continue
-    de = de.replace(fr, d)
+def finish_sub(page, n, home, lang, flang, cases):
+  page = depth(page, n)
+  page = page.replace('@@H@@', home).replace('@@LANG@@', lang).replace('@@FLANG@@', flang).replace('@@CASES@@', cases)
+  assert '@@' not in page, 'balise non remplacée'
+  return page
+
+def write(rel, page):
+  f = root / 'art' / rel; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(page); print('art/' + rel, len(page))
+
+# --- français
+page = base.replace('@@TEASER@@', render_teaser(False, '../assets/work/'))
+assert '@@' not in page, 'balise non remplacée'
+write('index.html', page)
+write('realisations/index.html', finish_sub(sub, 1, '../',
+  '<div class="lang" role="group" aria-label="Langue / Sprache"><a href="./" hreflang="fr" lang="fr" aria-label="Version française" aria-current="page">FR</a><a href="../de/projekte/" hreflang="de" lang="de" aria-label="Deutsche Version">DE</a></div>',
+  '<a href="../de/projekte/" hreflang="de" lang="de">Deutsch</a>',
+  render_cases(False, '../../assets/work/')))
+
+# --- allemand (même texte, traduit phrase par phrase)
+used = set()
+de = translate(base, art_de.T, used)
+de_sub = translate(translate(sub, art_de.T_REAL, used), art_de.T, used)
+missing = [fr for fr, d in art_de.T + art_de.T_REAL if fr not in used]
 if missing:
-    raise SystemExit('Phrases introuvables dans le modèle (traduction à mettre à jour) :\n- ' + '\n- '.join(missing))
-# chemins : la page allemande est un dossier plus bas
-de = de.replace('"../', '"../../').replace(' ../assets/', ' ../../assets/')
-de = de.replace('href="art.css?', 'href="../art.css?').replace('src="art.js?', 'src="../art.js?')
-de = de.replace('@@CASES@@', render_cases(True, '../../assets/work/'))
+  raise SystemExit('Phrases introuvables dans les modèles (traduction à mettre à jour) :\n- ' + '\n- '.join(missing))
+de = depth(de, 1).replace('@@TEASER@@', render_teaser(True, '../../assets/work/'))
 assert '@@' not in de and 'ß' not in de, 'balise non remplacée ou ß'
-(root / 'art' / 'de').mkdir(exist_ok=True)
-(root / 'art' / 'de' / 'index.html').write_text(de)
-print('art/de/index.html', len(de))
+write('de/index.html', de)
+de_sub = finish_sub(de_sub, 2, '../',
+  '<div class="lang" role="group" aria-label="Langue / Sprache"><a href="../../realisations/" hreflang="fr" lang="fr" aria-label="Version française">FR</a><a href="./" hreflang="de" lang="de" aria-label="Deutsche Version" aria-current="page">DE</a></div>',
+  '<a href="../../realisations/" hreflang="fr" lang="fr">Français</a>',
+  render_cases(True, '../../../assets/work/'))
+assert 'ß' not in de_sub
+write('de/projekte/index.html', de_sub)
