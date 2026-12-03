@@ -244,6 +244,31 @@ em{font-style:normal;color:var(--red)}
 .cta-band{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;padding:clamp(26px,3.4vw,40px) 0;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line)}
 .cta-band p{font:900 clamp(28px,3.4vw,48px)/.95 var(--display);font-stretch:78%;text-transform:uppercase;max-width:20ch}
 
+/* ---------- accueil : aperçu des réalisations (4 vignettes, la suite sur realisations/) ---------- */
+.works{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.2vw,28px);border-top:1.5px solid var(--ink);padding-top:clamp(22px,2.6vw,32px)}
+.work a{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:baseline}
+.work-pic{grid-column:1/-1;position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:var(--b1);margin-bottom:16px;box-shadow:0 24px 44px -34px rgba(15,45,70,.55)}
+.work-pic::after{content:"";position:absolute;inset:0;border:1px solid var(--line);pointer-events:none}
+.work-pic img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .7s var(--ease)}
+.work-n{font:800 12px/1 var(--display);font-stretch:100%;letter-spacing:.06em;color:var(--red)}
+.work-name{font:900 clamp(24px,2.3vw,34px)/.95 var(--display);font-stretch:78%;text-transform:uppercase;transition:color .25s}
+.work-sec{grid-column:2;margin-top:6px;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+@media (hover:hover){.work a:hover .work-pic img{transform:scale(1.045)}.work a:hover .work-name{color:var(--red)}}
+.works-more{margin-top:clamp(30px,3.6vw,44px)}
+
+/* ---------- page des réalisations ---------- */
+.nav-links a[aria-current="page"]::after{transform:scaleX(1)}
+.page-head{padding:calc(var(--nav-h) + clamp(40px,7vw,96px)) 0 clamp(40px,5vw,64px);overflow:hidden}
+.page-head .sec-head{margin-bottom:clamp(28px,4vw,48px)}
+.crumb{display:flex;gap:10px;margin-bottom:clamp(22px,3vw,34px);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.crumb a{color:var(--ink);border-bottom:1.5px solid var(--red)}
+.jump{position:relative;display:flex;flex-wrap:wrap;gap:8px 0;border-top:1.5px solid var(--ink);padding-top:16px}
+.jump li:not(:last-child)::after{content:"/";margin:0 16px;color:var(--b4)}
+.jump a{font:900 clamp(18px,1.7vw,24px)/1 var(--display);font-stretch:78%;text-transform:uppercase;transition:color .25s}
+.jump a b{margin-right:8px;font:800 11px/1 var(--display);font-stretch:100%;color:var(--red);vertical-align:3px}
+.jump a:hover{color:var(--red)}
+.page-sub .sommets{padding-top:clamp(40px,5vw,70px)}
+
 /* ---------- expertises ---------- */
 .xp{border-top:1.5px solid var(--ink)}
 .xp li{position:relative;z-index:0}
@@ -462,6 +487,7 @@ em{font-style:normal;color:var(--red)}
    ÉCRAN MOYEN ET TABLETTE (≤ 1080 px) : menu plein écran
    ========================================================== */
 @media (max-width:1080px){
+  .works{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}
   .nav-links{display:none}
   .lang{margin-left:auto}
   .burger{display:block}
@@ -496,6 +522,12 @@ em{font-style:normal;color:var(--red)}
 /* ---------- téléphone (≤ 760 px) ---------- */
 @media (max-width:760px){
   :root{--nav-h:64px}
+  .works{column-gap:14px;row-gap:26px}
+  .work-pic{margin-bottom:12px}
+  .work-name{font-size:22px}
+  .work-sec{grid-column:1/-1;font-size:9.5px;letter-spacing:.12em}
+  .jump{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .jump li:not(:last-child)::after{display:none}
   body{font-size:16px}
   .nav-in{gap:12px}
   .nav-cta{display:none}
