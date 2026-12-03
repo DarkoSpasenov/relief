@@ -9,29 +9,25 @@ dist = root / 'dist'
 if dist.exists(): shutil.rmtree(dist)
 dist.mkdir()
 
-html = (root / 'art/index.html').read_text()
-html = re.sub(r'<meta name="robots" content="noindex, nofollow">\s*', '', html)
-html = html.replace('https://lerelief.ch/art/', 'https://lerelief.ch/')
-html = html.replace('"../', '"').replace(' ../assets/', ' assets/')
-html = re.sub(r'"art\.(js|css)\?', r'"art/art.\1?', html)
-html = re.sub(r'<!-- Version de développement[^>]*-->\s*', '', html)
-html = html.replace('assets/og-image.jpg', 'assets/og-lerelief.jpg')
-html = html.replace('<link rel="icon" href="assets/favicon.png" type="image/png">', '<link rel="icon" href="assets/favicon.png" type="image/png">\n<link rel="apple-touch-icon" href="assets/favicon.png">')
-assert '../' not in html and 'noindex' not in html
-(dist / 'index.html').write_text(html)
+def to_dist(src, out, n):
+    """Page de art/ (n dossiers sous la racine du dépôt) -> dist/ (un dossier de moins : art/ devient la racine)."""
+    html = (root / 'art' / src).read_text()
+    up, up1 = '../' * n, '../' * (n - 1)
+    html = re.sub(r'<meta name="robots" content="noindex, nofollow">\s*', '', html)
+    html = html.replace('https://lerelief.ch/art/', 'https://lerelief.ch/')
+    html = html.replace('"' + up, '"' + up1).replace(' ' + up + 'assets/', ' ' + up1 + 'assets/')
+    html = re.sub(r'"((?:\.\./)*)art\.(js|css)\?', r'"\1art/art.\2?', html)
+    html = re.sub(r'<!-- Version de développement[^>]*-->\s*', '', html)
+    html = html.replace('assets/og-image.jpg', 'assets/og-lerelief.jpg')
+    fav = f'<link rel="icon" href="{up1}assets/favicon.png" type="image/png">'
+    html = html.replace(fav, fav + f'\n<link rel="apple-touch-icon" href="{up1}assets/favicon.png">')
+    assert '"' + up not in html and 'noindex' not in html and '/art/de/' not in html and 'lerelief.ch/art/' not in html, src
+    f = dist / out; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(html)
 
-# Version allemande : art/de/index.html -> /de/
-de = (root / 'art/de/index.html').read_text()
-de = re.sub(r'<meta name="robots" content="noindex, nofollow">\s*', '', de)
-de = de.replace('https://lerelief.ch/art/', 'https://lerelief.ch/')
-de = de.replace('"../../', '"../').replace(' ../../assets/', ' ../assets/')
-de = re.sub(r'"\.\./art\.(js|css)\?', r'"../art/art.\1?', de)
-de = re.sub(r'<!-- Version de développement[^>]*-->\s*', '', de)
-de = de.replace('../assets/og-image.jpg', '../assets/og-lerelief.jpg').replace('assets/og-image.jpg', 'assets/og-lerelief.jpg')
-de = de.replace('<link rel="icon" href="../assets/favicon.png" type="image/png">', '<link rel="icon" href="../assets/favicon.png" type="image/png">\n<link rel="apple-touch-icon" href="../assets/favicon.png">')
-assert '../../' not in de and 'noindex' not in de and '/art/de/' not in de
-(dist / 'de').mkdir()
-(dist / 'de' / 'index.html').write_text(de)
+to_dist('index.html', 'index.html', 1)                          # accueil
+to_dist('realisations/index.html', 'realisations/index.html', 2)  # réalisations
+to_dist('de/index.html', 'de/index.html', 2)                    # Startseite (allemand)
+to_dist('de/projekte/index.html', 'de/projekte/index.html', 3)  # Projekte (allemand)
 
 (dist / 'art').mkdir()
 for f in ('art.js', 'art.css'):
@@ -57,6 +53,8 @@ TODAY = __import__('datetime').date.today().isoformat()
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://lerelief.ch/</loc><lastmod>{TODAY}</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
   <url><loc>https://lerelief.ch/de/</loc><lastmod>{TODAY}</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://lerelief.ch/realisations/</loc><lastmod>{TODAY}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://lerelief.ch/de/projekte/</loc><lastmod>{TODAY}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://lerelief.ch/mentions-legales.html</loc><priority>0.2</priority></url>
   <url><loc>https://lerelief.ch/confidentialite.html</loc><priority>0.2</priority></url>
 </urlset>
