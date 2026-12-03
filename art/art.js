@@ -109,6 +109,28 @@
     el('circle', { cx: f1(cx), cy: f1(cy), r: f1(R), fill: 'url(#sunG)' }, gg);
     return gg;
   }
+  function sunFacets(g, cx, cy, R) {   // soleil à facettes, comme le logo
+    var gg = el('g', { class: 'sun' }, g), n = 10, pts = [], tones = ['#C92A1E', '#DB2C20', '#E8493B', '#F06A5A', '#D63A2E'];
+    for (var i = 0; i < n; i++) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; pts.push([cx + R * Math.cos(a), cy + R * Math.sin(a)]); }
+    var c = [cx - R * 0.18, cy - R * 0.2];
+    for (var k = 0; k < n; k++) { var p = pts[k], q = pts[(k + 1) % n];
+      el('path', { d: 'M' + f1(c[0]) + ' ' + f1(c[1]) + 'L' + f1(p[0]) + ' ' + f1(p[1]) + 'L' + f1(q[0]) + ' ' + f1(q[1]) + 'Z', fill: tones[k % tones.length], stroke: tones[k % tones.length], 'stroke-width': 0.6, 'stroke-linejoin': 'round' }, gg); }
+    return gg;
+  }
+  function sunContour(g, cx, cy, R) {   // soleil en courbes de niveau : anneaux rouges qui s'estompent
+    var gg = el('g', { class: 'sun' }, g);
+    for (var i = 0; i < 7; i++) el('circle', { cx: f1(cx), cy: f1(cy), r: f1(R * (0.18 + i * 0.27)), fill: 'none', stroke: C.red, 'stroke-opacity': (0.95 - i * 0.13).toFixed(2), 'stroke-width': i < 3 ? 2 : 1.2 }, gg);
+    el('circle', { cx: f1(cx), cy: f1(cy), r: f1(R * 0.1), fill: C.red }, gg);
+    return gg;
+  }
+  function sunRays(g, cx, cy, R) {   // demi-soleil géométrique sur l'horizon, rayons fins
+    var gg = el('g', { class: 'sun' }, g), n = 13;
+    for (var i = 0; i < n; i++) { var a = Math.PI + (i + 0.5) * Math.PI / n, r1 = R * 1.25, r2 = R * (i % 2 ? 1.75 : 2.1);
+      el('path', { d: 'M' + f1(cx + r1 * Math.cos(a)) + ' ' + f1(cy + r1 * Math.sin(a)) + 'L' + f1(cx + r2 * Math.cos(a)) + ' ' + f1(cy + r2 * Math.sin(a)), stroke: C.red, 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-opacity': 0.85 }, gg); }
+    el('path', { d: 'M' + f1(cx - R) + ' ' + f1(cy) + 'A' + f1(R) + ' ' + f1(R) + ' 0 0 1 ' + f1(cx + R) + ' ' + f1(cy) + 'Z', fill: C.red }, gg);
+    return gg;
+  }
+
   function lines(g, d, color, op, w) { return el('path', { d: d, fill: 'none', stroke: color, 'stroke-opacity': op, 'stroke-width': w || 1, 'stroke-linecap': 'round', 'vector-effect': 'non-scaling-stroke' }, g); }
 
   function layer(box, depth) {
@@ -124,7 +146,13 @@
       var mob = W < 760, s = mob ? 21 : 3, nz = noise(s);
       /* soleil levant (choix de Darko, 3 déc. 2026) : plus petit, en partie caché par les crêtes, dégradé + halo */
       var sx = W * (mob ? 0.7 : 0.72), sy = mob ? H * 0.722 : H * 0.6, sr = mob ? W * 0.1 : Math.min(W, H) * 0.1;
-      var sl = layer(svg, 0.18); sl.parentNode.classList.add('sunlay'); sunGlow(sl, sx, sy, sr);
+      var sl = layer(svg, 0.18); sl.parentNode.classList.add('sunlay');
+      var SV = (location.search.match(/soleil=(\w)/) || [])[1] || '';
+      if (SV === 'd') sunFacets(sl, sx, sy, sr * 1.1);
+      else if (SV === 'e') sunContour(sl, sx, sy, sr);
+      else if (SV === 'f') { var pr = mob ? W * 0.045 : Math.min(W, H) * 0.035; el('circle', { cx: f1(W * (mob ? 0.8 : 0.82)), cy: f1(mob ? H * 0.6 : H * 0.3), r: f1(pr), fill: C.red }, el('g', { class: 'sun' }, sl)); }
+      else if (SV === 'g') sunRays(sl, sx, sy + sr * 0.35, sr * 1.15);
+      else sunGlow(sl, sx, sy, sr);
       var far = layer(svg, 0.26);
       ridge(far, W, H, { seed: s + 1, base: H * (mob ? 0.79 : 0.70), amp: H * (mob ? 0.06 : 0.1), depth: H * 0.08, n: mob ? 9 : 16, color: C.b2, contrast: 0.18, dark: C.b4 });
       ridge(far, W, H, { seed: s + 2, base: H * (mob ? 0.84 : 0.77), amp: H * (mob ? 0.05 : 0.08), depth: H * 0.09, n: mob ? 8 : 15, color: C.b3, contrast: 0.22, dark: C.b5 });
