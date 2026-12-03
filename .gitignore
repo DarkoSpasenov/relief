@@ -1,3 +1,5 @@
 dist/
 lerelief-site.zip
 __pycache__/
+espace/config.php
+espace/data/

@@ -3,7 +3,7 @@
 - Garde : pages légales, 404, assets, site-config.js, robots.txt, sitemap.xml.
 Usage : python3 tools/build-infomaniak.py
 """
-import pathlib, re, shutil, zipfile
+import pathlib, re, shutil, subprocess, zipfile
 root = pathlib.Path(__file__).resolve().parent.parent
 dist = root / 'dist'
 if dist.exists(): shutil.rmtree(dist)
@@ -41,6 +41,10 @@ for f in ('art.js', 'art.css'):
 (dist / 'brief').mkdir()
 for f in ('index.html', 'envoi.php', 'jspdf.umd.min.js', 'brief-client-vierge.pdf'):
     shutil.copy(root / 'brief' / f, dist / 'brief' / f)
+
+# Espace équipe (PHP, connexion obligatoire) : /espace/  — config.php se crée à la main sur le serveur
+subprocess.run(['python3', str(root / 'tools/build-espace.py')], check=True)
+shutil.copytree(root / 'espace', dist / 'espace', ignore=shutil.ignore_patterns('config.php', 'data'))
 
 for f in ('site-config.js', 'robots.txt'):
     shutil.copy(root / f, dist / f)
