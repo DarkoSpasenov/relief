@@ -82,7 +82,8 @@
       var hi2 = top.reduce(function (m, p) { return p[1] < m[1] ? p : m; }, top[0]), s = o.flagAt;
       var fg = el('g', { class: 'flag', transform: 'translate(' + f1(hi2[0]) + ' ' + f1(hi2[1]) + ')' }, g);
       el('path', { d: 'M0 0V' + (-s * 2.3), stroke: C.ink, 'stroke-width': Math.max(1.2, s * 0.08), 'stroke-linecap': 'round' }, fg);
-      var fl = el('g', { class: 'flag-cloth', transform: 'translate(0 ' + (-s * 2.3) + ')' }, fg);
+      var fp = el('g', { transform: 'translate(0 ' + (-s * 2.3) + ')' }, fg);   // position au sommet du mât (attribut)
+      var fl = el('g', { class: 'flag-cloth' }, fp);                             // le flottement (CSS) n'écrase plus la position
       el('rect', { width: s * 1.2, height: s * 0.9, fill: C.red }, fl);
       el('path', { d: 'M' + s * 0.6 + ' ' + s * 0.2 + 'v' + s * 0.5 + 'M' + s * 0.35 + ' ' + s * 0.45 + 'h' + s * 0.5, stroke: '#fff', 'stroke-width': s * 0.14 }, fl);
     }
@@ -93,6 +94,28 @@
     var gg = el('g', { class: 'sun' }, g);
     for (var i = rings; i >= 1; i--) el('circle', { cx: f1(cx), cy: f1(cy), r: f1(R * (1 + i * 0.32)), fill: 'none', stroke: C.ink, 'stroke-opacity': (0.16 - i * 0.018).toFixed(3), 'stroke-width': 1, 'stroke-dasharray': i % 2 ? 'none' : '2 6' }, gg);
     el('circle', { cx: f1(cx), cy: f1(cy), r: f1(R), fill: C.red }, gg);
+    return gg;
+  }
+
+  function sunGlow(g, cx, cy, R) {   // lever : dégradé chaud + halo doux, moitié caché par les crêtes
+    var svg = g.ownerSVGElement, d = el('defs', {}, svg);
+    var rg = el('radialGradient', { id: 'sunG', cx: '50%', cy: '40%', r: '60%' }, d);
+    el('stop', { offset: '0', 'stop-color': '#F26B4F' }, rg); el('stop', { offset: '1', 'stop-color': C.red }, rg);
+    var hg = el('radialGradient', { id: 'sunH' }, d);
+    el('stop', { offset: '0.35', 'stop-color': C.red, 'stop-opacity': 0.22 }, hg); el('stop', { offset: '1', 'stop-color': C.red, 'stop-opacity': 0 }, hg);
+    var gg = el('g', { class: 'sun' }, g);
+    el('circle', { cx: f1(cx), cy: f1(cy), r: f1(R * 2.6), fill: 'url(#sunH)' }, gg);
+    el('circle', { cx: f1(cx), cy: f1(cy), r: f1(R * 1.45), fill: 'none', stroke: C.red, 'stroke-opacity': 0.18, 'stroke-width': 1 }, gg);
+    el('circle', { cx: f1(cx), cy: f1(cy), r: f1(R), fill: 'url(#sunG)' }, gg);
+    return gg;
+  }
+  function sunBands(g, cx, cy, R) {   // affiche suisse : soleil rayé de bandes horizontales vers le bas
+    var svg = g.ownerSVGElement, d = el('defs', {}, svg), m = el('mask', { id: 'sunM' }, d);
+    el('rect', { x: f1(cx - R), y: f1(cy - R), width: f1(R * 2), height: f1(R * 2), fill: '#fff' }, m);
+    for (var i = 0; i < 6; i++) { var y = cy - R * 0.05 + i * R * 0.19, hh = R * (0.03 + i * 0.022); el('rect', { x: f1(cx - R), y: f1(y), width: f1(R * 2), height: f1(hh), fill: '#000' }, m); }
+    var gg = el('g', { class: 'sun' }, g);
+    el('circle', { cx: f1(cx), cy: f1(cy), r: f1(R * 1.5), fill: 'none', stroke: C.ink, 'stroke-opacity': 0.1, 'stroke-width': 1, 'stroke-dasharray': '2 6' }, gg);
+    el('circle', { cx: f1(cx), cy: f1(cy), r: f1(R), fill: C.red, mask: 'url(#sunM)' }, gg);
     return gg;
   }
 
@@ -109,8 +132,13 @@
     /* accueil : soleil, courbes de niveau et montagnes */
     hero: function (svg, W, H) {
       var mob = W < 760, s = mob ? 21 : 3, nz = noise(s);
+      var SV = (location.search.match(/soleil=(\w)/) || [])[1] || '';
       var sx = W * 0.74, sy = mob ? H * 0.63 : H * 0.34, sr = mob ? W * 0.12 : Math.min(W, H) * 0.12;
-      var sl = layer(svg, 0.18); sl.parentNode.classList.add('sunlay'); sun(sl, sx, sy, sr, 5);
+      if (SV === 'a' || SV === 'b') { sx = W * (mob ? 0.7 : 0.72); sy = mob ? H * 0.722 : H * 0.6; sr = mob ? W * 0.1 : Math.min(W, H) * 0.1; }
+      var sl = layer(svg, 0.18); sl.parentNode.classList.add('sunlay');
+      if (SV === 'a') sunGlow(sl, sx, sy, sr);
+      else if (SV === 'b') sunBands(sl, sx, sy, sr);
+      else if (SV !== 'c') sun(sl, sx, sy, sr, 5);
       var far = layer(svg, 0.26);
       ridge(far, W, H, { seed: s + 1, base: H * (mob ? 0.79 : 0.70), amp: H * (mob ? 0.06 : 0.1), depth: H * 0.08, n: mob ? 9 : 16, color: C.b2, contrast: 0.18, dark: C.b4 });
       ridge(far, W, H, { seed: s + 2, base: H * (mob ? 0.84 : 0.77), amp: H * (mob ? 0.05 : 0.08), depth: H * 0.09, n: mob ? 8 : 15, color: C.b3, contrast: 0.22, dark: C.b5 });
@@ -262,6 +290,11 @@
   /* ---------- configuration (site-config.js) ---------- */
   var cfg = window.DS_CONFIG || {}, body = document.body;
   if (cfg.contactEmail) document.querySelectorAll('[data-email]').forEach(function (a) { a.href = 'mailto:' + cfg.contactEmail; a.textContent = cfg.contactEmail; });
+  document.querySelectorAll('[data-mail]').forEach(function (a) {   // e-mails de l'équipe, assemblés ici (invisibles pour les robots)
+    var u = a.getAttribute('data-mail'), d = ['lerelief', 'ch'].join('.');
+    a.href = 'mailto:' + u + String.fromCharCode(64) + d;
+    a.textContent = ''; a.appendChild(document.createTextNode(u)); a.appendChild(document.createElement('wbr')); a.appendChild(document.createTextNode(String.fromCharCode(64) + d));
+  });
   if (cfg.phone) document.querySelectorAll('[data-phone]').forEach(function (a) {   // affiché seulement si un numéro est renseigné
     a.href = 'tel:' + String(cfg.phone).replace(/[^\d+]/g, ''); a.textContent = cfg.phone; a.hidden = false;
   });
