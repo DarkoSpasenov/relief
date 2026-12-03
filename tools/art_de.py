@@ -118,12 +118,6 @@ T = [
   ('<h3 class="xp-t">Site avec abonnement</h3>', '<h3 class="xp-t">Website mit Abo</h3>'),
   ('Inscriptions, espace membre et paiements en ligne.', 'Anmeldungen, Mitgliederbereich und Onlinezahlungen.'),
   ('Salles de sport, clubs, services', 'Fitnesscenter, Vereine, Dienstleister'),
-  ('Compris dans chaque projet', 'In jedem Projekt inbegriffen'),
-  ('<li>Design sur mesure</li>', '<li>Massgeschneidertes Design</li>'),
-  ('<li>Pensé d’abord pour le téléphone</li>', '<li>Zuerst fürs Handy gedacht</li>'),
-  ('<li>Préparé pour Google</li>', '<li>Bereit für Google</li>'),
-  ('<li>Hébergement et nom de domaine, si besoin</li>', '<li>Hosting und Domain, falls nötig</li>'),
-  ('<li>Suivi après la mise en ligne</li>', '<li>Betreuung nach dem Launch</li>'),
 
   # ---------- studio ----------
   ('<p class="kicker"><b>03</b>L’équipe</p>', '<p class="kicker"><b>03</b>Das Team</p>'),
